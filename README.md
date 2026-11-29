@@ -40,7 +40,7 @@ Explore the [JR Audio Software catalog](https://jazzyrhythmer.github.io/software
 | | Project | The idea |
 | --- | --- | --- |
 | [<img src="icon-jr-flow.png" width="56" alt="JR FLOW">](https://jazzyrhythmer.github.io/jr-flow.html) | **[JR FLOW](https://jazzyrhythmer.github.io/jr-flow.html)**<br>Audio & MIDI Host<br>Expected 2027 | Connect instruments, shape effects and catch the moment it all clicks. A mixer for ideas that want to play together. |
-| [<img src="icon-jr-link.png" width="56" alt="JR LINK">](https://jazzyrhythmer.github.io/software.html#jr-link) | **[JR LINK](https://jazzyrhythmer.github.io/software.html#jr-link)**<br>DAW Remote Control<br>In development | Launch clips, play pads and control the mixer and devices in Ableton Live 12 over Wi-Fi from your iPhone or iPad. |
+| [<img src="icon-jr-link.png" width="56" alt="JR LINK">](https://jazzyrhythmer.github.io/jr-link.html) | **[JR LINK](https://jazzyrhythmer.github.io/jr-link.html)**<br>DAW Remote Control<br>In development | Launch clips, play pads and control the mixer and devices in Ableton Live 12 over Wi-Fi from your iPhone or iPad. |
 
 ### MIDI & Sequencing
 

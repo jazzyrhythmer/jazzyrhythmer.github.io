@@ -1,0 +1,28 @@
+.link-capture {
+  margin: 0;
+  background: #121414;
+}
+
+.link-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview-intro .link-capture {
+  width: min(100%, 420px);
+  justify-self: center;
+}
+
+.link-workflow .link-capture {
+  width: min(100%, 320px);
+  margin-top: 24px;
+}
+
+.link-workflow article:nth-child(2) .link-capture {
+  width: min(100%, 240px);
+}
+
+.link-capture-note {
+  font-size: 13px !important;
+}
