@@ -19,10 +19,10 @@
   margin-top: 24px;
 }
 
-.link-workflow article:nth-child(2) .link-capture {
+.link-workflow article:nth-child(-n+2) .link-capture {
   width: min(100%, 240px);
 }
 
-.link-capture-note {
-  font-size: 13px !important;
+.preview-next > p.link-capture-note {
+  font-size: 13px;
 }
