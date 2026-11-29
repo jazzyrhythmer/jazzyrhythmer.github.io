@@ -36,12 +36,13 @@
     'jr-rytm': 'JR RYTM', 'jr-play': 'JR PLAY',
     'jr-smpl': 'JR SMPL', 'jr-draw': 'JR DRAW',
     'jr-flow': 'JR FLOW', 'jr-chord': 'JR CHORD',
-    'jr-emul': 'JR EMUL', 'jr-shape': 'JR SHAPE'
+    'jr-emul': 'JR EMUL', 'jr-shape': 'JR SHAPE', 'jr-link': 'JR LINK'
   };
   const product = new URLSearchParams(location.search).get('product');
   const signupContext = document.getElementById('signup-context');
   if (signupContext && Object.hasOwn(productNames, product)) {
-    signupContext.textContent = `${productNames[product]} / EXPECTED 2027`;
+    const status = product === 'jr-link' ? 'IN DEVELOPMENT' : 'EXPECTED 2027';
+    signupContext.textContent = `${productNames[product]} / ${status}`;
     signupContext.hidden = false;
   }
 
