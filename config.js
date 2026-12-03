@@ -12,7 +12,7 @@ window.JR_SITE = Object.freeze({
     'jr-fx': null,
     'jr-trek': null,
     'jr-rytm': null,
-    'jr-play': null,
+    'jr-gruv': null,
     'rhythmer': 'https://jazzyrhythmer.github.io/rhythmer/#home'
   }) // Public release/store URLs only, when available.
 });

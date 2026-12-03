@@ -61,7 +61,7 @@ Explore the [JR Audio Software catalog](https://jazzyrhythmer.github.io/software
 | --- | --- | --- |
 | [<img src="icon-jr-draw.png" width="56" alt="JR DRAW">](https://jazzyrhythmer.github.io/software.html#jr-draw) | **[JR DRAW](https://jazzyrhythmer.github.io/software.html#jr-draw)**<br>Drawing Instrument<br>Expected 2027 | Sketch a line and hear it become a playable musical phrase. |
 | [<img src="icon-jr-rytm.png" width="56" alt="JR RYTM">](https://jazzyrhythmer.github.io/software.html#jr-rytm) | **[JR RYTM](https://jazzyrhythmer.github.io/software.html#jr-rytm)**<br>Performance Groovebox<br>Expected 2027 | Build a beat and bend it live with scenes and performance controls. |
-| [<img src="icon-jr-play.png" width="56" alt="JR PLAY">](https://jazzyrhythmer.github.io/software.html#jr-play) | **[JR PLAY](https://jazzyrhythmer.github.io/software.html#jr-play)**<br>Pattern-To-Song Workstation<br>Expected 2027 | Start with a loop and turn it into a song. |
+| [<img src="icon-jr-gruv.png" width="56" alt="JR GRUV">](https://jazzyrhythmer.github.io/software.html#jr-gruv) | **[JR GRUV](https://jazzyrhythmer.github.io/software.html#jr-gruv)**<br>Pattern-To-Song Workstation<br>Expected 2027 | Start with a loop and turn it into a song. |
 
 ## Support & follow
 

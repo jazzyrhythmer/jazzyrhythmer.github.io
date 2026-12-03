@@ -33,12 +33,13 @@
 
   const productNames = {
     'jr-acid': 'JR ACID', 'jr-fx': 'JR FX', 'jr-trek': 'JR TREK',
-    'jr-rytm': 'JR RYTM', 'jr-play': 'JR PLAY',
+    'jr-rytm': 'JR RYTM', 'jr-gruv': 'JR GRUV',
     'jr-smpl': 'JR SMPL', 'jr-draw': 'JR DRAW',
     'jr-flow': 'JR FLOW', 'jr-chord': 'JR CHORD',
     'jr-emul': 'JR EMUL', 'jr-shape': 'JR SHAPE', 'jr-link': 'JR LINK'
   };
-  const product = new URLSearchParams(location.search).get('product');
+  const requestedProduct = new URLSearchParams(location.search).get('product');
+  const product = requestedProduct === 'jr-play' ? 'jr-gruv' : requestedProduct;
   const signupContext = document.getElementById('signup-context');
   if (signupContext && Object.hasOwn(productNames, product)) {
     const status = product === 'jr-link' ? 'IN DEVELOPMENT' : 'EXPECTED 2027';
