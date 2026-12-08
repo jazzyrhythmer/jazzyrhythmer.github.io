@@ -11,8 +11,11 @@ Source for the [Jazzy Rhythmer website](https://jazzyrhythmer.github.io/): music
 | MPC Sample | **RHYTHMER OS** — synths, drums, generation and chopped breaks. Early beta; owner hardware validation pending. | [Website & manual](https://jazzyrhythmer.github.io/mpc-sample/) · [Install](https://jazzyrhythmer.github.io/mpc-sample/installer/) | [OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) · [Engine ports](https://github.com/jazzyrhythmer/mpc-sample-engine-ports) |
 | FM-1 | **JAZZY** — Explore the unheard. Discover synth, drum and Break engines, one sound per track. | [Website](https://jazzyrhythmer.github.io/jazzy/) · [Install](https://jazzyrhythmer.github.io/jazzy/installer/) | [JAZZY](https://github.com/jazzyrhythmer/jazzy) |
 | FM-1 | **RHYTHMER** — Sound into motion. Build grooves, swap drums and perform break chops. | [Website & guide](https://jazzyrhythmer.github.io/rhythmer/) · [Install](https://jazzyrhythmer.github.io/rhythmer/installer/) | [RHYTHMER](https://github.com/jazzyrhythmer/rhythmer) |
+| FM-1 | **FMPC3000** — Four samples. That swing. Chop four samples, sequence every step and swing it the MPC3000 way. | [Website & manual](https://jazzyrhythmer.github.io/fmpc3000/) · [Install](https://jazzyrhythmer.github.io/fmpc3000/#get-started) | [FMPC3000](https://github.com/jazzyrhythmer/fmpc3000) |
 
 RHYTHMER OS for MPC Sample is based on [Melodee](https://github.com/keremimo/melodee) by Kerem Kiliç (Ellic Studio). The OS and engine repositories contain implementation sources, original author credits and component licenses; this repository hosts their website and web manual. See [MPC Sample credits](https://jazzyrhythmer.github.io/mpc-sample/manual/#credits).
+
+FMPC3000 for FM-1 is based on [Hortator](https://deadactive.github.io/hortator/) by DEADACTIVE.
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="jr-audio-software-logo-chalk.svg"><img src="jr-audio-software-logo-ink.svg" width="360" alt="JR Audio Software"></picture></h2>
 
