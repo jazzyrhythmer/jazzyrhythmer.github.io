@@ -117,7 +117,7 @@
     $('#engine-description').textContent = engine.description;
     still.src = engine.image; still.hidden = false; canvas.hidden = true;
     visual.setAttribute('aria-label', engine.name + ' original geometric animation');
-    $('#program-count').textContent = engine.count + (index === 0 ? ' kits' : ' preset selections');
+    $('#program-count').textContent = engine.count + (index === 0 ? ' kits' : engine.preview_type === 'kit' ? ' pads' : ' preset selections');
     $('#program-list').replaceChildren(...engine.programs.map(name => { const li = document.createElement('li'); li.textContent = name; return li; }));
     $('#engine-credit').textContent = engine.authors + ' / ' + engine.license;
     $('#engine-source').href = engine.source;
@@ -132,15 +132,15 @@
     if (userInitiated && demo) start();
   }
   try {
-    const response = await fetch('engines.json?v=desktop-20261126');
+    const response = await fetch('engines.json?v=desktop-040');
     if (!response.ok) throw Error('Catalog unavailable');
     const engines = await response.json();
     const optional = await Promise.allSettled([
       fetch('../mpc-sample/demos.json?v=loudness-match1').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => Object.fromEntries(Object.entries(data).map(([name, demo]) => [name, { ...demo, src: new URL(demo.src, new URL('../mpc-sample/', location.href)).href }]))),
-      fetch('motion.json?v=desktop-20261126').then(r => { if (!r.ok) throw Error(); return r.json(); })
+      fetch('motion.json?v=desktop-040').then(r => { if (!r.ok) throw Error(); return r.json(); })
     ]);
     if (optional[0].status === 'fulfilled') demos = optional[0].value;
-    const localDemos = await fetch('demos.json?v=desktop-20261126').then(r => r.json());
+    const localDemos = await fetch('demos.json?v=desktop-040').then(r => r.json());
     demos = { ...localDemos, ...demos };
     if (optional[1].status === 'fulfilled') motions = optional[1].value;
     engineSelect.addEventListener('change', () => { const index = Number(engineSelect.value); show(engines[index], index, true); });

@@ -152,5 +152,26 @@
     "frames": 180,
     "preset": "AlienChurch",
     "renderer": "Shared original 3D geometry / desktop audio envelope"
+  },
+  "Chordism": {
+    "fps": 12,
+    "frames": 96,
+    "preset": "Factory default",
+    "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
+    "src": "assets/motion/chordism.json"
+  },
+  "HUSH ONE": {
+    "fps": 12,
+    "frames": 96,
+    "preset": "Factory default",
+    "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
+    "src": "assets/motion/hush-one.json"
+  },
+  "SIMIAN / Basic": {
+    "fps": 12,
+    "frames": 96,
+    "preset": "SIMIAN / Basic",
+    "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
+    "src": "assets/motion/simian-basic.json"
   }
 }

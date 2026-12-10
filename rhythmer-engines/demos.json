@@ -391,5 +391,32 @@
     "sha256": "e8ff3a4251150e0d28a6a241362aca1a170cf6620062c0ecea5166f0fb0f10d7",
     "gain": 1.5375654180613358,
     "peak": 0.5960130596989468
+  },
+  "Chordism": {
+    "src": "assets/audio/chordism.wav",
+    "preset": "Factory default",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "bfa67e5ff5178c7b28756ad7ef37dcfff26530d994090e2568a7145b5dff9a1e"
+  },
+  "HUSH ONE": {
+    "src": "assets/audio/hush-one.wav",
+    "preset": "Factory default",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "add7d886c347b38416565593262eb67d69d4d15dc9d956b69a2d49f3cb9ae810"
+  },
+  "SIMIAN / Basic": {
+    "src": "assets/audio/simian-basic.wav",
+    "preset": "Basic",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "17ec3f1b093757cefe94ae137312887b7688847c4e62fdb8561ddd95ddee8293"
   }
 }
