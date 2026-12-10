@@ -453,5 +453,32 @@
     "post_processing": "Loudness matched; 40 ms fade in / 350 ms fade out",
     "measured_lufs": -17.9,
     "measured_true_peak_dbtp": -9.2
+  },
+  "Chordism": {
+    "src": "assets/audio/chordism.wav",
+    "preset": "Factory default",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "bfa67e5ff5178c7b28756ad7ef37dcfff26530d994090e2568a7145b5dff9a1e"
+  },
+  "HUSH ONE": {
+    "src": "assets/audio/hush-one.wav",
+    "preset": "Factory default",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "add7d886c347b38416565593262eb67d69d4d15dc9d956b69a2d49f3cb9ae810"
+  },
+  "SIMIAN / Basic": {
+    "src": "assets/audio/simian-basic.wav",
+    "preset": "Basic",
+    "bpm": 120,
+    "duration": 8,
+    "stepsPerSecond": 8,
+    "render": "ARM64 engine render at 44.1 kHz",
+    "sha256": "17ec3f1b093757cefe94ae137312887b7688847c4e62fdb8561ddd95ddee8293"
   }
 }
