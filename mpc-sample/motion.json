@@ -333,5 +333,47 @@
     "ui_version": "0.3.0",
     "capture": "Native UI renderer; simulated note and sustain input",
     "runtime_sha256": "6aa13d73ee143196f6e14b093d34a2fa7406fb47a2165267ff86baef4089d42b"
+  },
+  "Chordism": {
+    "src": "assets/motion/chordism-040.webp",
+    "still": "assets/motion/chordism-still.png",
+    "frames": 96,
+    "fps": 12,
+    "columns": 10,
+    "width": 320,
+    "height": 240,
+    "preset": "Factory default",
+    "sha256": "09600cbac0f9a9bf6c8cefcfbf4be742585b9f97b91ec8bb6c8e0baa06024a09",
+    "ui_version": "0.4.0",
+    "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
+    "capture": "Native MPC Sample renderer with simulated pad input"
+  },
+  "HUSH ONE": {
+    "src": "assets/motion/hush-one-040.webp",
+    "still": "assets/motion/hush-one-still.png",
+    "frames": 96,
+    "fps": 12,
+    "columns": 10,
+    "width": 320,
+    "height": 240,
+    "preset": "Factory default",
+    "sha256": "014a11df2560c38b20addc2060bce8e4be06b24e663665d9c14650b6673793ea",
+    "ui_version": "0.4.0",
+    "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
+    "capture": "Native MPC Sample renderer with simulated pad input"
+  },
+  "SIMIAN / Basic": {
+    "src": "assets/motion/simian-basic-040.webp",
+    "still": "assets/motion/simian-basic-still.png",
+    "frames": 96,
+    "fps": 12,
+    "columns": 10,
+    "width": 320,
+    "height": 240,
+    "preset": "SIMIAN / Basic",
+    "sha256": "bec4b9d4f83a0305246e338ce54f5dda7ad23d2fce2d5de77a6483ca9ab63567",
+    "ui_version": "0.4.0",
+    "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
+    "capture": "Native MPC Sample renderer with simulated pad input"
   }
 }
