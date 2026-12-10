@@ -73,7 +73,7 @@
       "Weird Dreams / 808+FX + 909+Perc",
       "Weird Dreams / DroneKit + Chaos",
       "KrautDrums",
-      "SIMIAN / Basic"
+      "SIMIAN"
     ],
     "source": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os",
     "authors": "Jazzy Rhythmer",
@@ -3464,8 +3464,8 @@
     ]
   },
   {
-    "name": "SIMIAN / Basic",
-    "description": "Synthesized percussion from OneTrick SIMIAN 2. Select SIMIAN / Basic inside Rhythmer Kit.",
+    "name": "SIMIAN",
+    "description": "Synthesized percussion from OneTrick SIMIAN 2. Select SIMIAN inside Rhythmer Kit.",
     "source": "https://github.com/legsmechanical/schwung-simian",
     "authors": "Punk Labs and Josh Gaines",
     "license": "GPL-3.0-or-later",

@@ -92,7 +92,7 @@
     if (!entry) return;
     try {
       if (!cache.has(name)) {
-        const pending = fetch(entry.src + '?v=original-3d-20261119').then(response => {
+        const pending = fetch(entry.src + '?v=original-3d-040-preview2').then(response => {
           if (!response.ok) throw Error('Animation unavailable');
           return response.json();
         });
@@ -132,15 +132,15 @@
     if (userInitiated && demo) start();
   }
   try {
-    const response = await fetch('engines.json?v=desktop-040');
+    const response = await fetch('engines.json?v=desktop-040-preview2');
     if (!response.ok) throw Error('Catalog unavailable');
     const engines = await response.json();
     const optional = await Promise.allSettled([
-      fetch('../mpc-sample/demos.json?v=loudness-match1').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => Object.fromEntries(Object.entries(data).map(([name, demo]) => [name, { ...demo, src: new URL(demo.src, new URL('../mpc-sample/', location.href)).href }]))),
-      fetch('motion.json?v=desktop-040').then(r => { if (!r.ok) throw Error(); return r.json(); })
+      fetch('../mpc-sample/demos.json?v=040-preview2-demos').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => Object.fromEntries(Object.entries(data).map(([name, demo]) => [name, { ...demo, src: new URL(demo.src, new URL('../mpc-sample/', location.href)).href }]))),
+      fetch('motion.json?v=desktop-040-preview2').then(r => { if (!r.ok) throw Error(); return r.json(); })
     ]);
     if (optional[0].status === 'fulfilled') demos = optional[0].value;
-    const localDemos = await fetch('demos.json?v=desktop-040').then(r => r.json());
+    const localDemos = await fetch('demos.json?v=desktop-040-preview2').then(r => r.json());
     demos = { ...localDemos, ...demos };
     if (optional[1].status === 'fulfilled') motions = optional[1].value;
     engineSelect.addEventListener('change', () => { const index = Number(engineSelect.value); show(engines[index], index, true); });

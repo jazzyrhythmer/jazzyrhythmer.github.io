@@ -394,25 +394,25 @@
   },
   "Chordism": {
     "src": "assets/audio/chordism.wav",
-    "preset": "Factory default",
+    "preset": "Neo-Soul 9ths",
     "bpm": 120,
-    "duration": 8,
+    "duration": 7.999274376417233,
     "stepsPerSecond": 8,
-    "render": "ARM64 engine render at 44.1 kHz",
-    "sha256": "bfa67e5ff5178c7b28756ad7ef37dcfff26530d994090e2568a7145b5dff9a1e"
+    "render": "Original factory preset rendered with the desktop engine",
+    "sha256": "464519c2eca748c5396e0758bf1695381868c1c2a251d4c0c4310358467ccf67"
   },
   "HUSH ONE": {
     "src": "assets/audio/hush-one.wav",
-    "preset": "Factory default",
+    "preset": "Resonant Pluck",
     "bpm": 120,
-    "duration": 8,
+    "duration": 7.999274376417233,
     "stepsPerSecond": 8,
-    "render": "ARM64 engine render at 44.1 kHz",
-    "sha256": "add7d886c347b38416565593262eb67d69d4d15dc9d956b69a2d49f3cb9ae810"
+    "render": "Original factory preset rendered with the desktop engine",
+    "sha256": "b014793c3d7c5c35fdac8c18d13a6220c3fd5dd22f1bf93c57ce60bedfa14986"
   },
-  "SIMIAN / Basic": {
+  "SIMIAN": {
     "src": "assets/audio/simian-basic.wav",
-    "preset": "Basic",
+    "preset": "SIMIAN",
     "bpm": 120,
     "duration": 8,
     "stepsPerSecond": 8,

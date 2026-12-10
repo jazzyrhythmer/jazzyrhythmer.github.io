@@ -156,21 +156,21 @@
   "Chordism": {
     "fps": 12,
     "frames": 96,
-    "preset": "Factory default",
+    "preset": "Neo-Soul 9ths",
     "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
     "src": "assets/motion/chordism.json"
   },
   "HUSH ONE": {
     "fps": 12,
     "frames": 96,
-    "preset": "Factory default",
+    "preset": "Resonant Pluck",
     "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
     "src": "assets/motion/hush-one.json"
   },
-  "SIMIAN / Basic": {
+  "SIMIAN": {
     "fps": 12,
     "frames": 96,
-    "preset": "SIMIAN / Basic",
+    "preset": "SIMIAN",
     "renderer": "Original Rhythmer shared 3D renderer / Mac aspect ratio; demo audio envelope",
     "src": "assets/motion/simian-basic.json"
   }

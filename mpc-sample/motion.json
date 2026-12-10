@@ -342,8 +342,8 @@
     "columns": 10,
     "width": 320,
     "height": 240,
-    "preset": "Factory default",
-    "sha256": "09600cbac0f9a9bf6c8cefcfbf4be742585b9f97b91ec8bb6c8e0baa06024a09",
+    "preset": "Neo-Soul 9ths",
+    "sha256": "972e3e755cbe4fa2f838e30a902c1fa4b11df760f9de01bd6cb3e1392c99cc90",
     "ui_version": "0.4.0",
     "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
     "capture": "Native MPC Sample renderer with simulated pad input"
@@ -356,13 +356,13 @@
     "columns": 10,
     "width": 320,
     "height": 240,
-    "preset": "Factory default",
-    "sha256": "014a11df2560c38b20addc2060bce8e4be06b24e663665d9c14650b6673793ea",
+    "preset": "Resonant Pluck",
+    "sha256": "279d327ec247b0e40f8ff3f8f054c7a2fc90cefe387105069c7e8c901dc19bd8",
     "ui_version": "0.4.0",
     "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
     "capture": "Native MPC Sample renderer with simulated pad input"
   },
-  "SIMIAN / Basic": {
+  "SIMIAN": {
     "src": "assets/motion/simian-basic-040.webp",
     "still": "assets/motion/simian-basic-still.png",
     "frames": 96,
@@ -370,8 +370,8 @@
     "columns": 10,
     "width": 320,
     "height": 240,
-    "preset": "SIMIAN / Basic",
-    "sha256": "bec4b9d4f83a0305246e338ce54f5dda7ad23d2fce2d5de77a6483ca9ab63567",
+    "preset": "SIMIAN",
+    "sha256": "137acc9d7e87be0d9f88b7d743050014a75b297b7a316d0d538ca2cc9875e23d",
     "ui_version": "0.4.0",
     "runtime_sha256": "5fd16f8b974793530fc576d8c19b0ef66d9b6905e2616e59493fe0a50107a5c0",
     "capture": "Native MPC Sample renderer with simulated pad input"
