@@ -16,3 +16,18 @@ document.querySelectorAll('.studio-view').forEach(view => {
     });
   });
 });
+
+const target = document.getElementById('target');
+if (target) {
+  target.disabled = false;
+  const updateTempo = () => {
+    const bpm = target.valueAsNumber;
+    const shift = 12 * Math.log2(bpm / 96);
+    document.getElementById('bpm').value = bpm + ' BPM';
+    document.getElementById('duration').textContent = (480 / bpm).toFixed(2) + ' seconds';
+    document.getElementById('pitch').textContent = (shift > 0 ? '+' : '') + shift.toFixed(2) + ' semitones';
+    target.setAttribute('aria-valuetext', bpm + ' BPM');
+  };
+  target.addEventListener('input', updateTempo);
+  updateTempo();
+}

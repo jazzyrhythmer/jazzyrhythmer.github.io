@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="style.css?v=8d02a1adbe4b">
   <link rel="stylesheet" href="project-preview.css?v=jr-previews1">
   <link rel="stylesheet" href="jr-family.css?v=a30446b01b">
-  <link rel="stylesheet" href="jr-studio-preview.css">
+  <link rel="stylesheet" href="jr-studio-preview.css?v=2">
   <title>JR MASTER — Hear what the master changes.</title>
-  <script src="jr-studio-preview.js" defer></script>
+  <script src="jr-studio-preview.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,44 +31,82 @@
       <div class="preview-intro">
         <div>
           <h2>Hear what the master changes.</h2>
-          <p>Start with a section of your mix, let Learn listen, then shape the result by ear. A level-matched comparison helps you hear what changed in the kick, the vocal and the space around them.</p>
+          <p>Let Learn listen to your mix and suggest a starting point. Shape the sound with four controls, then compare two masters at matched levels to hear what happened to the kick, vocal and stereo image.</p>
           <a class="button primary" href="#workflow">Explore the workflow ↓</a>
+          <a class="studio-jump" href="#options">App &amp; plug-in ↓</a>
         </div>
         <figure class="studio-view">
           <div class="studio-views" role="group" aria-label="Choose a JR MASTER screen">
-            <a href="jr-master-media/meters.png" data-label="Monitor loudness, true peak and gain reduction." aria-current="true">METERS</a>
-            <a href="jr-master-media/learn.png" data-label="Learn listens to the incoming mix.">LEARN</a>
-            <a href="jr-master-media/eq.png" data-label="Shape the tonal balance with EQ.">EQ</a>
-            <a href="jr-master-media/stereo.png" data-label="Check width and stereo correlation.">STEREO</a>
+            <a href="jr-master-media/meters.png" data-label="Read loudness, true peak and gain reduction together." aria-current="true">METERS</a>
+            <a href="jr-master-media/learn.png" data-label="Learn collects eight seconds of active audio.">LEARN</a>
+            <a href="jr-master-media/eq.png" data-label="Inspect the EQ curve and the gain of each band.">EQ</a>
+            <a href="jr-master-media/stereo.png" data-label="Check the stereo image from Low to Air.">STEREO</a>
           </div>
           <a class="studio-screen" href="jr-master-media/meters.png" aria-label="Open full-size screenshot">
-            <img src="jr-master-media/meters.png" alt="Monitor loudness, true peak and gain reduction." width="1360" height="850" fetchpriority="high">
+            <img src="jr-master-media/meters.png" alt="Read loudness, true peak and gain reduction together." width="1360" height="850" fetchpriority="high">
           </a>
-          <figcaption><span aria-live="polite">Monitor loudness, true peak and gain reduction.</span><a href="jr-master-media/meters.png">Full size ↗</a></figcaption>
+          <figcaption><span aria-live="polite">Read loudness, true peak and gain reduction together.</span><a href="jr-master-media/meters.png">Full size ↗</a></figcaption>
         </figure>
       </div>
     </section>
-    <section class="wrap preview-features" id="workflow" aria-label="JR MASTER workflow">
-      <article>
-        <p class="eyebrow">01 / LEARN</p>
-        <h2>Find a starting point.</h2>
-        <p>Choose Clean or Boom and play a representative section. In the Audio Unit, Learn listens to eight seconds of music to suggest a starting point.</p>
+    <section class="wrap studio-tour" id="workflow" aria-labelledby="tour-title">
+      <h2 id="tour-title">From the first listen to the final WAV.</h2>
+      <article class="studio-step">
+        <div>
+          <p class="eyebrow">01 / STYLE + LEARN</p>
+          <h3>Start with the loudest chorus.</h3>
+          <p>Pick a style for the sound you want. Play the chorus or drop into Learn. In the Audio Unit, it gathers eight seconds of active audio and waits through silence.</p>
+          <dl>
+            <div><dt>Preset</dt><dd>Hear the style on its own, with no adjustments learned from the song.</dd></div>
+            <div><dt>Learned</dt><dd>Hear how the processing adapts to your mix. Switch back to Preset to check the difference.</dd></div>
+            <div><dt>Try a style</dt><dd>Keep the analysis and your knob settings while switching styles. Listen to the same passage each time.</dd></div>
+          </dl>
+        </div>
+        <div class="style-guide"><h4>Choose a direction</h4><dl><div><dt>Boom</dt><dd>Deep bass, solid center</dd></div><div><dt>Clean</dt><dd>Clear presence, open top</dd></div><div><dt>Velvet</dt><dd>Warm low mids</dd></div><div><dt>Dance</dt><dd>Dense sound, bright attack</dd></div><div><dt>Grit</dt><dd>Forward midrange</dd></div><div><dt>Room</dt><dd>Natural dynamics</dd></div><div><dt>Vista</dt><dd>Wide, spacious image</dd></div><div><dt>Spark</dt><dd>Crisp attacks</dd></div><div><dt>Grain</dt><dd>Natural midrange texture</dd></div><div><dt>Dub</dt><dd>Rounded lows, softer highs</dd></div></dl></div>
       </article>
-      <article>
-        <p class="eyebrow">02 / SHAPE</p>
-        <h2>Listen in context.</h2>
-        <p>Adjust Loudness, Tone, Excite and Width. Open EQ to refine the balance or check the four bands in Stereo while watching the correlation meter.</p>
+      <article class="studio-step">
+        <div>
+          <p class="eyebrow">02 / FINE-TUNE</p>
+          <h3>Four controls, four decisions.</h3>
+          <p>If the vocal gets too bright, try less Tone. If the snare needs more edge, bring up Excite. Use the EQ and Stereo views to check what you hear.</p>
+          <dl>
+            <div><dt>Loudness</dt><dd>Adjust by up to 6 dB in either direction. Check integrated LUFS for the result across the track.</dd></div>
+            <div><dt>Tone</dt><dd>Scale the EQ curve. At 100% you hear the suggested balance. At 0% the EQ is off.</dd></div>
+            <div><dt>Excite</dt><dd>Adjust the added harmonics. Turn it down to hear how much texture they bring.</dd></div>
+            <div><dt>Width</dt><dd>Adjust the stereo spread and check Low, Body, Mid and Air alongside the correlation meter.</dd></div>
+          </dl>
+        </div>
+        <a class="detail-screen" href="jr-master-media/eq.png" aria-label="Enlarge screenshot — The four mastering controls and the learned EQ curve"><img src="jr-master-media/eq.png" alt="The four mastering controls and the learned EQ curve" width="1360" height="850" loading="lazy"></a>
       </article>
-      <article>
-        <p class="eyebrow">03 / COMPARE</p>
-        <h2>Make the call by ear.</h2>
-        <p>In the standalone app, keep a master as A and refine B. Match playback levels, switch between the two and export B as a WAV when it feels right.</p>
+      <article class="studio-step">
+        <div>
+          <p class="eyebrow">03 / COMPARE</p>
+          <h3>Which version keeps the punch?</h3>
+          <p>A louder pass can sound better at first. In the standalone app, compare at matched playback levels and listen for the snare attack and the space after it.</p>
+          <dl>
+            <div><dt>Keep A</dt><dd>Choose Keep Master as A. Adjust B, then press A on the keyboard to switch without losing your place.</dd></div>
+            <div><dt>Level match</dt><dd>Level match turns down playback for a fair comparison. The meters still show the file values and the export stays unchanged.</dd></div>
+            <div><dt>Export B</dt><dd>Check true peak and gain reduction on the loudest section. Export the current B version as a WAV.</dd></div>
+          </dl>
+        </div>
+        <figure class="meter-detail">
+          <a class="detail-screen" href="jr-master-media/meters.png" aria-label="Enlarge screenshot — Audio Unit loudness, true peak and gain reduction meters"><img src="jr-master-media/meters.png" alt="Audio Unit loudness, true peak and gain reduction meters" width="1360" height="850" loading="lazy"></a>
+          <figcaption>Audio Unit · Meters show loudness, true peak and gain reduction. A/B file comparison is in the Mac app.</figcaption>
+        </figure>
       </article>
+    </section>
+    <section class="wrap studio-options" id="options" aria-labelledby="options-title">
+      <h2 id="options-title">Choose how you work.</h2>
+      <div>
+        <details><summary>Master a file in the Mac app</summary><p>Open a stereo mix, keep one version as A and refine B. Use Match Reference to guide the tonal balance with another track.</p></details>
+        <details><summary>Compare an existing master</summary><p>Compare Master lets you audition another render of the same song without changing your settings. Use the same start point, sample rate and frame count. Files are not aligned automatically.</p></details>
+        <details><summary>Work on the master bus in a DAW</summary><p>Insert the Audio Unit and play the section you want it to learn. Alternatively, choose File to analyze the loudest continuous eight seconds of a mix file. Processing applies to the live input. Bounce from your DAW.</p></details>
+      </div>
     </section>
     <section class="wrap preview-next">
       <p class="eyebrow">IN DEVELOPMENT</p>
-      <h2>In your session or on its own.</h2>
-      <p>JR MASTER is in development for macOS as a standalone app and an Audio Unit. The screens above show the Audio Unit in a test host. Use the standalone app to work with a stereo file and compare its tonal balance with a reference track.</p>
+      <h2>Follow JR MASTER for Mac.</h2>
+      <p>JR MASTER is in development for macOS as a standalone app and an Audio Unit. Screens show the Audio Unit running in a test host.</p>
       <a class="button primary" href="index.html?product=jr-master#notes">Get JR MASTER updates ↗</a>
     </section>
   </main>
