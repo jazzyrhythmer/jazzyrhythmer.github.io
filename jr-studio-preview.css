@@ -107,3 +107,7 @@
 
 .meter-detail { margin: 0; }
 .meter-detail figcaption { margin-top: 12px; font: 12px/1.6 monospace; color: #aaa; }
+
+/* Keep both parts of the mastering headline within the text column. */
+.master-intro { container-type: inline-size; min-width: 0; }
+.master-intro h2 { font-size: min(10.3cqi, 58px); }
