@@ -1,0 +1,8 @@
+.jr-session ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);padding:0;margin:2rem 0}
+.jr-session li{border-top:1px solid #8888;padding-top:1rem}
+.jr-session li span,.jr-session .jr-host{font:500 .82rem/1.5 ui-monospace,monospace;letter-spacing:.06em}
+.jr-session li span{color:var(--accent,currentColor)}
+.jr-session li h3{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.2;letter-spacing:-.03em;margin:.8rem 0}
+.jr-session li p{font-size:1rem;line-height:1.6;margin:0;max-width:40ch}
+.jr-session .jr-host{margin-bottom:0}
+@media(max-width:760px){.jr-session ol{grid-template-columns:1fr}.jr-session li{display:grid;grid-template-columns:2.2rem auto}.jr-session li h3{margin:0 0 .4rem}.jr-session li p{grid-column:2;max-width:none}}
