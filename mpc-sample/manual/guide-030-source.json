@@ -1,18 +1,18 @@
 {
   "index.html": {
-    "version": "0.3.0",
+    "version": "0.5.0",
     "source": "MANUAL_020_EN.md",
-    "source_sha256": "05e1b8439d26f60e593f0bd0a7c957ddfb867ddbcf869bd1946a277fac9cf656",
-    "sections": 35,
+    "source_sha256": "265a8e6a1e17c0399180dd0c2e15b54aae371a31d5e6a1937851e7d27f723885",
+    "sections": 53,
     "publication_performed_by_generator": false,
-    "upstream": "Melodee v0.8.2"
+    "upstream": "Melodee v1.0.3"
   },
   "quickstart.html": {
-    "version": "0.3.0",
+    "version": "0.5.0",
     "source": "FIRST_GROOVE_020_EN.md",
-    "source_sha256": "dfe6e629e8a33b1ba6c474947f5def4450b3a0134254f917459ed3525b3f3641",
-    "sections": 15,
+    "source_sha256": "52c6e992a64dbb855ab1e656a2d4542621bb7a1b15fa64341e798dc9132f0e09",
+    "sections": 19,
     "publication_performed_by_generator": false,
-    "upstream": "Melodee v0.8.2"
+    "upstream": "Melodee v1.0.3"
   }
 }

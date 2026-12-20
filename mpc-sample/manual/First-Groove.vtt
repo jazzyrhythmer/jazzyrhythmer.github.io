@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.857
+Build five parts, then arrange four.
+T2–T6   /   START WITH AN EMPTY PROJECT
+
+00:00:06.857 --> 00:00:13.714
+Save your work. Open Project with SHIFT + pad 16.
+B3 NEW   >   B3 EMPTY
+
+00:00:13.714 --> 00:00:20.571
+Hold TAP TEMPO and turn to 140 BPM.
+SEQ   >   B1 CLIPS   >   A1
+
+00:00:20.571 --> 00:00:27.429
+Hold PAD BANK and tap 2. Choose Plugin.
+RHYTHMER KIT   >   DRUM-X / 909 CLUB
+
+00:00:27.429 --> 00:00:34.286
+In SAMPLE, record pads 1, 2 and 4 in bank A.
+SEQ RECORD   >   PLAY   >   SEQ RECORD
+
+00:00:34.286 --> 00:00:41.143
+PAD BANK + 3. Choose FMini-1 and SUB BASS.
+HOLD SAMPLE   >   ROOT C   >   MINOR
+
+00:00:41.143 --> 00:00:48.000
+Play C, Ab, Bb, G. One root per bar.
+STEPS   1   /   7   /   11   /   13
+
+00:00:48.000 --> 00:00:54.857
+PAD BANK + 4. Load FM-106.
+PRESETS   >   A68 SYNTH PAD
+
+00:00:54.857 --> 00:01:01.714
+Play a chord on beat 1. Release on beat 4.
+Cm7   /   Abmaj7   /   Bbadd9   /   Gm7
+
+00:01:01.714 --> 00:01:08.571
+PAD BANK + 5. Load Acid Engine and SQUELCH.
+T5 A1   >   RECORD THE GUIDE NOTES
+
+00:01:08.571 --> 00:01:15.429
+PAD BANK + 6. Load Break Engine.
+BREAK GEN   >   LOAD A   >   2 BARS
+
+00:01:15.429 --> 00:01:22.286
+Select a track and adjust its level.
+PAD FX + KNOB FX   >   MIXER
+
+00:01:22.286 --> 00:01:29.143
+SHIFT + pad 16. Save FIRST GROOVE.
+B1 SAVE AS   >   USE FOLDER   >   SAVE
+
+00:01:29.143 --> 00:01:36.000
+On track 2, open CLIPS and press SHIFT + B3.
+KIT LANE   >   PAD 4   >   HAT
+
+00:01:36.000 --> 00:01:42.857
+Adjust density, ghost notes and end fill.
+B2 PREVIEW   >   B2 REVERT
+
+00:01:42.857 --> 00:01:49.714
+On T6 open BREAK GEN, then BRK PERF.
+ROLLS   >   HOLD PAD 7 ON BEAT 4
+
+00:01:49.714 --> 00:01:56.571
+Before restarting, press B1 GEN.
+KEEP PERF   >   1 BAR   >   B3 KEEP
+
+00:01:56.571 --> 00:02:03.429
+From CLIPS, press SHIFT + B3.
+MIX SNAPSHOTS   >   SHIFT + PAD 1
+
+00:02:03.429 --> 00:02:10.286
+Press PLAY. Tap pad 1 to recall the mix.
+K1   1 BAR   /   LINEAR   /   K3   100%
+
+00:02:10.286 --> 00:02:17.143
+Stop. In GEN choose ARRANGE SONG.
+PAD 2   >   TRACKS 2–5   >   B3 APPEND
+
+00:02:17.143 --> 00:02:24.000
+Start with the pad.
+T4 PAD
+
+00:02:24.000 --> 00:02:37.714
+Bring in bass and drums.
+T2 KIT  +  T3 BASS  +  T4 PAD
+
+00:02:37.714 --> 00:02:44.571
+Swap chords for acid.
+T2 KIT  +  T3 BASS  +  T5 ACID
+
+00:02:44.571 --> 00:02:58.286
+Play all four parts.
+T2 KIT  +  T3 BASS  +  T4 PAD  +  T5 ACID
+
+00:02:58.286 --> 00:03:05.143
+Leave the two upper voices.
+T4 PAD  +  T5 ACID
+
+00:03:05.143 --> 00:03:18.857
+Pull the bass out.
+T2 KIT  +  T4 PAD  +  T5 ACID
+
+00:03:18.857 --> 00:03:25.714
+Finish on the kit.
+T2 KIT
+
+00:03:25.714 --> 00:03:32.571
+Save GROOVE LIVE. Open it again.
+PROJECT   >   B1 SAVE   >   B2 OPEN
+

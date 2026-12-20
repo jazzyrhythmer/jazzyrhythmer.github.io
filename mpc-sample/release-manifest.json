@@ -1,32 +1,32 @@
 {
   "status": "published",
   "downloads_enabled": true,
-  "version": "0.4.0",
-  "release_tag": "v0.4.0",
-  "release_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.4.0",
+  "version": "0.5.0",
+  "release_tag": "v0.5.0",
+  "release_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/tag/v0.5.0",
   "packages": [
     {
       "kind": "SD",
-      "file": "RHYTHMER-OS-0.4.0-SD-motion.zip",
-      "bytes": 175398826,
-      "sha256": "04bac6307c5b17140855fb6424a5d7ca0a084f996c5f074b8eb5b34d50a8d479",
-      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SD-motion.zip",
-      "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SD-motion.zip.sha256"
+      "file": "RHYTHMER-OS-0.5.0-SD.zip",
+      "bytes": 248634073,
+      "sha256": "09d3b6bbb15f1ccccd227148fda2268319c909632ace9edd095e4ec9048f85bc",
+      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip",
+      "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip.sha256"
     },
     {
       "kind": "SOURCE",
-      "file": "RHYTHMER-OS-0.4.0-SOURCE-motion.zip",
-      "bytes": 217605920,
-      "sha256": "93e33f7ba7e716525504aaa5fc76dbe17dd8ceca026ff93ff10d480536578f0c",
-      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SOURCE-motion.zip",
-      "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SOURCE-motion.zip.sha256"
+      "file": "RHYTHMER-OS-0.5.0-SOURCE.zip",
+      "bytes": 238057158,
+      "sha256": "0fa486e2d440ed9ffa14d9f6cc0689110ce2ff8af8facb049b42b538a28466df",
+      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip",
+      "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip.sha256"
     },
     {
       "kind": "NEW-ENGINE-SOURCE",
       "file": "RHYTHMER-NEW-ENGINE-SOURCES.zip",
       "bytes": 4811230,
       "sha256": "38e24d4105314ad3c4b2930e43b414e43db6e2c8e0c37acb58c20f75802a4ae0",
-      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-NEW-ENGINE-SOURCES.zip"
+      "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-NEW-ENGINE-SOURCES.zip"
     }
   ],
   "visible_engine_entries": 26,
@@ -38,8 +38,8 @@
     "1.4.0.7",
     "1.4.0.8"
   ],
-  "physical_device_validated": true,
+  "physical_device_validated": false,
   "update_method": "FULL SD package; matching application, plug-ins and catalogue are required",
-  "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.4.0/RHYTHMER-OS-0.4.0-SD-motion.zip.sha256",
-  "revision": "melodee0132-motion-04bac6307c5b"
+  "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip.sha256",
+  "revision": "performance-09d3b6bbb15f"
 }
