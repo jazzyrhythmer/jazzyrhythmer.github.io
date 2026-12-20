@@ -16,8 +16,8 @@
     {
       "kind": "SOURCE",
       "file": "RHYTHMER-OS-0.5.0-SOURCE.zip",
-      "bytes": 231482488,
-      "sha256": "d8bb6f3972dec4b3a230e3c0ce4f71a80ba8a6d41708eed3a87c3bfb9eac8ff1",
+      "bytes": 231481716,
+      "sha256": "1d669a1b472850525337ee44ad1fb88583ed095fad4716c0cd2d82759f498f36",
       "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip",
       "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip.sha256"
     },
