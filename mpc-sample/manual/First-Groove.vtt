@@ -77,36 +77,44 @@ Press PLAY. Tap pad 1 to recall the mix.
 K1 1 BAR  /  LINEAR  /  K3 100%
 
 00:02:10.286 --> 00:02:17.143
-Stop. SEQ > B1 CLIPS > SHIFT + B3
-ARRANGE SONG > PAD 2 > B3 APPEND
+A simple arrangement example. Stop playback.
+SEQ > B1 CLIPS > SHIFT + B3 > ARRANGE SONG
+PAD 2 > B3 APPEND
 
 00:02:17.143 --> 00:02:24.000
-Start with the pad.
-T4 PAD
+Start with the pad.  /  T4 PAD
+Listen for when each part comes in or drops out.
+You can refine the transitions later.
 
 00:02:24.000 --> 00:02:37.714
-Bring in bass and drums.
-T2 KIT  +  T3 BASS  +  T4 PAD
+Bring in bass and drums.  /  T2 KIT  +  T3 BASS  +  T4 PAD
+Each track plays its own A1 clip.
+Blank regions are silent.
 
 00:02:37.714 --> 00:02:44.571
-Swap chords for acid.
-T2 KIT  +  T3 BASS  +  T5 ACID
+Swap chords for acid.  /  T2 KIT  +  T3 BASS  +  T5 ACID
+Try a short drum fill in the last bar
+to lead into the drop.
 
 00:02:44.571 --> 00:02:58.286
-Play all four parts.
-T2 KIT  +  T3 BASS  +  T4 PAD  +  T5 ACID
+Play all four parts.  /  T2 KIT  +  T3 BASS  +  T4 PAD  +  T5 ACID
+For a stronger entrance, try leaving a beat
+of silence just before the drop.
 
 00:02:58.286 --> 00:03:05.143
-Leave the two upper voices.
-T4 PAD  +  T5 ACID
+Leave the two upper voices.  /  T4 PAD  +  T5 ACID
+Try opening the filter slowly on the pad
+as the drums drop out.
 
 00:03:05.143 --> 00:03:18.857
-Pull the bass out.
-T2 KIT  +  T4 PAD  +  T5 ACID
+Pull the bass out.  /  T2 KIT  +  T4 PAD  +  T5 ACID
+Try changing the hi-hat rhythm in the second
+half of this section.
 
 00:03:18.857 --> 00:03:25.714
-Finish on the kit.
-T2 KIT
+Finish on the kit.  /  T2 KIT
+Now that the structure is in place, fine-tune
+the fills, transitions and ending.
 
 00:03:25.714 --> 00:03:32.571
 Save GROOVE LIVE. Open it again.
