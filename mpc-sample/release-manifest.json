@@ -8,16 +8,16 @@
     {
       "kind": "SD",
       "file": "RHYTHMER-OS-0.5.0-SD.zip",
-      "bytes": 251778269,
-      "sha256": "872d7be75b136d08fa0d2ff50de36ed48a809c7ee349b897a17b61ade1ad725a",
+      "bytes": 252164918,
+      "sha256": "5c821b162848c0ecef31c88e42a4b253bce77dfb9b9d0bc6961f6a261449b2c8",
       "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip",
       "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip.sha256"
     },
     {
       "kind": "SOURCE",
       "file": "RHYTHMER-OS-0.5.0-SOURCE.zip",
-      "bytes": 231481716,
-      "sha256": "1d669a1b472850525337ee44ad1fb88583ed095fad4716c0cd2d82759f498f36",
+      "bytes": 231481936,
+      "sha256": "cadb252fb9fa2d5f3222c5e39b23d8ab20b9a777cd687005251f1978a825a77d",
       "url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip",
       "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SOURCE.zip.sha256"
     },
@@ -41,5 +41,5 @@
   "physical_device_validated": false,
   "update_method": "FULL SD package; matching application, plug-ins and catalogue are required",
   "checksum_url": "https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os/releases/download/v0.5.0/RHYTHMER-OS-0.5.0-SD.zip.sha256",
-  "revision": "guide-872d7be75b13"
+  "revision": "guide-5c821b162848"
 }
