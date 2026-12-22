@@ -1,0 +1,88 @@
+:root{--ink:#151614;--paper:#efede3;--line:#86867870;--hot:#ff8750;--green:#d7e594;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--paper);background:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+figure,h1,h2,h3,p{margin:0}
+.wrap{width:min(92%,1280px);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+button,summary{cursor:pointer;font:inherit;color:inherit}
+:focus-visible{outline:3px solid #378cfe;outline-offset:4px}
+.skip{position:absolute;left:-1000px;z-index:8;background:var(--ink);color:white;padding:12px}
+.skip:focus{left:10px}
+header{border-bottom:1px solid var(--line)}
+.nav,nav,.actions,.switches{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.nav{justify-content:space-between;min-height:78px;font-size:15px;font-weight:600;padding:15px 0}
+.nav img{width:122px}
+nav a{text-decoration:none;padding:8px 0}
+nav a:hover,.textlink:hover{text-decoration:underline;text-decoration-thickness:2px}
+footer{border-top:1px solid var(--line)}
+.hero,.spread,.end,.deck{display:grid;grid-template-columns:4fr 6fr;gap:5%;align-items:center}
+.hero{padding:clamp(50px,7vw,112px) 0;grid-template-columns:41% 54%}
+.label,small,.switches button,.eyebrow{font:600 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+small{display:block;color:#c4c4b8;text-transform:none;margin-top:20px}
+.orange{color:var(--hot)}
+.hero h1 img{width:75%;margin:28px 0 38px}
+h2{font-size:clamp(44px,5.2vw,82px);font-weight:800;letter-spacing:-.06em;line-height:.99;margin:18px 0 28px}
+.hero h2{font-size:clamp(39px,4.55vw,70px)}
+em{font-style:normal;color:var(--green)}
+p{max-width:62ch;margin:14px 0 24px}
+.hero p,#packs>p{font-size:clamp(17px,1.4vw,21px);color:#cdcdc4}
+.rig{border:9px solid #282926;border-radius:18px;box-shadow:0 0 0 2px #585954,0 24px 38px #0005;background:black;overflow:hidden}
+.button,.textlink{display:inline-block;font-size:16px;font-weight:700;text-decoration:none}
+.button{padding:14px 19px;background:var(--hot);color:var(--ink);border-radius:6px}
+.button:hover{background:var(--green)}
+.paper{background:var(--paper);color:var(--ink);color-scheme:light}
+.block{padding-block:clamp(54px,7vw,110px)}
+.spread{grid-template-columns:60% 35%}
+.spread img,.deck img{border:1px solid var(--line);border-radius:5px}
+h3{font-size:clamp(30px,3vw,46px);line-height:1.04;letter-spacing:-.048em;margin:12px 0}
+.switches{gap:7px;margin:30px 0 22px}
+.switches button{border:1px solid var(--line);border-radius:4px;background:transparent;padding:12px 16px}
+.switches button[aria-pressed=true]{background:var(--green);color:var(--ink)}
+.paper button[aria-pressed=true],.paper .button{background:var(--ink);color:var(--paper)}
+.paper .button:hover{color:var(--green)}
+.deck{grid-template-columns:minmax(195px,27%) 1fr;gap:4%;padding:3%;border-block:1px solid var(--line);margin-top:40px;background:#20211f}
+.deck img{width:100%;aspect-ratio:1}
+.deck .label{color:var(--green)}
+.deck p{font-size:16px;color:#d2d2cb;max-width:75ch}
+audio{width:100%;max-width:640px}
+#sleeves{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 16px;margin-bottom:32px}
+#sleeves button{background:none;border:0;padding:0;color:inherit;text-align:left;align-self:start}
+#sleeves img{aspect-ratio:1;width:100%;margin-bottom:9px}
+#sleeves span{display:block;font-size:14px;font-weight:600}
+#sleeves [aria-pressed=true]{color:var(--green)}
+#sleeves [aria-pressed=true] img,#sleeves button:hover img{outline:2px solid var(--green);outline-offset:3px}
+.end{grid-template-columns:49% 46%}
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{font-weight:650}
+details p{margin-bottom:0}
+.book{padding:50px 0 90px;display:grid;grid-template-columns:minmax(215px,26%) minmax(0,1fr);gap:6%}
+.book aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding:6px}
+.book h1{font-size:clamp(42px,6vw,78px);line-height:1.03;letter-spacing:-.06em}
+.book h2{font-size:clamp(32px,4vw,52px);line-height:1.08;margin:14px 0}
+.book article{border-top:2px solid;padding:35px 0;scroll-margin-top:12px}
+.book article img{max-height:520px;width:auto;margin:24px auto;border:1px solid var(--line)}
+.book section{max-width:820px}
+.book ol{padding-left:1.6em}
+.book li{padding-left:.4em;margin:16px 0}
+.book li::marker{font-weight:700}
+.book .tip{border-left:4px solid #777d37;padding:14px 16px;background:#e1e3ce;max-width:none}
+.book .label{color:#7c381b}
+.book input{display:block;width:100%;min-height:46px;border:1px solid;border-radius:4px;padding:10px;font:inherit;margin:10px 0;background:#fff;color:#151614}
+.book aside a{display:block;padding:7px 0;text-decoration:none;font-size:15px;border-bottom:1px solid var(--line)}
+.book aside a:hover{text-decoration:underline}
+.book aside details{padding:8px 0;border:none}
+.book aside small{color:#4d4d45;margin-top:4px}
+.book button{border:1px solid var(--line);background:transparent;border-radius:4px;padding:8px 14px}
+.book .links{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;font-weight:600;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:960px){#sleeves{grid-template-columns:repeat(4,1fr)}.actions{gap:14px}.hero h1 img{margin:20px 0}.spread{grid-template-columns:55% 40%}}
+@media(max-width:760px){
+.wrap{width:90%}.nav{gap:12px;font-size:14px}.nav img{width:92px}nav{gap:14px}
+.hero,.spread,.end,.book{grid-template-columns:1fr;gap:32px}.hero h2{font-size:clamp(46px,11vw,72px)}.hero h1 img{width:60%;max-width:250px}
+.rig{border-width:5px;border-radius:10px}.deck{display:block;padding:20px}.deck img{float:left;width:24%;margin:0 15px 15px 0}
+.deck p{clear:both}.deck h3{font-size:25px}.label{font-size:12px}
+#sleeves{grid-template-columns:repeat(3,1fr)}.book aside{position:static;max-height:none;overflow:visible;padding:0}.book{padding-top:24px}.switches button{padding:11px 12px}
+}
+@media(max-width:560px){#sleeves{grid-template-columns:repeat(2,1fr)}.nav{font-size:13px}.nav img{width:76px}nav{gap:12px}.hero p{font-size:18px}.deck .label{font-size:11px}.book h1{font-size:38px}}
+@media print{header,footer,.book aside,.links,.skip{display:none}.book{display:block}body,.paper{color:black;background:white}.book article img{max-height:250px}.book article{break-inside:avoid}}
