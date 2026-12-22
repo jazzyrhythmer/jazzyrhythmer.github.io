@@ -1,33 +1,63 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JR SMPL — Pad sampler for iPhone &amp; iPad | Jazzy Rhythmer</title>
-<meta name="description" content="Chop breaks, play 64 pads and build a song on iPhone and iPad. Explore JR SMPL, listen to drum packs and read the manual.">
+<title>JR SMPL — Pad Sampler &amp; Groovebox for iPhone and iPad | Jazzy Rhythmer</title>
+<meta name="description" content="A pad sampler for iPhone and iPad inspired by the workflow of vintage samplers. Chop a break, find the pocket with DRUNK, color the mix with EMUL and play live XY effects.">
 <meta name="theme-color" content="#151614"><link rel="canonical" href="https://jazzyrhythmer.github.io/jr-smpl/">
-<meta property="og:title" content="JR SMPL — Pad sampler and sequencer"><meta property="og:image" content="https://jazzyrhythmer.github.io/jr-smpl/media/tablet-SAMPLE.png">
-<link rel="icon" href="../icon-jr-smpl.png"><link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script><script src="player.js" defer></script></head>
+<meta property="og:title" content="JR SMPL — The sampler I always wanted."><meta property="og:image" content="https://jazzyrhythmer.github.io/jr-smpl/media/tablet-SAMPLE.png">
+<link rel="icon" href="../icon-jr-smpl.png"><link rel="stylesheet" href="style.css?v=2">
+<script src="catalog.js" defer></script><script src="player.js?v=2" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap nav"><a href="../software.html" aria-label="JR Audio Software"><img src="../jr-audio-software-logo-chalk.svg" alt="JR Audio Software"></a><nav><a href="#tour">Tour</a><a href="#packs">Packs</a><a href="manual/">Manual</a><a href="support/">Support</a></nav></div></header>
+<header><div class="wrap nav"><a href="../software.html" aria-label="JR Audio Software"><img src="../jr-audio-software-logo-chalk.svg" alt="JR Audio Software"></a><nav><a href="#tour">Tour</a><a href="#feel">Sound</a><a href="#packs">Packs</a><a href="manual/">Manual</a><a href="support/">Support</a></nav></div></header>
 <main id="main">
 <section class="wrap hero">
-<div><div class="label orange">Pad sampler &amp; sequencer</div>
+<div><div class="label orange">Pad sampler &amp; groovebox</div>
 <h1><img src="../wordmark-jr-smpl-chalk.svg" alt="JR SMPL"></h1>
-<h2>Make a beat<br>out of <em>anything.</em></h2>
-<p>Catch a sound on your phone. Chop it, play the pads and find the swing that makes the loop feel like yours.</p>
-<div class="actions"><a class="button" href="#packs">▶ &nbsp; Hear the drums</a><a class="textlink" href="manual/#start">First beat ↗</a></div>
-<small>Coming to iPhone and iPad · $4.99 US</small></div>
+<h2>The sampler<br>I always <em>wanted.</em></h2>
+<p>I wanted the workflow I love on vintage samplers, right on my iPhone and iPad. Record a break, chop it across the pads and play it until the groove feels right.</p>
+<address>— Jazzy Rhythmer</address>
+<div class="actions"><button class="button" id="preview" type="button">▶ &nbsp; Play Lobby Wax</button><a class="textlink" href="manual/#start">First beat ↗</a></div>
+<small>Coming to iPhone and iPad · $9.99 US</small></div>
 <figure class="rig"><img src="media/tablet-SAMPLE.png" width="1500" height="1125" alt="JR SMPL on iPad with the selected kick waveform and sixteen playable pads"></figure>
 </section>
 <section class="paper" id="tour"><div class="wrap block">
-<div class="label">01 &nbsp; / &nbsp; The instrument</div><h2>Follow the beat.</h2>
+<div class="label">01 &nbsp; / &nbsp; The workflow</div><h2>Flip a break.</h2><p class="intro">Cut a kick, a snare, a hat and a little room sound from one loop. Play them out of order. When the last hit starts to feel like the first beat of a new loop, hit record.</p><a class="textlink" href="manual/#flip">Try the four-pad exercise ↗</a>
 <div class="switches" id="views" aria-label="Explore screens" role="group"></div>
 <div class="spread"><figure><a id="zoom" href="media/tablet-TRIM.png" aria-label="Open full screen capture"><img id="screen" src="media/tablet-TRIM.png" width="1500" height="1125" loading="lazy" alt="Trim a drum sample on iPad"></a></figure>
 <div id="lesson" aria-live="polite"><h3>Keep the attack.</h3><p>Pinch to zoom into the waveform. Move START just before the hit and audition the cut on the pad.</p><a class="textlink" href="manual/#trim">Read the chapter ↗</a></div></div>
 </div></section>
+<section id="feel"><div class="wrap block">
+<div class="label orange">02 &nbsp; / &nbsp; The feel</div><h2>Where the beat gets personal.</h2>
+<p class="intro">The vintage samplers I love make you listen closely. A snare just behind the beat. A little grit on the hats. A split second of silence before the drums come back. I wanted those decisions right under my fingers.</p>
+<div class="feature">
+<div class="copy"><div class="label">01 &nbsp; / &nbsp; DRUNK</div><h3>Let the snare lean back.</h3>
+<p>Keep the kick steady and let the hats move. Set the basic swing, then dial in a separate eighth-note groove as the pattern plays. Assign a feel to the whole kit or treat a single pad differently. Your recorded MIDI stays intact.</p>
+<p class="try"><b>Try it</b> In PAD ASSIGN, set the kick to SKIP and the chop to SAMPLE. Bring up AMOUNT slowly. Listen to the space between the two. The chop keeps the velocity you played.</p>
+<a class="textlink" href="manual/#roles">Dial in DRUNK ↗</a></div>
+<figure><a href="media/tablet-DRUNK.png"><img loading="lazy" src="media/tablet-DRUNK.png" alt="DRUNK groove editor showing the swing and humanize controls" width="1500" height="1125"></a></figure>
+</div>
+<div class="feature">
+<div class="copy"><div class="label">02 &nbsp; / &nbsp; EMUL</div><h3>Same break. Six colors.</h3>
+<p>Take a clean loop through six sampler models. Listen for the change in the bite of the snare and the grain of the hi-hat. Shape the tone, adjust the mix and switch back to clean without touching the original recording.</p>
+<p class="try"><b>Try it</b> Hold EMUL and choose S950. In SHAPE, pull back the recording bandwidth. Tap EMUL on the main panel to compare the two sounds.</p>
+<a class="textlink" href="manual/#emul">Explore all six models ↗</a></div>
+<figure><a href="media/tablet-EMUL.png"><img loading="lazy" src="media/tablet-EMUL.png" alt="EMUL shaping controls for the S950 model" width="1500" height="1125"></a></figure>
+</div>
+<div class="feature">
+<div class="copy"><div class="label">03 &nbsp; / &nbsp; PERFORM FX</div><h3>Play the transition.</h3>
+<p>Reach four effects above the sample pads, or switch to PERFORM for two banks of eight XY pads. Sweep a filter with one finger. On a delay pad, put time on one axis and feedback on the other. Hold a position, record the move or release it on the one.</p>
+<p class="try"><b>Try it</b> Let the last snare of the bar echo. Bring the drums back dry on the next kick. Resample that phrase and play it as a new fill.</p>
+<a class="textlink" href="manual/#xy">Set up a live move ↗</a></div>
+<figure><a href="media/tablet-QUICK.png"><img loading="lazy" src="media/tablet-QUICK.png" alt="Performance effect controls directly above the playable sample pads" width="1500" height="1125"></a></figure>
+</div>
+</div></section>
+<section class="session"><div class="wrap block"><div class="label">Beyond the loop</div><h2>Turn the loop into a track.</h2>
+<div class="columns"><div><h3>Play the bass.</h3><p>Put an instrument on a pad. Set a key and scale, play a bass line on the grid and adjust the note lengths against the kick.</p><a href="manual/#play">Instruments &amp; KEYS ↗</a></div>
+<div><h3>Flip the pattern.</h3><p>Copy the first groove. Mute a hit, move a chop and turn the last bar into a fill. Queue the change, then arrange the sections in SONG.</p><a href="manual/#patterns">Patterns &amp; SONG ↗</a></div>
+<div><h3>Print the take.</h3><p>Balance four buses, ride the effects and capture the performance. Send stems or MIDI to a DAW, or open JR SMPL as an AUv3 instrument.</p><a href="manual/#export">Mixdown &amp; stems ↗</a></div></div></div></section>
 <section id="packs" class="wrap block">
-<div class="label orange">02 &nbsp; / &nbsp; Listening room</div><h2>Pick a pocket.</h2>
-<p>Start with Lobby Wax, included with JR SMPL. Each optional pack brings its own sounds, pad layouts and editable patterns. $4.99 each in the US.</p>
+<div class="label orange">03 &nbsp; / &nbsp; Listening room</div><h2>Start with the drums.</h2>
+<p>Lobby Wax comes with the sampler. Tap a cover to hear the drums. In the app, load the matching kit and play your own chops over the groove. Each of the 17 optional packs is $4.99 US and includes its own kits and editable patterns.</p>
 <div class="deck"><img width="260" height="260" src="media/kit00.png" alt="Lobby Wax cover" id="cover">
 <div><div id="now" aria-live="polite"><span class="label">Included</span><h3>Lobby Wax</h3></div>
 <p id="sound"></p>
@@ -36,8 +66,8 @@
 <div id="sleeves"></div><noscript>Enable JavaScript to browse the other pack previews.</noscript>
 <a class="textlink" href="manual/#packs">Load a kit and play its patterns ↗</a>
 </section>
-<section class="paper"><div class="wrap block end"><div><div class="label">03 &nbsp; / &nbsp; Field guide</div><h2>From one hit<br>to a whole song.</h2><a class="button" href="manual/">Read the manual ↗</a></div>
-<div><details open><summary>What comes with the app?</summary><p>One purchase includes sampling, sequencing, instruments, effects, the mixer and Lobby Wax. Extra drum packs are optional one-time purchases. Local prices may vary.</p></details>
+<section class="paper"><div class="wrap block end"><div><div class="label">04 &nbsp; / &nbsp; Field guide</div><h2>From one hit<br>to a whole song.</h2><a class="button" href="manual/">Read the manual ↗</a></div>
+<div><details open><summary>What comes with the app?</summary><p>The $9.99 US app includes all the sampling and sequencing tools, DRUNK, EMUL, instruments, performance effects, the mixer and Lobby Wax. Extra packs are $4.99 US each. Both the app and packs are one-time purchases. Prices vary by storefront.</p></details>
 <details><summary>Can I use it with another music app?</summary><p>Load JR SMPL as an AUv3 instrument in a compatible host, or use instrument and effect Audio Units inside JR SMPL. <a href="manual/#host">Host setup</a></p></details>
 <details><summary>How do I finish a beat in a DAW?</summary><p>Export a mix to listen back, stems to rebalance parts, or MIDI to change the sounds. Keep an editable project with the original samples. <a href="manual/#export">Export guide</a></p></details></div></div></section>
 </main><footer class="wrap nav"><span>© Jazzy Rhythmer</span><nav><a href="privacy/">Privacy</a><a href="support/">Support</a><a href="../software.html">Software ↗</a></nav></footer></body></html>

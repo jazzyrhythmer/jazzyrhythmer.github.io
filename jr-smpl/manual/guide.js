@@ -1,6 +1,6 @@
 const search=document.querySelector('#search'), articles=[...document.querySelectorAll('article')], clear=document.querySelector('#clear'), toc=document.querySelector('aside details');
 const terms=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
-const content=articles.map(a=>terms(a.innerText));
+const content=articles.map(a=>terms([...a.querySelectorAll("h2,p,li")].map(t=>t.textContent).join(" ")));
 function filter(){
  const q=terms(search.value).split(' ').filter(Boolean);
  let total=0;

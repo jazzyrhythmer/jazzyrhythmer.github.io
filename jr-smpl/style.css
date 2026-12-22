@@ -86,3 +86,29 @@ details p{margin-bottom:0}
 }
 @media(max-width:560px){#sleeves{grid-template-columns:repeat(2,1fr)}.nav{font-size:13px}.nav img{width:76px}nav{gap:12px}.hero p{font-size:18px}.deck .label{font-size:11px}.book h1{font-size:38px}}
 @media print{header,footer,.book aside,.links,.skip{display:none}.book{display:block}body,.paper{color:black;background:white}.book article img{max-height:250px}.book article{break-inside:avoid}}
+.hero h2{font-size:clamp(38px,4.55vw,70px)}
+.hero address{font-style:normal;color:var(--green);margin:-12px 0 26px;font-size:16px;font-weight:650}
+.hero h1 img{margin-bottom:32px}
+.intro{font-size:clamp(18px,1.65vw,23px);line-height:1.45;max-width:57ch}
+#feel .intro{color:#d4d2c8}
+.feature{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center;padding:clamp(38px,5vw,75px) 0;border-top:1px solid var(--line)}
+.feature:last-child{padding-bottom:0}
+.feature:first-of-type{margin-top:54px}
+.intro+.feature{margin-top:48px}
+.feature:nth-of-type(odd){grid-template-columns:54% 40%}
+.feature:nth-of-type(odd) figure{grid-column:1;grid-row:1}
+.feature figure img{border-radius:6px;background:#292a25}
+.feature .label,.feature a.textlink{color:var(--green)}
+.feature h3{margin-top:16px}
+.try{color:#d4d2c8;border-left:2px solid var(--hot);padding-left:16px;font-size:16px}
+.try b{display:block;color:var(--hot);font-size:14px}
+.session{background:var(--green);color:var(--ink)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:44px}
+.columns>div{border-top:2px solid;display:flex;flex-direction:column;align-items:start;padding:12px 0}
+.columns h3{font-size:clamp(25px,2.25vw,36px);margin:8px 0 0}
+.columns a{margin-top:auto;font-weight:650;font-size:15px}
+#feel .wrap>h2{max-width:17ch}
+@media(max-width:840px){.feature,.feature:nth-of-type(odd){grid-template-columns:1fr;gap:30px}.feature:nth-of-type(odd) figure{grid-column:auto;grid-row:auto}.columns{grid-template-columns:1fr;gap:20px}.columns p{margin:12px 0}.hero h2{font-size:clamp(37px,10vw,68px)}}
+@media(min-width:761px) and (max-width:840px){.hero h2{font-size:36px}}
+@media(max-width:520px){header .nav{flex-wrap:wrap;gap:8px}header .nav nav{width:100%;justify-content:space-between;gap:8px}header .nav img{width:98px}.deck{padding:15px}.deck h3{font-size:24px}.deck img{width:28%}}
+.actions button{border:none;font-family:inherit;min-width:172px}.actions button[aria-pressed=true]{background:var(--green)}

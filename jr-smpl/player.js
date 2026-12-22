@@ -39,7 +39,12 @@ function choose(p,play) {
  if(play){if(!changed&&!audio.paused)audio.pause();else audio.play().catch(e=>{if(current===p&&e.name!=='AbortError')$('player-status').textContent='Press play in the player to try again.'})}
  state();
 }
+const heroPlay=$('preview');
+heroPlay.onclick=()=>choose(editions[0],true);
 function state(){
+ const listening=current===editions[0]&&!audio.paused;
+ heroPlay.textContent=listening?'Ⅱ  Pause Lobby Wax':'▶  Play Lobby Wax';
+ heroPlay.setAttribute('aria-pressed',String(listening));
  for(const b of $('sleeves').children){
  const selected=current.key===b.dataset.key,playing=selected&&!audio.paused;
  b.setAttribute('aria-pressed',String(selected));
