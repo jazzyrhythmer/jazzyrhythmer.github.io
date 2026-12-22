@@ -1,0 +1,18 @@
+:root{--hot:#b9baff;--green:#d7d8ff}
+.hero h2 em{color:var(--hot)}
+.hero{grid-template-columns:40% 56%;gap:4%}
+.hero h2{font-size:clamp(36px,4.25vw,66px)}
+.note{font-size:15px;color:#515149;max-width:48ch}
+.console{background:var(--ink);color:var(--paper);padding:clamp(16px,2.6vw,36px);border-radius:12px;box-shadow:0 18px 40px #1516141f}
+.title,.choices{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.title strong{font-size:clamp(17px,2vw,26px);letter-spacing:-.035em}
+.title span{color:var(--hot);font:600 13px/1.4 ui-monospace,Menlo,monospace}
+canvas{width:100%;display:block;margin:24px 0 16px;background:#0a0a10;border-radius:5px}
+.choices{margin-bottom:25px;gap:5px}
+.choices button{flex:1 0 auto;background:#292a2a;border:1px solid #505051;color:#efede3;font-weight:650;font-size:14px;padding:13px 9px;border-radius:5px}
+.choices button[aria-pressed=true],#tour button[aria-pressed=true]{background:var(--hot);color:#151614}
+.choices button:hover,#tour button:hover{border-color:var(--hot)}
+#play{border:0;min-width:130px}
+#faq h3{margin-bottom:24px}
+#tour p{color:#d2d2ca}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:32px}.hero h2{font-size:clamp(36px,10.6vw,68px)}.end{gap:24px}.switches button{padding:12px 10px}.title span{font-size:12px}.choices button{padding:12px 7px;font-size:13px}}

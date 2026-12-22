@@ -1,123 +1,56 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0d0d">
-  <meta name="description" content="Split a section of a song into vocals, drums, bass and other instruments on your device. Remix the stems and play your chops across sixteen pads.">
-  <meta property="og:title" content="JR STEM — One loop. Four stems.">
-  <meta property="og:description" content="Split a section of a song into vocals, drums, bass and other instruments on your device. Remix the stems and play your chops across sixteen pads.">
-  <meta property="og:image" content="https://jazzyrhythmer.github.io/jr-stem-media/mix.png">
-  <link rel="canonical" href="https://jazzyrhythmer.github.io/jr-stem.html">
-  <link rel="icon" href="icon-jr-stem.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=8d02a1adbe4b">
-  <link rel="stylesheet" href="project-preview.css?v=jr-previews1">
-  <link rel="stylesheet" href="jr-family.css?v=a30446b01b">
-  <link rel="stylesheet" href="jr-studio-preview.css?v=2">
-  <title>JR STEM — One loop. Four stems.</title>
-  <script src="jr-studio-preview.js?v=2" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap masthead">
-    <a class="brand" href="index.html" aria-label="Jazzy Rhythmer home"><span class="monogram">JR<span>▪</span></span><span>JAZZY<br>RHYTHMER</span></a>
-    <nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="software.html" aria-current="page">Software</a><a href="index.html#music">Music</a><a href="index.html#channels">Channels</a><a href="index.html#notes">Studio notes</a></nav>
-  </header>
-  <main id="main">
-    <section class="wrap preview-hero">
-      <a class="back-link text-link" href="software.html#jr-stem">← <img class="jr-company-logo compact" src="jr-audio-software-logo-chalk.svg?v=d7531efdae4a" width="320" height="84" alt="JR Audio Software"></a>
-      <p class="eyebrow">STEM SEPARATION &amp; SAMPLING / LAUNCH IN PREPARATION</p>
-      <h1 class="product-brand-title"><img src="wordmark-jr-stem-chalk.svg" alt="JR STEM" width="868" height="144"></h1>
-      <div class="preview-intro">
-        <div>
-          <h2>One loop. Four stems.</h2>
-          <p>Select a few bars of a song. JR STEM analyzes just that section on your device and splits it into four tracks for vocals, drums, bass and other instruments.</p>
-          <p>Solo the drums for a break, or mute them to make room for your own beat. Then chop the mix across sixteen pads.</p>
-          <a class="button primary" href="#workflow">Explore the workflow ↓</a>
-          <a class="studio-jump" href="#options">MIDI &amp; export ↓</a>
-        </div>
-        <figure class="studio-view">
-          <div class="studio-views" role="group" aria-label="Choose a JR STEM screen">
-            <a href="jr-stem-media/select.png" data-label="Loop a phrase before you separate it.">SELECT</a>
-            <a href="jr-stem-media/mix.png" data-label="Mute the drums and keep the rest of the groove." aria-current="true">MIX</a>
-            <a href="jr-stem-media/chop.png" data-label="Trigger slices from pads or MIDI notes 36–51.">CHOP</a>
-            <a href="jr-stem-media/trim.png" data-label="Tighten one pad without moving the next cut.">TRIM</a>
-          </div>
-          <a class="studio-screen" href="jr-stem-media/mix.png" aria-label="Open full-size screenshot">
-            <img src="jr-stem-media/mix.png" alt="Mute the drums and keep the rest of the groove." width="1060" height="680" fetchpriority="high">
-          </a>
-          <figcaption><span aria-live="polite">Mute the drums and keep the rest of the groove.</span><a href="jr-stem-media/mix.png">Full size ↗</a></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="wrap studio-tour" id="workflow" aria-labelledby="tour-title">
-      <h2 id="tour-title">Build a kit from one break.</h2>
-      <article class="studio-step">
-        <div>
-          <p class="eyebrow">01 / SELECT + MIX</p>
-          <h3>Make room for your drums.</h3>
-          <p>Open an audio or video file and mark IN and OUT as it plays. Only the selected phrase goes through separation, so you can try a short idea first.</p>
-          <dl>
-            <div><dt>Smart Loop</dt><dd>Set a length in bars and audition the seam. Save a second region to come back to later.</dd></div>
-            <div><dt>Four stems</dt><dd>Mute Drums to make space for a new beat. Blend Vocals, Bass and Other until the phrase sits right.</dd></div>
-            <div><dt>Resample</dt><dd>Hold A/B to check the original. Print your mix and loop fade to a new 32-bit float session.</dd></div>
-          </dl>
-        </div>
-        <a class="detail-screen" href="jr-stem-media/select.png" aria-label="Enlarge screenshot — Selected phrase and Smart Loop controls"><img src="jr-stem-media/select.png" alt="Selected phrase and Smart Loop controls" width="1060" height="680" loading="lazy"></a>
-      </article>
-      <article class="studio-step">
-        <div>
-          <p class="eyebrow">02 / TEMPO + KEY</p>
-          <h3>Fit the loop to your beat.</h3>
-          <p>Start with BPM and key detection, then check the suggestions by ear. Keep the chords in tune with your track or let speed change their character.</p>
-          <dl>
-            <div><dt>Repitch</dt><dd>Speed and pitch move together, like changing the speed of a record.</dd></div>
-            <div><dt>Stretch</dt><dd>Change tempo while keeping the pitch, or transpose the sample without changing its length.</dd></div>
-            <div><dt>Warp</dt><dd>Move an early snare onto the beat with a marker. Anchor nearby hits to keep their timing intact.</dd></div>
-          </dl>
-        </div>
-        <div class="tempo-example">
-          <h4>Two bars at 96 BPM</h4>
-          <p>Start with a five-second loop in 4/4. Change the target tempo to compare the results.</p>
-          <label for="target">Target tempo <output for="target" id="bpm">120 BPM</output></label>
-          <input type="range" id="target" disabled min="72" max="144" value="120" step="1">
-          <dl>
-            <div><dt>New length</dt><dd id="duration">4.00 seconds</dd></div>
-            <div><dt>Repitch</dt><dd id="pitch">+3.86 semitones</dd></div>
-            <div><dt>Stretch</dt><dd>Original pitch</dd></div>
-          </dl>
-          <small>Timing example only · No audio playback</small>
-        </div>
-      </article>
-      <article class="studio-step">
-        <div>
-          <p class="eyebrow">03 / CHOP + PLAY</p>
-          <h3>Cut on the hit or by feel.</h3>
-          <p>Make a straight grid for a tight drum loop or play the cuts yourself for a loose piano phrase. Each slice lands on a pad.</p>
-          <dl>
-            <div><dt>Auto Chop</dt><dd>Split by equal regions, beats or detected hits. Switch between two layouts with A/B before you commit.</dd></div>
-            <div><dt>Lazy Chop</dt><dd>Tap in time as the loop plays. Undo the last cut without stopping playback.</dd></div>
-            <div><dt>Pad Trim</dt><dd>Move the start or tail of one pad in single frames, 1 ms or 10 ms steps. The other pads stay put.</dd></div>
-          </dl>
-        </div>
-        <a class="detail-screen" href="jr-stem-media/chop.png" aria-label="Enlarge screenshot — Numbered slice markers mapped to the sixteen pads"><img src="jr-stem-media/chop.png" alt="Numbered slice markers mapped to the sixteen pads" width="1060" height="680" loading="lazy"></a>
-      </article>
-    </section>
-    <section class="wrap studio-options" id="options" aria-labelledby="options-title">
-      <h2 id="options-title">Where can the samples go?</h2>
-      <div>
-        <details><summary>Play from a controller or DAW</summary><p>Sequence all sixteen pads with MIDI notes 36–51. In a compatible AUv3 host, follow project tempo or turn Sync off and enter your own BPM.</p></details>
-        <details><summary>Export WAV files or a sample pack</summary><p>Save a loop as a WAV, export the four stems separately or pick the pads you want in a sample pack.</p></details>
-        <details><summary>Open a kit in JR SMPL</summary><p>Create a .jrkit package and open it in JR SMPL. Selected pads keep their slot numbers, including gaps, and their Gate and Choke settings. Import creates a new kit.</p></details>
-      </div>
-    </section>
-    <section class="wrap preview-next">
-      <p class="eyebrow">LAUNCH IN PREPARATION</p>
-      <h2>Get JR STEM launch news.</h2>
-      <p>JR STEM is being prepared for iPhone, iPad and Mac, with an AUv3 instrument for compatible hosts. Windows and Android builds are in testing. Screens show the Mac app.</p>
-      <a class="button primary" href="index.html?product=jr-stem#notes">Get JR STEM updates ↗</a>
-    </section>
-  </main>
-  <footer class="wrap footer"><span>© 2026 Jazzy Rhythmer</span><a href="software.html">More JR Audio Software ↗</a><a href="privacy.html">Privacy</a></footer>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JR STEM — Four-stem separation and sampling | Jazzy Rhythmer</title>
+<meta name="description" content="Split a song into vocals, drums, bass and other instruments on iPhone, iPad or Mac. Hear a real separation, mix a loop and see how to play it on 16 pads.">
+<link rel="canonical" href="https://jazzyrhythmer.github.io/jr-stem.html">
+<meta property="og:title" content="JR STEM — Separate a song into four stems">
+<meta property="og:image" content="https://jazzyrhythmer.github.io/jr-stem-media/mixer.png">
+<meta name="theme-color" content="#151614"><link rel="icon" href="icon-jr-stem.png">
+<link rel="stylesheet" href="jr-smpl/style.css"><link rel="stylesheet" href="jr-stem-media/stem.css">
+<script defer src="jr-stem-media/stem.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a href="software.html"><img src="jr-audio-software-logo-chalk.svg" alt="JR Audio Software"></a>
+<nav><a href="#listen">Listen</a><a href="#tour">Tour</a><a href="jr-stem-manual.html">Manual</a><a href="jr-stem-support.html">Support</a></nav></div></header>
+<main id="main">
+<section class="wrap hero">
+<div><div class="label orange">Stem separation &amp; sampling</div>
+<h1><img src="wordmark-jr-stem-chalk.svg" alt="JR STEM"></h1>
+<h2>Separate a song<br>into <em>four stems.</em></h2>
+<p>Open a track, select a few bars or the whole song, then tap <b>Separate Stems</b>. Adjust vocals, drums, bass and other instruments independently. Everything runs on your device.</p>
+<div class="actions"><a class="button" href="#listen">▶ &nbsp; Hear the difference</a><a class="textlink" href="#tour">Explore the app ↓</a></div>
+<small>Coming to iPhone, iPad and Mac · Includes AUv3</small></div>
+<figure class="rig"><a href="jr-stem-media/mixer.png"><img src="jr-stem-media/mixer.png" width="1280" height="800" alt="JR STEM mixer with the drum stem muted and the selected waveform on the left"></a></figure>
+</section>
+<section class="paper" id="listen"><div class="wrap block end">
+<div><div class="label">01 &nbsp; / &nbsp; Listening room</div><h2>Take the<br>drums out.</h2>
+<p>Play the original, then switch to <b>No drums</b> while the loop runs. Hear how much room that leaves for a new beat. Try the drums alone to find a kick or snare.</p>
+<p class="note">These are actual JR STEM outputs from the built-in instrumental demo. There’s no lead vocal in this recording.</p></div>
+<div class="console"><div class="title"><strong>Midnight Pocket</strong><span class="label">96 BPM</span></div>
+<canvas width="1120" height="230" aria-hidden="true"></canvas>
+<div class="choices" role="group" aria-label="Listen to a mix"><button aria-pressed="true">Original</button><button aria-pressed="false">No drums</button><button aria-pressed="false">Drums</button><button aria-pressed="false">Bass</button><button aria-pressed="false">Other</button></div>
+<div class="title"><button class="button" id="play">▶ &nbsp; Play loop</button><span role="status" id="state">2 bars · 0:05</span></div>
+<noscript><audio controls src="jr-stem-media/demo.wav"></audio></noscript></div>
+</div></section>
+<section id="tour" class="wrap block">
+<div class="label orange">02 &nbsp; / &nbsp; Inside JR STEM</div>
+<h2>From a phrase to 16 pads.</h2>
+<div class="switches" role="group" aria-label="Workflow"><button aria-pressed="true">Select</button><button aria-pressed="false">Mix</button><button aria-pressed="false">Chop</button><button aria-pressed="false">Trim</button></div>
+<div class="spread"><figure><a id="zoom" href="jr-stem-media/region.png"><img id="screen" src="jr-stem-media/region.png" width="1280" height="800" alt="Selecting a region on the waveform" loading="lazy"></a></figure>
+<div><div id="lesson" aria-live="polite"><h3>Start with two bars.</h3><p>Drag the IN and OUT markers around the phrase. Loop it and zoom in to catch the first hit. Separating just this section saves time on a long recording.</p></div><a class="textlink orange" href="jr-stem-manual.html">Read the manual ↗</a></div></div>
+</section>
+<section class="paper"><div class="wrap block end">
+<div><div class="label">03 &nbsp; / &nbsp; Tempo &amp; key</div><h2>Fit the loop<br>to your beat.</h2>
+<p>Working at 100 BPM with a 96 BPM loop? Enter 100 and keep the original pitch, or use Repitch to let the notes rise as the loop speeds up. Change key in semitone steps to match your bass line.</p>
+<p>In a compatible AUv3 host, follow the project tempo with Sync. Turn Sync off to set your own BPM.</p></div>
+<div id="faq"><h3>Before you start</h3>
+<details open><summary>What can I export?</summary><p>Save the mix as a WAV, keep the four stems as separate files, or export your pads together as a ZIP. Use the WAV files in your DAW or hardware sampler, or choose JR SMPL Kit to move a pad bank to JR SMPL.</p></details>
+<details><summary>Can I remove vocals?</summary><p>Mute Vocals to make a backing track, or solo it to hear the voice alone. Reverb and instruments that overlap the voice can still bleed through.</p></details>
+<details><summary>Can I trigger chops over MIDI?</summary><p>Yes. The 16 pads use MIDI notes 36–51. Enable MIDI pad input and start with C1 in Ableton Live’s Drum Rack.</p></details>
+<details><summary>Do I need an internet connection?</summary><p>No. Audio analysis and separation run locally. Download cloud files to your device first. Processing time and storage use depend on the length of your selection.</p></details>
+<details><summary>Which devices can I use?</summary><p>iPhone with iOS 17 or later, iPad with iPadOS 17 or later, and Mac with macOS 14 or later. Open JR STEM on its own or load the AUv3 in a compatible host.</p></details>
+</div></div></section>
+<section class="wrap block end"><div><div class="label orange">JR STEM</div><h2>Get launch news.</h2></div><div><p>Find out when JR STEM is available on the App Store.</p><a class="button" href="index.html?product=jr-stem#notes">Join the mailing list ↗</a></div></section>
+</main>
+<footer><div class="wrap nav"><a href="software.html">© Jazzy Rhythmer</a><nav><a href="jr-stem-support.html">Support</a><a href="jr-stem-privacy.html">Privacy</a><a href="#main">Back to top ↑</a></nav></div></footer>
+</body></html>
