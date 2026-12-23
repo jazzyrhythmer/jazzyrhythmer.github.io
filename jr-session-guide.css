@@ -6,3 +6,14 @@
 .jr-session li p{font-size:1rem;line-height:1.6;margin:0;max-width:40ch}
 .jr-session .jr-host{margin-bottom:0}
 @media(max-width:760px){.jr-session ol{grid-template-columns:1fr}.jr-session li{display:grid;grid-template-columns:2.2rem auto}.jr-session li h3{margin:0 0 .4rem}.jr-session li p{grid-column:2;max-width:none}}
+
+@media (max-width: 760px) {
+  .p-actions:has(> a[href^="https://apps.apple.com/"]) .p-button {
+    text-align: center;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .p-actions > a.p-button[href^="https://apps.apple.com/"] {
+    flex: 1 0 100%;
+  }
+}
