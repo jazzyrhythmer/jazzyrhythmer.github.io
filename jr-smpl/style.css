@@ -109,3 +109,17 @@ details p{margin-bottom:0}
 @media(max-width:840px){.feature,.feature:nth-of-type(odd){grid-template-columns:1fr;gap:30px}.feature:nth-of-type(odd) figure{grid-column:auto;grid-row:auto}.columns{grid-template-columns:1fr;gap:20px}.columns p{margin:12px 0}}
 @media(max-width:520px){header .nav{flex-wrap:wrap;gap:8px}header .nav nav{width:100%;justify-content:space-between;gap:8px}header .nav img{width:98px}.deck{padding:15px}.deck h3{font-size:24px}.deck img{width:28%}}
 .actions button{border:none;font-family:inherit;min-width:172px}.actions button[aria-pressed=true]{background:var(--green)}
+
+/* The native captures have different orientations. Keep each frame at its own ratio. */
+.device-shot{min-width:0;width:100%;margin-inline:auto}
+.device-shot>a{display:block;cursor:zoom-in;margin:auto}
+.device-shot[data-device="phone"]>a{max-width:min(290px,31vh)}
+.device-shot>a img,.book article .device-shot img{width:100%;height:auto;max-height:none;margin:0;aspect-ratio:2420/1668;object-fit:contain}
+.device-shot[data-device="phone"]>a img,.book article .device-shot[data-device="phone"] img{aspect-ratio:402/874}
+.book article .device-shot{max-width:694px;margin:24px auto}
+.device-choice{display:flex;width:max-content;margin:14px auto 0;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px}
+.device-choice button,.book .device-choice button{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:none;color:inherit;border:0;border-radius:6px;min-width:82px;min-height:40px;padding:8px 14px}
+.device-choice button:hover{background:#8882}
+.device-choice button[aria-pressed=true]{background:var(--green);color:var(--ink)}
+.paper .device-choice button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media print{.device-choice{display:none}.book article .device-shot img{max-height:250px;object-fit:contain}}

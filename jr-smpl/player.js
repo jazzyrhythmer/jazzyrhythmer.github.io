@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const scenes = [
  ['Sample','Start with a sound.','Record into an empty pad, bring in audio from Files or resample a performance. Play sixteen pads at a time and switch banks to reach all 64.','capture'],
+ ['Sample + FX','Keep the pads in reach.','In SAMPLE, tap PERFORM FX next to REPEAT. Eight XY pads replace the waveform and the knobs switch to FX. Play a snare with one hand and sweep DELAY with the other. Tap PERFORM FX again to return, or hold it for a quick fill.','flip','QUICK'],
  ['Trim','Keep the attack.','Pinch to zoom into the waveform. Move START just before the hit and audition the cut on the pad. Link neighbouring chops to move a shared boundary.','trim'],
  ['Sequence','Give the loop a second life.','Play a pattern, queue another and listen for the change. Switch to STEPS for tight drum edits or ROLL to move individual notes. Build the arrangement in SONG.','patterns'],
  ['Steps','Place the ghost notes.','Add a quiet snare just before the backbeat. Hold the step to set its trigger rule, then try a different velocity in the roll.','steps'],
@@ -15,15 +16,20 @@ function button(box,name,run) {
  b.onclick=()=>{for(const item of box.children)item.setAttribute('aria-pressed',String(item===b));run(b)};
  box.append(b);return b;
 }
-scenes.forEach(([name,title,desc,chapter],i)=>{
+scenes.forEach(([name,title,desc,chapter,screen])=>{
  const b=button($('views'),name,()=>{
-  $('zoom').href=$('screen').src='media/tablet-'+name.toUpperCase()+'.png';
-  $('screen').alt='JR SMPL '+name+' screen on iPad';
+  smplScreens.show($('screen'),screen || name.toUpperCase(),'JR SMPL '+name+' screen');
   $('lesson').querySelector('h3').textContent=title;
   $('lesson').querySelector('p').textContent=desc;
   $('lesson').querySelector('a').href='manual/#'+chapter;
  });
- if(i===1)b.click();
+ if(screen==='QUICK'){
+  const showQuick=()=>{if(location.hash==='#quick-fx' && b.getAttribute('aria-pressed')!=='true')b.click()};
+  window.addEventListener('hashchange',showQuick);
+  document.querySelector('a[href="#quick-fx"]').addEventListener('click',showQuick);
+  showQuick();
+ }
+ if(name==='Trim' && location.hash!=='#quick-fx')b.click();
 });
 const audio=$('audio');
 let current=editions[0];
