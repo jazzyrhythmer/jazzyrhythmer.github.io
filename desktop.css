@@ -25,15 +25,12 @@
 .ds dd{margin:0}
 .ds dd span{display:block;font-size:13px;color:#bcbebc}
 .ds .ds-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:17px;border-top:1px solid #393c3c}
-.ds .ds-buy strong,.ds .ds-pending{flex-basis:100%;color:#f2f2ed;font-size:15px;line-height:1.35}
+.ds .ds-buy strong{flex-basis:100%;color:#f2f2ed;font-size:15px;line-height:1.35}
 .ds .ds-buy strong{font-size:19px;letter-spacing:-.03em}
-.ds .ds-buy a,.ds .ds-more,.ds-route,.ds-browse a{display:inline-flex;align-items:center;font:bold 14px/1.3 Arial,sans-serif;min-height:44px;letter-spacing:normal;text-decoration:none}
-.ds .ds-buy a{color:#111;background:#e4e3fa;padding:10px 14px;justify-content:center}
-.ds .ds-buy a.ds-news{border:1px solid #56595a;color:#deddf9;background:transparent}
-.ds .ds-buy a:hover{background:#fff;color:#111}
+.ds .ds-more,.ds-browse a{display:inline-flex;align-items:center;font:bold 14px/1.3 Arial,sans-serif;min-height:44px;letter-spacing:normal;text-decoration:none}
 .ds .ds-more{color:#deddf9;align-self:start;margin-top:4px}
-.ds .ds-more:hover,.ds-route:hover{text-decoration:underline;text-underline-offset:4px}
-.ds a:focus-visible,.ds-route:focus-visible,.ds-hero:focus-visible{outline:3px solid #9995e5;outline-offset:3px}
+.ds .ds-more:hover{text-decoration:underline;text-underline-offset:4px}
+.ds a:focus-visible{outline:3px solid #9995e5;outline-offset:3px}
 .ds.ds-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,76px);background:#141616;color:#f3f3ef;padding:clamp(22px,4vw,56px);margin:38px auto 72px;border:1px solid #363a3a;text-align:left}
 .ds-panel .ds-icon{width:68px;height:68px;border-radius:16px}
 .ds-panel h2.ds-name{font:bold clamp(28px,3.4vw,48px)/1.06 Arial,sans-serif;letter-spacing:-.055em;margin:22px 0 12px;color:#f2f2ed;max-width:17ch}
@@ -41,8 +38,6 @@
 .ds-panel dl{margin:0}
 .ds-panel .ds-body p.ds-terms{font-size:14px;color:#bcbebc}
 .ds-browse{display:flex;flex-wrap:wrap;gap:6px 22px;flex-shrink:0}
-.ds-route{margin-top:8px;color:#d0cbfc}
-a.ds-hero:not(.p-button){display:inline-flex;min-height:44px;align-items:center;padding:11px 16px;border:1px solid currentColor;font-weight:600;font-size:14px}
 .ds-help{max-width:880px;padding:64px 0}
 .ds-help h2{font:bold clamp(28px,4vw,44px)/1.15 Arial,sans-serif;letter-spacing:-.04em}
 .ds-help details{border-top:1px solid #383838}
@@ -52,3 +47,38 @@ a.ds-hero:not(.p-button){display:inline-flex;min-height:44px;align-items:center;
 @media(max-width:1199px){.ds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-browse{flex-direction:column;gap:0}}
 @media(max-width:760px){.ds.ds-panel,.ds-intro{grid-template-columns:1fr}.ds-filter button{padding:8px 11px;font-size:13px}.ds-browse{flex-flow:row wrap;gap:0 18px}.ds-panel .ds-side p{margin-bottom:2px}}
 @media(max-width:640px){.ds-grid{grid-template-columns:1fr;gap:20px}.ds-item .ds-body{padding:18px}.ds-filter button{flex:auto}.ds-buy a{flex-grow:1}.ds-filter #ds-count{flex:1 1 100%;margin:6px 0}.ds-help{padding:42px 0}}
+
+/* Keep marketplace choices together and equal at every breakpoint. */
+.jr-buy {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%; max-width:410px; gap:8px; margin:12px 0;
+  align-items:stretch; box-sizing:border-box; container-type: inline-size;
+}
+.jr-buy a.jr-store, .jr-buy a.jr-store:visited {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  padding:12px 4px;margin:0;min-height:46px;border:1px solid #efefec;
+  background:#efefec;color:#101111;border-radius:0;
+  font:600 clamp(10px,3.85cqi,12px)/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  white-space:nowrap;text-align:center;text-transform:uppercase;letter-spacing:.015em;
+  text-decoration:none;transition:background .16s, border-color .16s;
+}
+.jr-buy a.jr-store:only-child{grid-column:1/-1}
+.jr-buy a.jr-store:hover{background:#d7d4ff;border-color:#d7d4ff;color:#111;text-decoration:none}
+.jr-buy a.jr-store:focus-visible{outline:3px solid #ada4ff;outline-offset:2px}
+@container (max-width:215px){.jr-buy a.jr-store{grid-column:1/-1}}
+.compact-product .jr-buy{margin:0 0 6px}
+.compact-product .jr-buy + .text-link {min-height:44px;display:inline-flex;align-items:center;margin:0}
+.jr-buy + .jr-extra{margin-top:12px;gap:12px;flex-wrap:wrap}
+.ds .ds-buy .jr-buy{margin:5px 0 0}
+.ds .ds-buy strong{font-size:16px}
+.ds .ds-buy .jr-seller{font:13px/1.45 Arial,sans-serif;color:#c1c2c1}
+.ds .ds-buy{align-items:flex-start}
+.ds-item .ds-more{margin-top:10px}
+.ds-page .ds-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+
+/* The STEM tour uses a 1280px screenshot inside a one-column mobile grid. */
+@media(max-width:760px){
+  #tour .spread{grid-template-columns:minmax(0,1fr)}
+  #tour .spread > *{min-width:0}
+  #tour #zoom,#tour #screen{display:block;width:100%;max-width:100%;height:auto}
+}
