@@ -5,7 +5,7 @@ const chords=[
 ['Gm11',43,50,53,57,60],['C13',48,52,58,62,69],['Fmaj9',41,52,55,57,60],['Fm9',41,51,55,56,60],
 ['Em9',40,47,55,62,66],['A7alt',45,55,61,65,70],['Dm11',50,53,60,64,67],['G13',43,53,59,64,69],
 ['Fmaj9♯11',41,52,55,57,59,60],['E♭7♭9',39,49,55,58,64],['Am11',45,55,60,62,64],['G13sus4',43,53,60,64,69]];
-let current, voice='obervave', category='All';
+let current, voice=document.querySelector('.unit [data-voice][aria-pressed=true]').dataset.voice, category='All';
 const styles={
  'Soul & R&B':["alternative-rnb", "neo-soul", "gospel", "neo-soul-after-dark", "quiet-storm", "gospel-moves"],
  'Jazz & Latin':["jazz-funk", "bossa-nova", "modern-jazz", "modal-jazz", "samba-jazz", "acid-jazz", "city-fusion"],
@@ -26,7 +26,7 @@ let context,output,sounding,revision=0;
 const samples=new Map(),banks=new Map();
 function prepare(sound){
  if(!samples.has(sound)){
-  samples.set(sound,fetch('jr-chord/audio/'+sound+'-keys.m4a')
+  samples.set(sound,fetch('jr-chord/audio/'+sound+'-instrument.m4a')
    .then(response=>{if(!response.ok)throw Error('Unavailable');return response.arrayBuffer()})
    .catch(error=>{samples.delete(sound);throw error}));
  }
@@ -34,7 +34,7 @@ function prepare(sound){
 }
 function warm(){prepare(voice).catch(()=>{})}
 document.querySelector('.unit').addEventListener('pointerenter',warm,{once:true});
-el('play-grid').addEventListener('focusin',warm);
+document.querySelector('.demo-deck').addEventListener('focusin',warm);
 function bank(sound){
  if(!banks.has(sound)){
   const request=prepare(sound).then(bytes=>context.decodeAudioData(bytes.slice(0)))
@@ -56,7 +56,7 @@ async function strike(notes){
  const ticket=revision;
  try{
   if(!context){
-   context=new AudioContext();
+   context=new AudioContext({latencyHint:'interactive'});
    output=context.createWaveShaper();
    output.curve=Float32Array.from({length:4097},(_,i)=>{
     const x=i/2048-1;
@@ -70,16 +70,16 @@ async function strike(notes){
   bus.gain.value=({obervave:1.39,fmini:1.49,fm106:1.20})[voice]/Math.sqrt(notes.length);
   bus.connect(output);
   sounding={sources,bus};
-  const at=context.currentTime+.005;
+  const at=context.currentTime;
   for(const note of notes){
    const source=context.createBufferSource();
    source.buffer=buffer;
    source.connect(bus);
-   source.start(at,(note-48)*2.25,2.25);
+   source.start(at,(note-38)*2.25,2.25);
    sources.push(source);
   }
  }catch{
-  if(ticket===revision){releaseKeys();el('notes').textContent='Tap a root to retry'}
+  if(ticket===revision){releaseKeys();el('notes').textContent='Tap again to retry'}
  }
 }
 function display(label,notes){
@@ -113,9 +113,20 @@ function updatePlay(audible){
  for(const b of el('roots').children)b.classList.toggle('on',hasPlayed&&b.textContent===pitchNames[root]);
  if(audible)strike(notes);
 }
+// Trigger on contact, but keep native keyboard and assistive clicks.
+function performancePad(button,action){
+ button.addEventListener('pointerdown',event=>{
+  if(event.button===0)action();
+ });
+ button.onclick=event=>{
+  if(event.detail===0||!window.PointerEvent)action();
+  else if(context?.state==='suspended')context.resume().catch(()=>{});
+ };
+}
 function key(group,label,action){
  const b=document.createElement('button');
- b.type='button';b.textContent=label;b.onclick=action;
+ b.type='button';b.textContent=label;
+ if(group==='roots')performancePad(b,action);else b.onclick=action;
  el(group).append(b);
  return b;
 }
@@ -135,6 +146,12 @@ for(const name of colors.keys()){
 pitchNames.forEach((name,i)=>key('roots',name,()=>{root=i;hasPlayed=true;updatePlay(true)}));
 const tabs=[el('play-tab'),el('sets-tab')];
 const playTip=el('play-tip').textContent;
+const playPrompt=el('pattern').textContent;
+function showPad(index){
+ const [label,...notes]=chords[index];
+ el('symbol').textContent=label;
+ el('notes').textContent=notes.map(i=>pitchNames[i%12]).join(' ');
+}
 function switchMode(tab){
  stop();
  for(const item of tabs){
@@ -144,10 +161,10 @@ function switchMode(tab){
   el(item.getAttribute('aria-controls')).toggleAttribute('inert',!selected);
  }
  const build=tab===tabs[0];
- el('pattern').textContent=build?'TRY C → A → D → G':'TRY 01 → 02 → 03 → 04';
- el('play-tip').textContent=build?playTip:'Tap a pad to play a complete chord. Start at the bottom left and move across the row.';
- if(build){updatePlay(false);warm()}
- else display(chords[lastPad][0],chords[lastPad].slice(1));
+ el('pattern').textContent=build?playPrompt:'Tap any chord pad';
+ el('play-tip').textContent=build?playTip:'Start with pad 01 at the bottom left. Tap 02, 03 and 04 in order to play a progression.';
+ warm();
+ if(build)updatePlay(false);else showPad(lastPad);
 }
 tabs.forEach((tab,i)=>{
  tab.onclick=()=>switchMode(tab);
@@ -169,7 +186,7 @@ function play(name){
 document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{
  if(b.dataset.voice===voice)return;
  stop();voice=b.dataset.voice;
- if(b.closest('.unit')&&!el('play-grid').hasAttribute('inert'))warm();
+ if(b.closest('.unit'))warm();
  document.querySelectorAll('[data-voice]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.voice===voice));
  select(current);
 });
@@ -177,12 +194,11 @@ for(const row of [12,8,4,0])for(let n=row;n<row+4;n++){
  const [label,...notes]=chords[n],b=document.createElement('button');
  const num=String(n+1).padStart(2,'0');
  b.textContent=label;b.dataset.num=num;b.setAttribute('aria-label','Pad '+num+' '+label);
- b.onclick=()=>{
+ performancePad(b,()=>{
   el('pads').querySelector('.on')?.classList.remove('on');b.classList.add('on');
-  lastPad=n;el('symbol').textContent=label;
-  el('notes').textContent=notes.map(i=>'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')[i%12]).join(' ');
-  play('pad'+n);
- };
+  lastPad=n;showPad(n);
+  strike(notes);
+ });
  el('pads').append(b);
 }
 el('clip').onplay=()=>{releaseKeys();player.pause()};
