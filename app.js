@@ -43,7 +43,9 @@
   const product = requestedProduct === 'jr-play' ? 'jr-gruv' : requestedProduct;
   const signupContext = document.getElementById('signup-context');
   if (signupContext && Object.hasOwn(productNames, product)) {
-    const status = config.productUrls?.[product] ? 'ON THE APP STORE'
+    const desktop = new URLSearchParams(location.search).get('edition') === 'desktop';
+    const status = desktop ? 'MAC + WINDOWS / RELEASE NEWS'
+      : config.productUrls?.[product] ? 'ON THE APP STORE'
       : product === 'jr-stem' ? 'LAUNCH IN PREPARATION'
       : ['jr-link', 'jr-master'].includes(product) ? 'IN DEVELOPMENT' : 'EXPECTED 2027';
     signupContext.textContent = `${productNames[product]} / ${status}`;

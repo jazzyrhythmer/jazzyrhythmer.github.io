@@ -1,0 +1,54 @@
+.ds-page .skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ds-page .ds-lead{padding:clamp(45px,6vw,85px) 0 32px}
+.ds-page .ds-lead h1{font:700 clamp(36px,8.3vw,126px)/1 Arial,sans-serif;letter-spacing:-.075em;margin:20px 0 28px;color:#f2f2ed}
+.ds-intro{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}
+.ds-intro p{margin:0;font:400 16px/1.55 Arial,sans-serif;max-width:60ch;color:#bdbfbe}
+.ds-intro p:first-child{font-size:clamp(20px,2vw,30px);line-height:1.2;color:#f4f4f0;letter-spacing:-.04em}
+.ds-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:20px 0 26px;border-top:1px solid #393b3b}
+.ds-filter button,.ds-page .ds-filter button:hover{font:600 14px Arial,sans-serif;color:#eee;min-height:44px;border:1px solid #464747;background:transparent;padding:10px 18px;cursor:pointer}
+.ds-filter button[aria-pressed=true],.ds-page .ds-filter button[aria-pressed=true]:hover{color:#111;background:#eee;border-color:#eee}
+.ds-page .ds-filter button:hover{border-color:#eee}
+#ds-count{margin-left:auto;font:12px monospace;letter-spacing:1px;color:#ccc}
+.ds-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.ds{font-family:Arial,Helvetica,sans-serif;letter-spacing:normal;box-sizing:border-box;min-width:0;scroll-margin-top:35px}
+.ds *{box-sizing:border-box}
+.ds-item{display:flex;flex-direction:column;background:#161818;border:1px solid #333636}
+.ds-art,.ds-art img{display:block;width:100%;height:auto}
+.ds-art:hover{filter:brightness(1.2)}
+.ds-body{display:flex;flex-direction:column;min-width:0;flex-grow:1}
+.ds-item .ds-body{padding:20px}
+.ds .ds-type{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#cecbf6}
+.ds .ds-body p,.ds .ds-side p{font:400 15px/1.5 Arial,sans-serif;margin:12px 0 20px;color:#d0d1ce;letter-spacing:normal}
+.ds dl{margin:auto 0 0;font-size:14px;line-height:1.45}
+.ds dl>div{display:grid;grid-template-columns:76px 1fr;padding:12px 0;border-top:1px solid #393c3c}
+.ds dt{font-weight:bold}
+.ds dd{margin:0}
+.ds dd span{display:block;font-size:13px;color:#bcbebc}
+.ds .ds-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:17px;border-top:1px solid #393c3c}
+.ds .ds-buy strong,.ds .ds-pending{flex-basis:100%;color:#f2f2ed;font-size:15px;line-height:1.35}
+.ds .ds-buy strong{font-size:19px;letter-spacing:-.03em}
+.ds .ds-buy a,.ds .ds-more,.ds-route,.ds-browse a{display:inline-flex;align-items:center;font:bold 14px/1.3 Arial,sans-serif;min-height:44px;letter-spacing:normal;text-decoration:none}
+.ds .ds-buy a{color:#111;background:#e4e3fa;padding:10px 14px;justify-content:center}
+.ds .ds-buy a.ds-news{border:1px solid #56595a;color:#deddf9;background:transparent}
+.ds .ds-buy a:hover{background:#fff;color:#111}
+.ds .ds-more{color:#deddf9;align-self:start;margin-top:4px}
+.ds .ds-more:hover,.ds-route:hover{text-decoration:underline;text-underline-offset:4px}
+.ds a:focus-visible,.ds-route:focus-visible,.ds-hero:focus-visible{outline:3px solid #9995e5;outline-offset:3px}
+.ds.ds-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,76px);background:#141616;color:#f3f3ef;padding:clamp(22px,4vw,56px);margin:38px auto 72px;border:1px solid #363a3a;text-align:left}
+.ds-panel .ds-icon{width:68px;height:68px;border-radius:16px}
+.ds-panel h2.ds-name{font:bold clamp(28px,3.4vw,48px)/1.06 Arial,sans-serif;letter-spacing:-.055em;margin:22px 0 12px;color:#f2f2ed;max-width:17ch}
+.ds-panel .ds-type{margin-bottom:14px}
+.ds-panel dl{margin:0}
+.ds-panel .ds-body p.ds-terms{font-size:14px;color:#bcbebc}
+.ds-browse{display:flex;flex-wrap:wrap;gap:6px 22px;flex-shrink:0}
+.ds-route{margin-top:8px;color:#d0cbfc}
+a.ds-hero:not(.p-button){display:inline-flex;min-height:44px;align-items:center;padding:11px 16px;border:1px solid currentColor;font-weight:600;font-size:14px}
+.ds-help{max-width:880px;padding:64px 0}
+.ds-help h2{font:bold clamp(28px,4vw,44px)/1.15 Arial,sans-serif;letter-spacing:-.04em}
+.ds-help details{border-top:1px solid #383838}
+.ds-help summary{padding:20px 0;cursor:pointer;font-size:18px}
+.ds-help p{font-size:16px;line-height:1.6;color:#ccc;margin:0 0 22px;overflow-wrap:anywhere}
+.ds-help a{text-decoration:underline}
+@media(max-width:1199px){.ds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-browse{flex-direction:column;gap:0}}
+@media(max-width:760px){.ds.ds-panel,.ds-intro{grid-template-columns:1fr}.ds-filter button{padding:8px 11px;font-size:13px}.ds-browse{flex-flow:row wrap;gap:0 18px}.ds-panel .ds-side p{margin-bottom:2px}}
+@media(max-width:640px){.ds-grid{grid-template-columns:1fr;gap:20px}.ds-item .ds-body{padding:18px}.ds-filter button{flex:auto}.ds-buy a{flex-grow:1}.ds-filter #ds-count{flex:1 1 100%;margin:6px 0}.ds-help{padding:42px 0}}

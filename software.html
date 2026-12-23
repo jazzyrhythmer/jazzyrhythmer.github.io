@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore JR ACID and five AUv3 effects for iPhone and iPad. Hear the demos, read the guides and find each app on the App Store.">
+  <meta name="description" content="Explore JR instruments and effects for iPhone and iPad. Compare Mac and Windows editions, check plug-in formats and hear the demos.">
   <meta name="theme-color" content="#1a1821">
   <title>Software — Jazzy Rhythmer</title>
   <link rel="icon" href="jr-audio-software-symbol.svg?v=dbc1e1f472c3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=8d02a1adbe4b">
   <script src="config.js?v=ios-20261223" defer></script>
   <script src="app.js?v=ios-20261223" defer></script>
-<link rel="stylesheet" href="mac-feature.css?v=mac-20261119"></head>
+<link rel="stylesheet" href="mac-feature.css?v=mac-20261119"><link rel="stylesheet" href="desktop.css?v=1">
+<script defer src="desktop.js?v=1"></script>
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
@@ -22,10 +24,10 @@
       <div class="company-identity"><img class="jr-company-logo" src="jr-audio-software-logo-chalk.svg?v=d7531efdae4a" width="320" height="84" alt="JR Audio Software"><span class="eyebrow">/ MUSIC SOFTWARE</span></div>
       <h1>Made to<br>make music.</h1>
       <div class="catalog-intro">
-        <p>Instruments, effects and new ways to connect them.<br>Find a sound, build a beat, or follow a new idea.</p>
+        <p>Hear the instruments and effects in action. Check which apps work on their own and which plug into your DAW.</p>
         <p class="catalog-status">SIX APPS ON THE APP STORE<br><span>One bass synth and five effects for iPhone and iPad. Each runs standalone and as an AUv3 plug-in.</span></p>
       </div>
-      <div class="catalog-launch-actions"><a class="button primary" href="#instruments">Explore the apps ↓</a><span>One-time purchases · No subscriptions</span></div>
+      <div class="catalog-launch-actions"><a class="button primary" href="#instruments">Explore the apps ↓</a><a class="button" href="desktop.html">Mac &amp; Windows →</a><span>One-time purchases · No subscriptions</span></div>
     </section>
     <nav class="wrap filter-row" aria-label="Software categories">
       <a href="#instruments" class="filter-link">Instruments</a>
@@ -44,7 +46,7 @@
           <h3><img class="jr-wordmark-image" src="wordmark-jr-acid-chalk.svg?v=f9e4ad4ed6a2" alt="JR ACID" width="250" height="36" loading="lazy" decoding="async"></h3>
           <p class="product-description">Write a bassline in up to 64 steps. Lock your favorite notes, generate a new ending and sweep the filter as the pattern plays.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840646006" aria-label="View JR ACID on the App Store">App Store ↗</a><a class="text-link" href="jr-acid/">Explore JR ACID →</a></div>
-
+          <a class="ds-route" href="jr-acid/#desktop" data-route="acid" aria-label="Mac and Windows editions of JR ACID">Mac &amp; Windows →</a>
         </article>
 
       </div>
@@ -58,7 +60,7 @@
           <h3><img class="jr-wordmark-image" src="wordmark-jr-fx-chalk.svg?v=4b6378f3f358" alt="JR FX" width="250" height="36" loading="lazy" decoding="async"></h3>
           <p class="product-description">Play a drum fill on the XY pads, switch scenes and record the whole performance as a WAV.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840645839" aria-label="View JR FX on the App Store">App Store ↗</a><a class="text-link" href="jr-fx/">Explore JR FX →</a></div>
-
+          <a class="ds-route" href="jr-fx/#desktop" data-route="fx" aria-label="Mac and Windows editions of JR FX">Mac &amp; Windows →</a>
         </article>
       
         <article class="product compact-product" id="jr-emul">
@@ -68,6 +70,7 @@
           <p class="product-hook">Put some grain in the groove.</p>
           <p class="product-description">Hear your drums through six vintage sampler models. Compare two side by side or add vinyl compression before exporting a WAV.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840646008" aria-label="View JR EMUL on the App Store">App Store ↗</a><a class="text-link" href="jr-emul/">Explore JR EMUL →</a></div>
+          <a class="ds-route" href="jr-emul/#desktop" data-route="emul" aria-label="Mac and Windows editions of JR EMUL">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-reverb">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-reverb.png?v=85a731083be2" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">ON THE APP STORE</span></div>
@@ -76,6 +79,7 @@
           <p class="product-hook">Keep the attack. Let the tail bloom.</p>
           <p class="product-description">Choose from 27 spaces. Use pre-delay to keep a snare crisp, then dial in the length and tone of the tail.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840645968" aria-label="View JR REVERB on the App Store">App Store ↗</a><a class="text-link" href="jr-reverb/">Explore JR REVERB →</a></div>
+          <a class="ds-route" href="jr-reverb/#desktop" data-route="reverb" aria-label="Mac and Windows editions of JR REVERB">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-echo">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-echo.png?v=f8b97d9ff5e8" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">ON THE APP STORE</span></div>
@@ -84,6 +88,7 @@
           <p class="product-hook">Let each repeat drift further.</p>
           <p class="product-description">Make each repeat climb or fall. Explore 12 echo types, from subtle stereo movement to metallic overtones.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840646327" aria-label="View JR ECHO on the App Store">App Store ↗</a><a class="text-link" href="jr-echo/">Explore JR ECHO →</a></div>
+          <a class="ds-route" href="jr-echo/#desktop" data-route="echo" aria-label="Mac and Windows editions of JR ECHO">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-delay">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-delay.png?v=bcea76c5f0c1" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">ON THE APP STORE</span></div>
@@ -92,6 +97,7 @@
           <p class="product-hook">Make the gaps groove.</p>
           <p class="product-description">Build a second rhythm around your beat. Sync the repeats to tempo and explore 16 delay types, from slapback to stereo patterns.</p>
           <div class="actions"><a class="button primary" href="https://apps.apple.com/app/id6840646229" aria-label="View JR DELAY on the App Store">App Store ↗</a><a class="text-link" href="jr-delay/">Explore JR DELAY →</a></div>
+          <a class="ds-route" href="jr-delay/#desktop" data-route="delay" aria-label="Mac and Windows editions of JR DELAY">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-shape">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-shape.png?v=abd26deee75e" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">EXPECTED 2027</span></div>
@@ -112,6 +118,7 @@
           <p class="product-description">Learn from eight seconds of your mix. Fine-tune four controls and compare the result at matched loudness.</p>
           <a class="button primary" href="jr-master/">Hear the demo <span aria-hidden="true">↗</span></a>
           <a class="text-link preview-signup" href="index.html?product=jr-master#notes">Get project news ↗</a>
+          <a class="ds-route" href="jr-master/#desktop" data-route="master" aria-label="Mac and Windows editions of JR MASTER">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-link">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-link.png?v=dfb75ed2b19d" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">IN DEVELOPMENT</span></div>
@@ -148,6 +155,7 @@
           <p class="product-description">Mute the drums, solo the vocal or chop your mix across 16 pads. Process a few bars or the whole track offline.</p>
           <a class="button primary" href="jr-stem.html">Hear the stems <span aria-hidden="true">↗</span></a>
           <a class="text-link preview-signup" href="index.html?product=jr-stem#notes">Get project news ↗</a>
+          <a class="ds-route" href="jr-stem.html#desktop" data-route="stem" aria-label="Mac and Windows editions of JR STEM">Mac &amp; Windows →</a>
         </article>
         <article class="product compact-product" id="jr-smpl">
           <div class="product-top"><img class="jr-app-icon" src="icon-jr-smpl.png?v=b24e38178d58" width="80" height="80" alt="" loading="lazy" decoding="async"><span class="development-badge">EXPECTED 2027</span></div>
