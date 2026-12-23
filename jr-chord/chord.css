@@ -167,3 +167,8 @@ p,li,figcaption,.tiers div{overflow-wrap:anywhere;text-wrap:pretty}
 .unit .lcd{flex-wrap:wrap;gap:2px 8px}
 #notes{margin-left:auto;text-transform:none}
 @media(max-width:360px){#roots{column-gap:4px}.unit #play-tip{min-height:4.2em}}
+.demo-key,.demo-key label{display:flex;align-items:center;gap:10px}
+.demo-key label{gap:6px}
+.demo-key select{font:700 16px var(--mono);color:var(--ink);background:#fffcf4;border:2px solid;border-radius:4px;min-height:44px;padding:0 6px;cursor:pointer}
+.demo-key select:focus-visible{outline:3px solid #7960ff;outline-offset:3px}
+@media(max-width:420px){.demo-key span{display:none}}

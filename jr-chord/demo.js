@@ -16,7 +16,19 @@ const styles={
 };
 const player=new Audio();
 const track=name=>'jr-chord/audio/'+voice+'-'+name+'.m4a';
-const pitchNames='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
+const pitchNames='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ');
+const sharpNames='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
+let shift=0;
+function nameAt(n){
+ const pc=(n+shift+12)%12;
+ if(!shift&&pc===6)return 'F♯';
+ return ([2,4,7,9,11].includes((shift+12)%12)?sharpNames:pitchNames)[pc];
+}
+function padAt(index){
+ const [symbol,...midi]=chords[index];
+ return [nameAt(midi[0])+symbol.replace(/^[A-G][♭♯]?/,''),...midi.map(n=>n+shift)];
+}
+pitchNames.forEach((name,i)=>el('demo-key').add(new Option(name,String(i))));
 const types={Maj:[0,4,7],Min:[0,3,7],Sus:[0,5,7],Dim:[0,3,6]};
 const colors=new Map([['6',9],['m7',10],['M7',11],['9',14]]);
 const active=new Set(['M7','9']);
@@ -26,7 +38,7 @@ let context,output,sounding,revision=0;
 const samples=new Map(),banks=new Map();
 function prepare(sound){
  if(!samples.has(sound)){
-  samples.set(sound,fetch('jr-chord/audio/'+sound+'-instrument.m4a')
+  samples.set(sound,fetch('jr-chord/audio/'+sound+'-concert.m4a')
    .then(response=>{if(!response.ok)throw Error('Unavailable');return response.arrayBuffer()})
    .catch(error=>{samples.delete(sound);throw error}));
  }
@@ -75,7 +87,7 @@ async function strike(notes){
    const source=context.createBufferSource();
    source.buffer=buffer;
    source.connect(bus);
-   source.start(at,(note-38)*2.25,2.25);
+   source.start(at,(note-33)*2.25,2.25);
    sources.push(source);
   }
  }catch{
@@ -88,7 +100,7 @@ function display(label,notes){
  const letters='CDEFGAB',natural=[0,2,4,5,7,9,11];
  const degrees=[0,0,0,2,2,3,4,4,0,5,6,6,0,0,1];
  el('notes').textContent=notes.map(n=>{
-  const letter=(letters.indexOf(pitchNames[root][0])+degrees[n-notes[0]])%7;
+  const letter=(letters.indexOf(nameAt(root)[0])+degrees[n-notes[0]])%7;
   const delta=(n-natural[letter]+6)%12-6;
   if(Math.abs(delta)>1)return pitchNames[n%12];
   return letters[letter]+(delta===1?'♯':delta===-1?'♭':'');
@@ -106,11 +118,11 @@ function suffix(){
  return base+ext;
 }
 function updatePlay(audible){
- const notes=[...types[quality],...[...colors].filter(([name])=>active.has(name)).map(([,interval])=>interval)].map(i=>48+root+i);
- display(pitchNames[root]+suffix(),notes);
+ const notes=[...types[quality],...[...colors].filter(([name])=>active.has(name)).map(([,interval])=>interval)].map(i=>48+shift+root+i);
+ display(nameAt(root)+suffix(),notes);
  for(const b of el('quality').children)b.setAttribute('aria-pressed',b.textContent===quality);
  for(const b of el('colors').children)b.setAttribute('aria-pressed',active.has(b.textContent));
- for(const b of el('roots').children)b.classList.toggle('on',hasPlayed&&b.textContent===pitchNames[root]);
+ for(const b of el('roots').children)b.classList.toggle('on',hasPlayed&&b.textContent===nameAt(root));
  if(audible)strike(notes);
 }
 // Trigger on contact, but keep native keyboard and assistive clicks.
@@ -143,14 +155,14 @@ for(const name of colors.keys()){
  });
  b.setAttribute('aria-label',{'6':'Sixth',m7:'Minor seventh',M7:'Major seventh','9':'Ninth'}[name]);
 }
-pitchNames.forEach((name,i)=>key('roots',name,()=>{root=i;hasPlayed=true;updatePlay(true)}));
+pitchNames.forEach((name,i)=>key('roots',nameAt(i),()=>{root=i;hasPlayed=true;updatePlay(true)}));
 const tabs=[el('play-tab'),el('sets-tab')];
-const playTip=el('play-tip').textContent;
+const playTip=()=> 'Tap '+nameAt(0)+' to play a chord. Switch between Maj and Min to hear the difference.';
 const playPrompt=el('pattern').textContent;
 function showPad(index){
- const [label,...notes]=chords[index];
+ const [label,...notes]=padAt(index);
  el('symbol').textContent=label;
- el('notes').textContent=notes.map(i=>pitchNames[i%12]).join(' ');
+ el('notes').textContent=notes.map(i=>nameAt(i-shift)).join(' ');
 }
 function switchMode(tab){
  stop();
@@ -162,7 +174,7 @@ function switchMode(tab){
  }
  const build=tab===tabs[0];
  el('pattern').textContent=build?playPrompt:'Tap any chord pad';
- el('play-tip').textContent=build?playTip:'Start with pad 01 at the bottom left. Tap 02, 03 and 04 in order to play a progression.';
+ el('play-tip').textContent=build?playTip():'Start with pad 01 at the bottom left. Tap 02, 03 and 04 in order to play a progression.';
  warm();
  if(build)updatePlay(false);else showPad(lastPad);
 }
@@ -191,16 +203,29 @@ document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{
  select(current);
 });
 for(const row of [12,8,4,0])for(let n=row;n<row+4;n++){
- const [label,...notes]=chords[n],b=document.createElement('button');
+ const [label]=padAt(n),b=document.createElement('button');
  const num=String(n+1).padStart(2,'0');
  b.textContent=label;b.dataset.num=num;b.setAttribute('aria-label','Pad '+num+' '+label);
  performancePad(b,()=>{
   el('pads').querySelector('.on')?.classList.remove('on');b.classList.add('on');
   lastPad=n;showPad(n);
-  strike(notes);
+  strike(padAt(n).slice(1));
  });
  el('pads').append(b);
 }
+el('demo-key').onchange=event=>{
+ stop();
+ const tonic=Number(event.target.value);
+ shift=tonic>6?tonic-12:tonic;
+ Array.from(el('roots').children).forEach((button,i)=>button.textContent=nameAt(i));
+ for(const button of el('pads').children){
+  const [name]=padAt(Number(button.dataset.num)-1);
+  button.textContent=name;
+  button.setAttribute('aria-label','Pad '+button.dataset.num+' '+name);
+ }
+ if(el('play-grid').hasAttribute('inert'))showPad(lastPad);
+ else {updatePlay(false);el('play-tip').textContent=playTip()}
+};
 el('clip').onplay=()=>{releaseKeys();player.pause()};
 el('stop').onclick=()=>{stop();hasPlayed=false;if(!el('play-grid').hasAttribute('inert'))updatePlay(false)};
 window.addEventListener('pagehide',stop);
