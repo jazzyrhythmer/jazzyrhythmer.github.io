@@ -16,7 +16,150 @@ const styles={
 };
 const player=new Audio();
 const track=name=>'jr-chord/audio/'+voice+'-'+name+'.m4a';
-function stop(){player.pause();el('clip').pause()}
+const pitchNames='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
+const types={Maj:[0,4,7],Min:[0,3,7],Sus:[0,5,7],Dim:[0,3,6]};
+const colors=new Map([['6',9],['m7',10],['M7',11],['9',14]]);
+const active=new Set(['M7','9']);
+let root=0,quality='Maj',lastPad=0,hasPlayed=false;
+let context,output,sounding,revision=0;
+// Fetch compressed samples on intent. Only create an audio context on a gesture.
+const samples=new Map(),banks=new Map();
+function prepare(sound){
+ if(!samples.has(sound)){
+  samples.set(sound,fetch('jr-chord/audio/'+sound+'-keys.m4a')
+   .then(response=>{if(!response.ok)throw Error('Unavailable');return response.arrayBuffer()})
+   .catch(error=>{samples.delete(sound);throw error}));
+ }
+ return samples.get(sound);
+}
+function warm(){prepare(voice).catch(()=>{})}
+document.querySelector('.unit').addEventListener('pointerenter',warm,{once:true});
+el('play-grid').addEventListener('focusin',warm);
+function bank(sound){
+ if(!banks.has(sound)){
+  const request=prepare(sound).then(bytes=>context.decodeAudioData(bytes.slice(0)))
+   .catch(error=>{banks.delete(sound);samples.delete(sound);throw error});
+  banks.set(sound,request);
+ }
+ return banks.get(sound);
+}
+function releaseKeys(){
+ revision++;
+ if(!sounding)return;
+ const {sources,bus}=sounding,now=context.currentTime;
+ bus.gain.setTargetAtTime(0,now,.012);
+ sources.forEach(source=>source.stop(now+.08));
+ sounding=null;
+}
+async function strike(notes){
+ stop();
+ const ticket=revision;
+ try{
+  if(!context){
+   context=new AudioContext();
+   output=context.createWaveShaper();
+   output.curve=Float32Array.from({length:4097},(_,i)=>{
+    const x=i/2048-1;
+    return Math.abs(x)<.65?x:Math.sign(x)*(.65+.24*Math.tanh((Math.abs(x)-.65)/.24));
+   });
+   output.connect(context.destination);
+  }
+  const [,buffer]=await Promise.all([context.resume(),bank(voice)]);
+  if(ticket!==revision)return;
+  const bus=context.createGain(),sources=[];
+  bus.gain.value=({obervave:1.39,fmini:1.49,fm106:1.20})[voice]/Math.sqrt(notes.length);
+  bus.connect(output);
+  sounding={sources,bus};
+  const at=context.currentTime+.005;
+  for(const note of notes){
+   const source=context.createBufferSource();
+   source.buffer=buffer;
+   source.connect(bus);
+   source.start(at,(note-48)*2.25,2.25);
+   sources.push(source);
+  }
+ }catch{
+  if(ticket===revision){releaseKeys();el('notes').textContent='Tap a root to retry'}
+ }
+}
+function display(label,notes){
+ el('symbol').textContent=label;
+ // Spell stacked thirds by letter, so A major reads A C♯ E, not A D♭ E.
+ const letters='CDEFGAB',natural=[0,2,4,5,7,9,11];
+ const degrees=[0,0,0,2,2,3,4,4,0,5,6,6,0,0,1];
+ el('notes').textContent=notes.map(n=>{
+  const letter=(letters.indexOf(pitchNames[root][0])+degrees[n-notes[0]])%7;
+  const delta=(n-natural[letter]+6)%12-6;
+  if(Math.abs(delta)>1)return pitchNames[n%12];
+  return letters[letter]+(delta===1?'♯':delta===-1?'♭':'');
+ }).join(' ');
+}
+function suffix(){
+ const base={Maj:'',Min:'m',Sus:'sus4',Dim:'dim'}[quality];
+ const ninth=active.has('9'),six=active.has('6'),major=active.has('M7');
+ const seventh=major||active.has('m7');
+ const ext=seventh?(major?'maj':'')+(ninth?'9':'7')+(six?'(13)':''):
+  six?(ninth?'6/9':'6'):ninth?'add9':'';
+ if(quality==='Sus')return ext+'sus4';
+ if(quality==='Dim'&&active.has('m7'))return 'm'+(ninth?'9':'7')+'♭5'+(six?'(13)':'');
+ if(quality==='Dim'&&six&&!major)return 'dim7'+(ninth?'(9)':'');
+ return base+ext;
+}
+function updatePlay(audible){
+ const notes=[...types[quality],...[...colors].filter(([name])=>active.has(name)).map(([,interval])=>interval)].map(i=>48+root+i);
+ display(pitchNames[root]+suffix(),notes);
+ for(const b of el('quality').children)b.setAttribute('aria-pressed',b.textContent===quality);
+ for(const b of el('colors').children)b.setAttribute('aria-pressed',active.has(b.textContent));
+ for(const b of el('roots').children)b.classList.toggle('on',hasPlayed&&b.textContent===pitchNames[root]);
+ if(audible)strike(notes);
+}
+function key(group,label,action){
+ const b=document.createElement('button');
+ b.type='button';b.textContent=label;b.onclick=action;
+ el(group).append(b);
+ return b;
+}
+for(const name of Object.keys(types))key('quality',name,()=>{quality=name;updatePlay(hasPlayed)});
+for(const name of colors.keys()){
+ const b=key('colors',name,()=>{
+  if(active.has(name))active.delete(name);
+  else{
+   if(name==='m7')active.delete('M7');
+   if(name==='M7')active.delete('m7');
+   active.add(name);
+  }
+  updatePlay(hasPlayed);
+ });
+ b.setAttribute('aria-label',{'6':'Sixth',m7:'Minor seventh',M7:'Major seventh','9':'Ninth'}[name]);
+}
+pitchNames.forEach((name,i)=>key('roots',name,()=>{root=i;hasPlayed=true;updatePlay(true)}));
+const tabs=[el('play-tab'),el('sets-tab')];
+const playTip=el('play-tip').textContent;
+function switchMode(tab){
+ stop();
+ for(const item of tabs){
+  const selected=item===tab;
+  item.tabIndex=selected?0:-1;
+  item.setAttribute('aria-selected',selected);
+  el(item.getAttribute('aria-controls')).toggleAttribute('inert',!selected);
+ }
+ const build=tab===tabs[0];
+ el('pattern').textContent=build?'TRY C → A → D → G':'TRY 01 → 02 → 03 → 04';
+ el('play-tip').textContent=build?playTip:'Tap a pad to play a complete chord. Start at the bottom left and move across the row.';
+ if(build){updatePlay(false);warm()}
+ else display(chords[lastPad][0],chords[lastPad].slice(1));
+}
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>switchMode(tab);
+ tab.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const next=tabs[e.key==='Home'?0:e.key==='End'?1:1-i];
+  next.focus();switchMode(next);
+ };
+});
+updatePlay(false);
+function stop(){releaseKeys();player.pause();el('clip').pause()}
 function play(name){
  stop();
  player.src=track(name);
@@ -26,6 +169,7 @@ function play(name){
 document.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{
  if(b.dataset.voice===voice)return;
  stop();voice=b.dataset.voice;
+ if(b.closest('.unit')&&!el('play-grid').hasAttribute('inert'))warm();
  document.querySelectorAll('[data-voice]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.voice===voice));
  select(current);
 });
@@ -35,20 +179,21 @@ for(const row of [12,8,4,0])for(let n=row;n<row+4;n++){
  b.textContent=label;b.dataset.num=num;b.setAttribute('aria-label','Pad '+num+' '+label);
  b.onclick=()=>{
   el('pads').querySelector('.on')?.classList.remove('on');b.classList.add('on');
-  el('symbol').textContent=label;
+  lastPad=n;el('symbol').textContent=label;
   el('notes').textContent=notes.map(i=>'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')[i%12]).join(' ');
   play('pad'+n);
  };
  el('pads').append(b);
 }
-el('clip').onplay=()=>player.pause();
-el('stop').onclick=stop;
+el('clip').onplay=()=>{releaseKeys();player.pause()};
+el('stop').onclick=()=>{stop();hasPlayed=false;if(!el('play-grid').hasAttribute('inert'))updatePlay(false)};
+window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 function select(p){
  current=p;
  const audio=el('clip');
  audio.pause();
- player.pause();audio.src=track(p.image.slice(0,-4));
+ releaseKeys();player.pause();audio.src=track(p.image.slice(0,-4));
  audio.setAttribute('aria-label',p.name+' · '+p.phrase);
 
  el('art').src='jr-chord/images/'+p.image;

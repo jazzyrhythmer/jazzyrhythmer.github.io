@@ -149,3 +149,21 @@ p,li,figcaption,.tiers div{overflow-wrap:anywhere;text-wrap:pretty}
 @media print{.screen-picker{display:none}}
 .dark .screen-picker button{border-color:var(--paper)}
 .dark .screen-picker button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+
+/* Shared footprint keeps the instrument still when changing modes. */
+.demo-tabs,#quality,#colors,#roots{display:grid;gap:9px 5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.demo-tabs{grid-template-columns:1fr 1fr;margin-bottom:12px}
+.demo-deck{display:grid;margin-bottom:18px}
+.demo-deck>div{grid-area:1/1;min-width:0;margin:0}
+.demo-deck [inert]{visibility:hidden}
+.demo-tabs button,#play-grid button{min-width:0;min-height:44px;padding:0 2px;border:2px solid var(--ink);border-radius:4px;background:#fffcf4;box-shadow:0 4px var(--ink);font:700 clamp(14px,1.4vw,18px) var(--mono);user-select:none}
+.demo-tabs [aria-selected=true],#play-grid [aria-pressed=true],#roots .on{background:var(--blue)}
+#play-grid{display:grid;grid-template-rows:1fr 1fr 2.6fr;gap:10px}
+#roots{grid-template-columns:repeat(6,minmax(0,1fr))}
+#roots button{font-size:clamp(15px,1.6vw,22px)}
+.demo-tabs button:active,#play-grid button:active{transform:translateY(3px);box-shadow:none}
+@media(hover:hover){#play-grid button:hover,.demo-tabs button:hover{border-color:#377487}}
+.unit #play-tip{min-height:2.8em}
+.unit .lcd{flex-wrap:wrap;gap:2px 8px}
+#notes{margin-left:auto;text-transform:none}
+@media(max-width:360px){#roots{column-gap:4px}.unit #play-tip{min-height:4.2em}}
