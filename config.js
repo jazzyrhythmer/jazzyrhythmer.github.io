@@ -11,7 +11,7 @@ window.JR_SITE = Object.freeze({
       was: '16.95',
       gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-color-space',
       kofi: 'https://ko-fi.com/s/9c4996fd53',
-      patreon: 'https://www.patreon.com/JazzyRhythmer/shop'
+      patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-color-space-5-179438070'
     }),
     'mix-master': Object.freeze({
       name: 'JR Mix & Master Bundle',
@@ -19,7 +19,7 @@ window.JR_SITE = Object.freeze({
       was: '21.95',
       gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-mix-master',
       kofi: 'https://ko-fi.com/s/4747cd1c45',
-      patreon: 'https://www.patreon.com/JazzyRhythmer/shop'
+      patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-mix-master-5-179438171'
     }),
     'beat-groove': Object.freeze({
       name: 'JR Beat & Groove Bundle',
