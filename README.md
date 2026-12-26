@@ -19,46 +19,54 @@ FMPC3000 for FM-1 is based on [Hortator](https://deadactive.github.io/hortator/)
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="jr-audio-software-logo-chalk.svg"><img src="jr-audio-software-logo-ink.svg" width="360" alt="JR Audio Software"></picture></h2>
 
-Explore the [JR Audio Software catalog](https://jazzyrhythmer.github.io/software.html). Join [Studio Notes](https://jazzyrhythmer.github.io/#notes) for previews and release news.
+Explore the [JR Audio Software catalog](https://jazzyrhythmer.github.io/software.html), shop [Mac & Windows Desktop Editions (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html), and audition [Genre Sound Packs (Drum Kits & Chord Sets)](https://jazzyrhythmer.github.io/packs.html). Join [Studio Notes](https://jazzyrhythmer.github.io/#notes) for previews and release news.
+
+### Purpose-Built Workflow Bundles (Mac + Windows · iOS App Store)
+
+| Bundle | Included Tools (5 Apps) | Price | Shop |
+| --- | --- | --- | --- |
+| **JR Color & Space Bundle** | `JR EMUL` · `JR REVERB` · `JR DELAY` · `JR ECHO` · `JR FX` | **US $9.99** *(Save 41%)* | [Mac & Windows Shop](https://jazzyrhythmer.github.io/desktop.html#bundle-color-space) |
+| **JR Mix & Master Bundle** | `JR EMUL` · `JR REVERB` · `JR DELAY` · `JR ECHO` · `JR MASTER` | **US $14.99** *(Save 32%)* | [Mac & Windows Shop](https://jazzyrhythmer.github.io/desktop.html#bundle-mix-master) |
+| **JR Beat & Groove Bundle** | `JR SMPL` · `JR CHORD` · `JR ACID` · `JR FX` · `JR STEM` | *Launching with SMPL & CHORD* | [Get Launch Alert](https://jazzyrhythmer.github.io/index.html?product=jr-beat-groove#notes) |
 
 ### Instruments
 
 | | Project | The idea |
 | --- | --- | --- |
-| [<img src="icon-jr-acid.png" width="56" alt="JR ACID">](https://jazzyrhythmer.github.io/jr-acid/) | **[JR ACID](https://jazzyrhythmer.github.io/jr-acid/)**<br>Generative Acid Instrument<br>Launch in preparation | Generate a squelchy bassline, lock your favorite steps, and mutate the rest. |
+| [<img src="icon-jr-acid.png" width="56" alt="JR ACID">](https://jazzyrhythmer.github.io/jr-acid/) | **[JR ACID: Bass Synthesizer](https://jazzyrhythmer.github.io/jr-acid/)**<br>64-Step Sequencer & AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646006) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-acid) | Effortlessly generate and mutate fresh 64-step acid basslines with hardware-grade 303 diode & ladder character and immediate, intuitive sound design. |
 
 ### Effects
 
 | | Project | The idea |
 | --- | --- | --- |
-| [<img src="icon-jr-fx.png" width="56" alt="JR FX">](https://jazzyrhythmer.github.io/jr-fx/) | **[JR FX](https://jazzyrhythmer.github.io/jr-fx/)**<br>Performance Effects<br>Launch in preparation | Turn loops into live performances with hands-on pads and expressive effects. |
-| [<img src="icon-jr-emul.png" width="56" alt="JR EMUL">](https://jazzyrhythmer.github.io/jr-emul/) | **[JR EMUL](https://jazzyrhythmer.github.io/jr-emul/)**<br>Sampler Colour & Vinyl Effects<br>Expected 2027 | Combine six sampler-inspired models and vinyl simulation in a two-slot rack, then finish with an output filter, compressor and limiter. |
-| [<img src="icon-jr-reverb.png" width="56" alt="JR REVERB">](https://jazzyrhythmer.github.io/jr-reverb/) | **[JR REVERB](https://jazzyrhythmer.github.io/jr-reverb/)**<br>Vintage Reverb<br>Launch in preparation | From tight rooms to long, moving halls. Choose from 27 reverb modes and shape the tail. |
-| [<img src="icon-jr-echo.png" width="56" alt="JR ECHO">](https://jazzyrhythmer.github.io/jr-echo/) | **[JR ECHO](https://jazzyrhythmer.github.io/jr-echo/)**<br>Frequency-Shifting Echo<br>Launch in preparation | Frequency-shifted repeats that can climb, drift downward or pull apart in stereo. |
-| [<img src="icon-jr-delay.png" width="56" alt="JR DELAY">](https://jazzyrhythmer.github.io/jr-delay/) | **[JR DELAY](https://jazzyrhythmer.github.io/jr-delay/)**<br>Rhythmic & Vintage Delay<br>Launch in preparation | Clean, tape, BBD and stereo delays with tempo sync and a COLOR control for shaping the repeats. |
-| [<img src="icon-jr-shape.png" width="56" alt="JR SHAPE">](https://jazzyrhythmer.github.io/software.html#jr-shape) | **[JR SHAPE](https://jazzyrhythmer.github.io/software.html#jr-shape)**<br>Sequenced & Granular Effects<br>Expected 2027 | Step-sequence the movement of your effects. Draw curves for filters, volume and granular textures, then play your variations with performance pads. |
+| [<img src="icon-jr-fx.png" width="56" alt="JR FX">](https://jazzyrhythmer.github.io/jr-fx/) | **[JR FX: Performance Multi-FX](https://jazzyrhythmer.github.io/jr-fx/)**<br>Live Beat FX Pads & XY · AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840645839) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-fx) | Play tactile live beat FX pads, sweep two controls on XY pads, stack dual buses, switch scenes and record WAV takes. |
+| [<img src="icon-jr-emul.png" width="56" alt="JR EMUL">](https://jazzyrhythmer.github.io/jr-emul/) | **[JR EMUL: Sampler Character FX](https://jazzyrhythmer.github.io/jr-emul/)**<br>Vintage Models & Vinyl Sim · AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646008) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-emul) | Run drums, chops and chords through six classic vintage sampler character models plus warm 303VS Vinyl Sim compression. Compare A/B or stack in series. |
+| [<img src="icon-jr-reverb.png" width="56" alt="JR REVERB">](https://jazzyrhythmer.github.io/jr-reverb/) | **[JR REVERB: 27 Vintage Spaces](https://jazzyrhythmer.github.io/jr-reverb/)**<br>Room, Plate & Hall · AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840645968) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-reverb) | Simple, intuitive controls with genuinely lush vintage space across 27 musical rooms, plates, chambers and halls. |
+| [<img src="icon-jr-echo.png" width="56" alt="JR ECHO">](https://jazzyrhythmer.github.io/jr-echo/) | **[JR ECHO: Vintage Freq Shifter](https://jazzyrhythmer.github.io/jr-echo/)**<br>12 Pitch-Shift Delays · AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646327) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-echo) | Simple, intuitive controls with rich vintage texture across 12 frequency-shifting echoes that make chords climb, sway or drift. |
+| [<img src="icon-jr-delay.png" width="56" alt="JR DELAY">](https://jazzyrhythmer.github.io/jr-delay/) | **[JR DELAY: Vintage Tape & Sync](https://jazzyrhythmer.github.io/jr-delay/)**<br>16 Analog & Stereo Echoes · AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646229) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-delay) | Simple, intuitive controls with genuinely warm vintage analog & tape texture across 16 tempo-synced stereo delays. |
+| [<img src="icon-jr-shape.png" width="56" alt="JR SHAPE">](https://jazzyrhythmer.github.io/software.html#jr-shape) | **[JR SHAPE: Granular & Step FX](https://jazzyrhythmer.github.io/software.html#jr-shape)**<br>Filter, Volume & Pad Mod AUv3<br>Expected 2027 | Step-sequence the movement of your effects. Draw curves for filters, volume and granular textures, then play variations with performance pads. |
 
 ### Mixing & Routing
 
 | | Project | The idea |
 | --- | --- | --- |
+| [<img src="icon-jr-master.png" width="56" alt="JR MASTER">](https://jazzyrhythmer.github.io/jr-master/) | **[JR MASTER: Simple Mastering](https://jazzyrhythmer.github.io/jr-master/)**<br>8-Sec Auto-Learn & Level Match · Standalone / AU / VST3<br>[Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-master) · iOS Coming Soon | Release-ready mastering with zero mastering knowledge required. Tap Learn on 8 seconds of your track, then fine-tune only what you hear with four intuitive knobs. |
 | [<img src="icon-jr-flow.png" width="56" alt="JR FLOW">](https://jazzyrhythmer.github.io/jr-flow.html) | **[JR FLOW](https://jazzyrhythmer.github.io/jr-flow.html)**<br>Audio & MIDI Host<br>Expected 2027 | Connect instruments, shape effects and catch the moment it all clicks. A mixer for ideas that want to play together. |
-| [<img src="icon-jr-master.png" width="56" alt="JR MASTER">](https://jazzyrhythmer.github.io/jr-master.html) | **[JR MASTER](https://jazzyrhythmer.github.io/jr-master.html)**<br>Stereo Mastering<br>In development | Master a stereo mix with Learn, shape its tone and width, and compare versions at matched levels. |
 | [<img src="icon-jr-link.png" width="56" alt="JR LINK">](https://jazzyrhythmer.github.io/jr-link.html) | **[JR LINK](https://jazzyrhythmer.github.io/jr-link.html)**<br>DAW Remote Control<br>In development | Launch clips, play pads and control the mixer and devices in Ableton Live 12 over Wi-Fi from your iPhone or iPad. |
 
 ### MIDI & Sequencing
 
 | | Project | The idea |
 | --- | --- | --- |
-| [<img src="icon-jr-chord.png" width="56" alt="JR CHORD">](https://jazzyrhythmer.github.io/jr-chord.html) | **[JR CHORD](https://jazzyrhythmer.github.io/jr-chord.html)**<br>MIDI Chord Performance & Sequencing<br>Expected 2027 | Play rich MIDI chords, shape a progression and turn it into a sequence. Give your instruments a new direction. |
+| [<img src="icon-jr-chord.png" width="56" alt="JR CHORD">](https://jazzyrhythmer.github.io/jr-chord.html) | **[JR CHORD: Chord Pad Instrument](https://jazzyrhythmer.github.io/jr-chord.html)**<br>Play Voicings, 32+ Genre Sets & AUv3<br>Coming Soon · [Preview 32 Chord Sets](https://jazzyrhythmer.github.io/packs.html) | Intuitive one-finger chord play backed by a massive library of 32+ genre chord sets (64 progressions each) — spark unique chord progressions straight into your songwriting. |
 | [<img src="icon-jr-trek.png" width="56" alt="JR TREK">](https://jazzyrhythmer.github.io/software.html#jr-trek) | **[JR TREK](https://jazzyrhythmer.github.io/software.html#jr-trek)**<br>Generative MIDI Sequencer<br>Expected 2027 | Generate evolving MIDI patterns for the instruments you already play. |
 
 ### Sampling
 
 | | Project | The idea |
 | --- | --- | --- |
-| [<img src="icon-jr-stem.png" width="56" alt="JR STEM">](https://jazzyrhythmer.github.io/jr-stem.html) | **[JR STEM](https://jazzyrhythmer.github.io/jr-stem.html)**<br>Stem Separation &amp; Sampling<br>Launch in preparation | Isolate vocals, drums, bass and other sounds, then chop a custom mix into playable samples. |
-| [<img src="icon-jr-smpl.png" width="56" alt="JR SMPL">](https://jazzyrhythmer.github.io/software.html#jr-smpl) | **[JR SMPL](https://jazzyrhythmer.github.io/software.html#jr-smpl)**<br>Pad Sampler<br>Expected 2027 | Vintage sampling workflow. Fresh ideas. Chop it, tap it, make a classic. |
+| [<img src="icon-jr-stem.png" width="56" alt="JR STEM">](https://jazzyrhythmer.github.io/jr-stem.html) | **[JR STEM: Audio Stem Separation](https://jazzyrhythmer.github.io/jr-stem.html)**<br>Vocal · Drum · Bass · Other + 16-Pad Chop<br>[Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-stem) · iOS Coming Soon | Separate only the exact section of your sample you need anytime offline, straight into 16-pad chopping. |
+| [<img src="icon-jr-smpl.png" width="56" alt="JR SMPL">](https://jazzyrhythmer.github.io/jr-smpl/) | **[JR SMPL — Vintage Sampler 16-Pad Beat Maker](https://jazzyrhythmer.github.io/jr-smpl/)**<br>16-Pad Beat Maker · Built-In EMUL & DRUNK · AUv3<br>Coming Soon · [Preview 17 Drum Kits](https://jazzyrhythmer.github.io/packs.html) | Sample anything, flip across 64 pads, apply classic vintage sampler grit right inside the app with built-in EMUL, and bend grooves beyond swing with DRUNK. |
 
 ### Grooveboxes & Composition
 
