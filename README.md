@@ -33,7 +33,7 @@ Explore the [JR Audio Software catalog](https://jazzyrhythmer.github.io/software
 
 | | Project | The idea |
 | --- | --- | --- |
-| [<img src="icon-jr-acid.png" width="56" alt="JR ACID">](https://jazzyrhythmer.github.io/jr-acid/) | **[JR ACID: Bass Synthesizer](https://jazzyrhythmer.github.io/jr-acid/)**<br>64-Step Sequencer & AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646006) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-acid) | Effortlessly generate and mutate fresh 64-step acid basslines with hardware-grade 303 diode & ladder character and immediate, intuitive sound design. |
+| [<img src="icon-jr-acid.png" width="56" alt="JR ACID">](https://jazzyrhythmer.github.io/jr-acid/) | **[JR ACID: Bass Synthesizer](https://jazzyrhythmer.github.io/jr-acid/)**<br>64-Step Sequencer & AUv3 / AU / VST3<br>[App Store](https://apps.apple.com/app/id6840646006) · [Mac & Win (`v1.0.4`)](https://jazzyrhythmer.github.io/desktop.html#desktop-acid) | Effortlessly generate and mutate fresh 64-step acid basslines with hardware-grade acid character (303 diode & ladder) and immediate, intuitive sound design. |
 
 ### Effects
 
