@@ -1,0 +1,39 @@
+.games{padding:clamp(32px,5vw,76px) 0 90px}
+.g-title,.games figcaption,.contact,.games-foot,.stats{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.g-title{margin-bottom:32px}
+.g-title h1,.games h2,.games h3,.policy h1{margin:0;font-weight:800;letter-spacing:-.055em;line-height:1}
+.g-title h1{font-size:clamp(42px,6vw,90px)}
+.g-title span,.g-status,.stats,.games figcaption,.games-foot{font:600 12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+.g-title span,.games-foot{color:#bbb}
+.ticket{display:grid;grid-template-columns:56% 44%;overflow:hidden;border-radius:28px;background:#ffedbd;color:#102e35}
+.lead{padding:clamp(26px,5vw,76px);padding-right:0}
+.games h2{font-size:clamp(52px,8vw,116px);margin:36px 0 24px}
+.games h2 span{display:block;font-size:.39em;letter-spacing:-.04em;line-height:1.2}
+.games p{font-size:clamp(17px,1.45vw,22px);line-height:1.55;max-width:58ch}
+.lead p{max-width:40ch}
+.g-status{display:inline-block;padding:6px 12px;background:#ff943c;border:2px solid;border-radius:30px}
+.playlink{display:inline-block;margin-top:14px;background:#102e35;color:#fff7e6;border-radius:60px;padding:17px 24px;font-size:16px;font-weight:bold}
+.playlink:focus-visible{outline-color:#102e35}
+.rider{display:grid;place-items:center;position:relative;isolation:isolate;padding:6%}
+.rider:before{content:"";position:absolute;width:78%;aspect-ratio:1;z-index:-1;border-radius:50%;background:#ffbf51}
+.rider img{width:88%;height:auto;filter:drop-shadow(0 13px 0 #9f510a33)}
+.stats{padding:24px 0;border-bottom:1px solid #454545}
+.games article section{padding-top:clamp(48px,7vw,108px)}
+.games h3{font-size:clamp(34px,4.2vw,64px);margin-bottom:24px}
+.games section p{color:#c5caca}
+.games figure{margin:40px 0 0}
+.games figure img{width:100%;height:auto;display:block;border-radius:16px}
+.games figcaption{margin-top:13px;color:#ffbf51}
+.games figcaption span{color:#eee;text-transform:none;letter-spacing:0;font:600 16px Arial,sans-serif}
+.games details{padding:24px 0;border-bottom:1px solid #454545}
+.games summary{font-size:clamp(18px,2vw,26px);font-weight:600;cursor:pointer}
+.games details a,.contact a,.policy>a{color:#ffcf73;text-decoration:underline;text-underline-offset:5px}
+.contact{padding:32px 0;font-size:17px}
+.games-foot{border-top:1px solid #454545;padding:30px 0 56px}
+.policy{max-width:780px;margin:auto}
+.policy h1{font-size:clamp(32px,5vw,60px);overflow-wrap:anywhere;line-height:1.18}
+.policy select{font:inherit;padding:10px;margin-left:6px;border:1px solid #666;border-radius:6px;background:#161818;color:white}
+.policy article p:first-of-type{color:#ffcf73;font-size:16px}
+.policy article{margin:22px 0 40px}
+.policy article[lang=ar] h1{letter-spacing:0}
+@media(max-width:740px){.ticket{grid-template-columns:1fr}.lead{padding:26px 24px 0}.rider{padding:18px 0 28px}.rider img{width:52%}.rider:before{width:50%}.games h2{font-size:clamp(40px,13vw,82px);margin:20px 0 14px}.stats{display:grid;grid-template-columns:1fr 1fr;font-size:11px}.g-title span{font-size:10px}.games figcaption{gap:6px}.games figure img{border-radius:8px}.games p{font-size:17px}.g-status{font-size:10px}.contact{font-size:16px}.policy select{max-width:56vw}}
