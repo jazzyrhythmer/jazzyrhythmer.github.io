@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sound Packs — Drum Kits &amp; Chord Sets | JR Audio Software</title>
-<meta name="description" content="Genre-curated PC &amp; Mac sound packs for JR SMPL drum kits (17 packs) and JR CHORD chord sets (32 packs) with universal 24-bit WAV and Standard MIDI.">
+<meta name="description" content="17 drum kits and 32 chord packs for JR SMPL and JR CHORD on Mac and Windows. Drum kits also include 24-bit WAV and MIDI.">
 <link rel="canonical" href="https://jazzyrhythmer.github.io/packs.html">
 <link rel="stylesheet" href="style.css?v=8d02a1adbe4b">
 <link rel="icon" href="jr-audio-software-symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="desktop.css?v=jr-buy-3">
 <link rel="stylesheet" href="/games/nav.css">
 <script src="https://gumroad.com/js/gumroad.js" defer></script>
-<script defer src="desktop.js?v=jr-buy-3"></script>
+<script defer src="desktop.js?v=pack-shop-1"></script>
 <style>
 .pk-genre-bar{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 24px;border-top:1px solid #303238;border-bottom:1px solid #303238;margin:24px 0 32px}
 .pk-genre-bar button{font:600 13.5px Arial,sans-serif;color:#e4e5ec;background:transparent;border:1px solid #454856;min-height:42px;padding:8px 16px;cursor:pointer}
@@ -42,7 +42,14 @@
 @media(max-width:1100px){.pk-grid,.pk-grid.cols-4,.pk-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pk-grid,.pk-grid.cols-4,.pk-mini-grid{grid-template-columns:1fr}}
 </style>
-</head>
+<style>
+.jr-shop{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.jr-shop a,.jr-buy a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid currentColor;border-radius:24px;color:inherit;font-size:14px;text-decoration:none;line-height:1.35}
+.jr-shop a:hover,.jr-shop a[aria-current],.jr-buy a:first-child{background:#dceb92;color:#181914}
+.jr-buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk-mini:target{outline:3px solid #dceb92;outline-offset:2px}
+.pk-mini,.pk-mini-grid,#individual,#bundles-heading{scroll-margin-top:100px}
+</style></head>
 <body class="ds-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap masthead">
@@ -54,14 +61,21 @@
   <div class="ds-lead">
     <a href="desktop.html" aria-label="JR Audio Software" style="display:inline-flex;align-items:center;gap:14px;text-decoration:none"><img src="jr-audio-software-logo-chalk.svg" alt="JR Audio Software" width="210" height="55" style="height:42px;width:auto;display:block"><span class="eyebrow">← MAC &amp; WINDOWS SHOP</span></a>
     <h1>Sound Packs</h1>
+<nav class="jr-shop" aria-label="Shop categories">
+<a href="desktop.html#instruments">Instrument plug-ins</a>
+<a href="desktop.html#effects">Effect plug-ins</a>
+<a href="packs.html#drum-minis">Drum kits</a>
+<a href="packs.html#chord-minis">Chord sets</a>
+<a href="desktop.html#bundles-heading">Bundles</a>
+</nav>
     <div class="ds-intro">
       <p>JR SMPL Drum Kits &amp; JR CHORD Chord Sets — bundled by genre for Mac &amp; Windows.</p>
-      <p>Every pack ships with native JR SMPL / JR CHORD desktop formats plus universal 24-bit WAV &amp; Standard MIDI so you can drop them straight into Ableton, FL Studio, Logic, MPC or SP-404.</p>
+      <p>Drum kits include 24-bit WAV and MIDI for any DAW. Chord sets require JR CHORD or JR SMPL on Mac or Windows. Each ZIP includes separate files and installation notes for both desktop plug-ins. Mobile purchases are separate.</p>
     </div>
     <div class="ds-trust">
       <span><i></i>17 Drum Kits ($4.99 ea) · 32 Chord Sets ($2.99 ea)</span>
       <span><i></i>~30%–40% Off Genre Bundles ($14.99 &amp; $19.99)</span>
-      <span><i></i>100% Royalty-Free · Audition Every Pack Below</span>
+      <span><i></i>Preview each pack below</span>
     </div>
   </div>
 
@@ -112,7 +126,7 @@
 
   <section aria-labelledby="chord-packs-title">
     <div class="ds-section-head">
-      <div><span class="eyebrow">02 / JR CHORD CHORD SETS · MIDI + JRCHORD</span><h2 id="chord-packs-title">Chord Set Genre Bundles (8 Packs · $14.99)</h2></div>
+      <div><span class="eyebrow">02 / JR CHORD CHORD SETS · JR CHORD + JR SMPL</span><h2 id="chord-packs-title">Chord Set Genre Bundles (8 Packs · $14.99)</h2></div>
       <p>All 32 chord sets organized into four 8-pack genre collections. Individual packs are US$2.99 each — every 8-pack saves 37%.</p>
     </div>
     <div class="pk-grid cols-4">
@@ -222,7 +236,7 @@
       <small>${d.sub}</small>
       <div class="pk-mini-actions">
         <button type="button" class="pk-play" data-audio-src="${d.audio}" data-idle-label="▶ Play" aria-pressed="false">▶ Play</button>
-        ${d.buy ? `<a href="${d.buy}" data-gumroad-overlay-checkout="true">Buy ↗</a>` : `<a href="jr-smpl/">In JR SMPL →</a>`}
+
       </div>
     </article>`).join('');
 
@@ -230,13 +244,29 @@
   chordWrap.innerHTML = chords.map(([slug, name, genre]) => `
     <article class="pk-mini" id="jrc.pack.${slug}.vol1" data-genres="${genre}">
       <div class="pk-mini-top"><strong>${name} Vol. 1</strong><small>$2.99</small></div>
-      <small>MIDI + JR CHORD pack</small>
+      <small>64 sets · JR CHORD + JR SMPL</small>
       <div class="pk-mini-actions">
         <button type="button" class="pk-play" data-audio-src="jr-chord/audio/fm106-${slug}.m4a" data-idle-label="▶ Play" aria-pressed="false">▶ Play</button>
-        <a href="jr-chord.html">Try demo →</a>
+
       </div>
     </article>`).join('');
 
+  const shops = {
+    'jr.drums.jr01': {'Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-1'}
+  };
+  for(const card of document.querySelectorAll('.pk-mini')) {
+    const row=document.createElement('div');
+    row.className='jr-buy';
+    const stores=shops[card.id];
+    if(!stores) row.textContent='Desktop pack coming soon';
+    for(const [store,url] of Object.entries(stores||{})){
+      const a=document.createElement('a');
+      a.href=url;
+      a.textContent='Buy on '+store+' ↗';
+      row.append(a);
+    }
+    card.append(row);
+  }
   const bar = document.querySelector('.pk-genre-bar');
   const btns = [...bar.querySelectorAll('button')];
   const items = [...document.querySelectorAll('[data-genres]')];
@@ -252,6 +282,17 @@
     });
     countEl.textContent = g === 'all' ? '49 packs · 10 genre bundles' : `${vis} matching packs`;
   }));
+  function reveal(){
+    const card=document.getElementById(location.hash.slice(1));
+    if(!card || !card.matches('.pk-mini,.pk-mini-grid')) return;
+    if(card.hidden || card.matches('.pk-mini-grid')) bar.querySelector('[data-genre="all"]').click();
+    card.setAttribute('tabindex','-1');
+    card.focus({preventScroll:true});
+    card.scrollIntoView({behavior:"instant",block:card.matches('.pk-mini')?'center':'start'});
+  }
+  window.addEventListener('hashchange',reveal);
+  window.addEventListener('load',reveal);
+  reveal();
 })();
 </script>
 </body></html>

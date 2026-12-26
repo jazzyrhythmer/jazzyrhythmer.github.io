@@ -12,8 +12,15 @@
 <link rel="stylesheet" href="/games/nav.css">
 <script src="https://gumroad.com/js/gumroad.js" defer></script>
 <script defer src="config.js?v=jr-shop-1226"></script>
-<script defer src="desktop.js?v=jr-buy-3"></script>
-</head>
+<script defer src="desktop.js?v=pack-shop-1"></script>
+<style>
+.jr-shop{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.jr-shop a,.jr-buy a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid currentColor;border-radius:24px;color:inherit;font-size:14px;text-decoration:none;line-height:1.35}
+.jr-shop a:hover,.jr-shop a[aria-current],.jr-buy a:first-child{background:#dceb92;color:#181914}
+.jr-buy{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk-mini:target{outline:3px solid #dceb92;outline-offset:2px}
+.pk-mini,.pk-mini-grid,#individual,#bundles-heading{scroll-margin-top:100px}
+</style></head>
 <body class="ds-page">
 <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
@@ -24,6 +31,13 @@
 <div class="ds-lead">
 <a href="software.html" aria-label="JR Audio Software" style="display:inline-flex;align-items:center;gap:14px;text-decoration:none"><img src="jr-audio-software-logo-chalk.svg" alt="JR Audio Software" width="210" height="55" style="height:42px;width:auto;display:block"><span class="eyebrow">← ALL SOFTWARE</span></a>
 <h1>Mac + Windows</h1>
+<nav class="jr-shop" aria-label="Shop categories">
+<a href="desktop.html#instruments">Instrument plug-ins</a>
+<a href="desktop.html#effects">Effect plug-ins</a>
+<a href="packs.html#drum-minis">Drum kits</a>
+<a href="packs.html#chord-minis">Chord sets</a>
+<a href="desktop.html#bundles-heading">Bundles</a>
+</nav>
 <div class="ds-intro">
   <p>Small machines for your studio. One purchase covers Mac and Windows.</p>
   <p>No subscriptions, no iLok, no background launchers. Download once, own forever — with signed &amp; Apple-notarized macOS installers and clean Windows x64 binaries. App Store editions are sold separately.</p>
