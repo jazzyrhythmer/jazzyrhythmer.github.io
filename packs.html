@@ -199,7 +199,7 @@
 <script>
 (() => {
   const drums = [
-    { id:'jr01', name:'Curb Cut Vol. 1', sub:'Boom bap · 70–92 BPM', genre:'hiphop', audio:'jr-smpl/media/kit01.m4a', buy:'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-1' },
+    { id:'jr01', name:'Curb Cut Vol. 1', sub:'Boom bap · 70–92 BPM', genre:'hiphop', audio:'jr-smpl/media/kit01.m4a', cover:'jr-smpl/media/kit01.png' },
     { id:'jr07', name:'Curb Cut Vol. 2', sub:'Golden era · 92 BPM', genre:'hiphop', audio:'jr-smpl/media/kit02.m4a' },
     { id:'jr06', name:'Curb Cut Vol. 3', sub:'Hard boom bap · 94 BPM', genre:'hiphop', audio:'jr-smpl/media/kit03.m4a' },
     { id:'jr04', name:'Curb Cut Vol. 4', sub:'Dark boom bap · 76 BPM', genre:'hiphop', audio:'jr-smpl/media/kit04.m4a' },
@@ -235,6 +235,7 @@
       <div class="pk-mini-top"><strong>${d.name}</strong><small>$4.99</small></div>
       <small>${d.sub}</small>
       <div class="pk-mini-actions">
+        ${d.cover ? `<img src="${d.cover}" alt="${d.name} cover" width="88" height="88" loading="lazy">` : ''}
         <button type="button" class="pk-play" data-audio-src="${d.audio}" data-idle-label="▶ Play" aria-pressed="false">▶ Play</button>
 
       </div>
@@ -289,17 +290,17 @@
     'jrc.pack.deep-house.vol1': {'Ko-fi':'https://ko-fi.com/s/744175d682','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487803'},
     'jrc.pack.future-beats.vol1': {'Ko-fi':'https://ko-fi.com/s/ddf011de97','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487805'},
     'jrc.pack.boogie-funk.vol1': {'Ko-fi':'https://ko-fi.com/s/f82f0a779d','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487802'},
-    'jr.drums.jr03': {'Ko-fi':'https://ko-fi.com/s/1d140996bb','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-2-179487687'},
-    'jr.drums.jr02': {'Ko-fi':'https://ko-fi.com/s/24940c8705','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487683'},
+    'jr.drums.jr03': {'Ko-fi':'https://ko-fi.com/s/1d140996bb','Gumroad':'https://jazzyrhythmer.gumroad.com/l/suede-am-vol-2','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-2-179487687'},
+    'jr.drums.jr02': {'Ko-fi':'https://ko-fi.com/s/24940c8705','Gumroad':'https://jazzyrhythmer.gumroad.com/l/suede-am-vol-1','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487683'},
     'jrc.pack.jazz-funk.vol1': {'Ko-fi':'https://ko-fi.com/s/c428a786c2','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487826'},
     'jrc.pack.hip-hop.vol1': {'Ko-fi':'https://ko-fi.com/s/0583725679','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-179487804'},
-    'jr.drums.jr09': {'Ko-fi':'https://ko-fi.com/s/fa9df27025','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-179487684'},
-    'jr.drums.jr08': {'Ko-fi':'https://ko-fi.com/s/3d53df11fa','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-6-179487657'},
+    'jr.drums.jr09': {'Ko-fi':'https://ko-fi.com/s/fa9df27025','Gumroad':'https://jazzyrhythmer.gumroad.com/l/last-bus','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-179487684'},
+    'jr.drums.jr08': {'Ko-fi':'https://ko-fi.com/s/3d53df11fa','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-6','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-6-179487657'},
     'jrc.pack.alternative-rnb.vol1': {'Ko-fi':'https://ko-fi.com/s/89a3e775c7','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-r-179487764'},
-    'jr.drums.jr05': {'Ko-fi':'https://ko-fi.com/s/821d22ad2c','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-5-179487654'},
-    'jr.drums.jr04': {'Ko-fi':'https://ko-fi.com/s/9c2cb1e4c5','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-4-179487656'},
-    'jr.drums.jr06': {'Ko-fi':'https://ko-fi.com/s/1cb42fa61b','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-3-179487583'},
-    'jr.drums.jr07': {'Ko-fi':'https://ko-fi.com/s/6146252a1d','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-2-179446058'},
+    'jr.drums.jr05': {'Ko-fi':'https://ko-fi.com/s/821d22ad2c','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-5','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-5-179487654'},
+    'jr.drums.jr04': {'Ko-fi':'https://ko-fi.com/s/9c2cb1e4c5','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-4','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-4-179487656'},
+    'jr.drums.jr06': {'Ko-fi':'https://ko-fi.com/s/1cb42fa61b','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-3','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-3-179487583'},
+    'jr.drums.jr07': {'Ko-fi':'https://ko-fi.com/s/6146252a1d','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-2','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-2-179446058'},
     'jr.drums.jr01': {'Ko-fi':'https://ko-fi.com/s/d667c9e028','Gumroad':'https://jazzyrhythmer.gumroad.com/l/curb-cut-vol-1','Patreon':'https://www.patreon.com/JazzyRhythmer/posts/jazzy-rhythmer-1-178837791'}
   };
   for(const card of document.querySelectorAll('.pk-mini')) {
@@ -311,8 +312,7 @@
       const a=document.createElement('a');
       a.href=url;
       const price = card.id.startsWith('jrc.pack.') && store === 'Patreon' ? ' · $3' : '';
-      const format = store === 'Gumroad' && card.id === 'jr.drums.jr01' ? ' · WAV + MIDI' : '';
-      a.textContent='Buy on '+store+price+format+' ↗';
+      a.textContent='Buy on '+store+price+' ↗';
       row.append(a);
     }
     card.append(row);
