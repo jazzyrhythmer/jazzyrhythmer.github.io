@@ -30,6 +30,8 @@ window.JR_SITE = Object.freeze({
     })
   }),
   storefronts: Object.freeze({
+    smpl: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-smpl', kofi: 'https://ko-fi.com/s/a74cfbaef7', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-smpl-pro-16-179487436' }),
+    chord: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-chord', kofi: 'https://ko-fi.com/s/2ab4aa1f31', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-chord-pro-mac-179487539' }),
     acid: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-acid', kofi: 'https://ko-fi.com/s/d4e1749765', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-acid-bass-for-179133739' }),
     fx: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-fx', kofi: 'https://ko-fi.com/s/9da26972cb', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-fx-multi-fx-179127781' }),
     stem: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-stem', kofi: 'https://ko-fi.com/s/5976c30648', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-stem-stem-for-179133186' }),
