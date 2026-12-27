@@ -23,8 +23,10 @@ window.JR_SITE = Object.freeze({
     }),
     'beat-groove': Object.freeze({
       name: 'JR Beat & Groove Bundle',
-      price: null,
-      notify: 'index.html?product=jr-beat-groove#notes'
+      price: '29.99',
+      was: '44.95',
+      kofi: 'https://ko-fi.com/s/015de3c844',
+      patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-beat-groove-5-179491316'
     })
   }),
   storefronts: Object.freeze({
