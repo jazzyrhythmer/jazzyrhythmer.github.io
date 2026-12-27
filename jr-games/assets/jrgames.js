@@ -48,16 +48,18 @@
     }
   };
 
-  let currentLang = 'en';
-  try {
-    const saved = localStorage.getItem('jr_games_lang');
-    if (saved === 'ko' || saved === 'en') {
-      currentLang = saved;
-    } else if ((navigator.language || '').toLowerCase().startsWith('ko')) {
-      currentLang = 'ko';
-    }
-  } catch (_) {}
-
+  const gameKey='jr.games.preference';
+  let gameChoice=new URL(location.href).searchParams.get('lang');
+  if(!gameChoice)try{gameChoice=localStorage.getItem(gameKey)}catch{}
+  const gameLanguage=v=>/^ko(?:[-_]|$)/i.test(v==='auto'||!v?navigator.languages?.[0]||navigator.language:v)?'ko':'en';
+  let currentLang=gameLanguage(gameChoice);
+  function chooseGame(value){
+    const u=new URL(location.href);
+    if(value==='auto')u.searchParams.delete('lang');else u.searchParams.set('lang',value);
+    history.replaceState(null,'',u);
+    try{if(value==='auto')localStorage.removeItem(gameKey);else localStorage.setItem(gameKey,value)}catch{}
+    gameChoice=value;
+  }
   function storeUrlFor(game) {
     if (game.liveUrl) return game.liveUrl;
     return currentLang === 'ko' ? game.storeUrlKo : game.storeUrlEn;
@@ -66,10 +68,10 @@
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
-    try { localStorage.setItem('jr_games_lang', lang); } catch (_) {}
+    document.querySelectorAll('[data-lang-btn=auto]').forEach(b=>b.textContent=lang==='ko'?'자동':'Auto');
 
     document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.dataset.langBtn === (!gameChoice||gameChoice==='auto'?'auto':lang) ? 'true' : 'false');
     });
 
     document.querySelectorAll('[data-en]').forEach(el => {
@@ -235,7 +237,7 @@
     const basePrefix = document.body.dataset.base || './';
 
     document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn));
+      btn.addEventListener('click', () => {chooseGame(btn.dataset.langBtn);applyLanguage(gameLanguage(gameChoice))});
     });
 
     document.querySelectorAll('[data-store-game]').forEach(btn => {

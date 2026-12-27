@@ -262,5 +262,36 @@
       <a href="/index.html">Jazzy Rhythmer Home</a>
     </div>
   </footer>
-</body>
+<script>
+(()=>{  const gameKey='jr.games.preference';
+  let gameChoice=new URL(location.href).searchParams.get('lang');
+  if(!gameChoice)try{gameChoice=localStorage.getItem(gameKey)}catch{}
+  const gameLanguage=v=>/^ko(?:[-_]|$)/i.test(v==='auto'||!v?navigator.languages?.[0]||navigator.language:v)?'ko':'en';
+  let currentLang=gameLanguage(gameChoice);
+  function chooseGame(value){
+    const u=new URL(location.href);
+    if(value==='auto')u.searchParams.delete('lang');else u.searchParams.set('lang',value);
+    history.replaceState(null,'',u);
+    try{if(value==='auto')localStorage.removeItem(gameKey);else localStorage.setItem(gameKey,value)}catch{}
+    gameChoice=value;
+  }
+
+ const picker=document.createElement('select');
+ picker.setAttribute('aria-label','Language');
+ for(const [k,v] of [['auto','Auto'],['en','English'],['ko','한국어']])picker.add(new Option(v,k));
+ picker.style.cssText='display:block;margin:8px 5% 0 auto;padding:8px;background:#151515;color:white;border-radius:6px';
+ document.querySelector('header').after(picker);
+ const targets=['h1','.g-intro','#tapsurd p','#mellopop p'].map(x=>document.querySelector(x));
+ const originals=targets.map(t=>[...t.childNodes]);
+ function update(){
+ const l=gameLanguage(gameChoice);
+ document.documentElement.lang=l;
+ picker.value=!gameChoice||gameChoice==='auto'?'auto':l;
+ picker.options[0].text=l==='ko'?'자동 선택':'Auto';
+ const ko=['하루 끝에 즐기는 게임','직접 만든 음악과 손끝의 감각을 담은 iPhone·iPad 게임을 만나 보세요. 팝업 광고와 플레이 시간 제한이 없습니다.','헤드폰을 쓰고 배달원 리프와 함께 스쿠터를 타세요. 40곡의 리듬에 맞춰 화면을 두드리며 열 개의 동네를 달려 보세요.','작은 보랏빛 반죽 멜로에게 빵과 쿠키, 사탕을 먹이며 커다란 모찌로 키워 보세요.'];
+ targets.forEach((t,i)=>{if(l==='ko')t.textContent=ko[i];else t.replaceChildren(...originals[i])});
+ }
+ picker.onchange=()=>{chooseGame(picker.value);update()};update();
+})();
+</script></body>
 </html>

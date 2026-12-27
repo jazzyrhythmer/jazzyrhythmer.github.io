@@ -50,12 +50,18 @@ const copy={"en-US":{"name":"English (US)","image":"en-US","sub":"Mac controls a
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),picker=$('#lang'),modal=$('dialog');
 let choice,scene=2;
 function resolve(input){
- const l=input.replaceAll('_','-').toLowerCase(),tag=Object.keys(copy).find(k=>k.toLowerCase()===l);
+ const l=String(input||'').trim().replaceAll('_','-').toLowerCase();
+ const tag=Object.keys(copy).find(k=>k.toLowerCase()===l);
  if(tag)return tag;
  const base=l.split('-')[0];
- if(base==='zh'||base==='yue')return !l.includes('hans')&&(/hant|tw|hk|mo|yue/.test(l))?'zh-Hant':'zh-Hans';
- if(base==='pt')return 'pt-BR';
+ if(base==='zh'||base==='yue')return /-hans\b/.test(l)?'zh-Hans':(/-(hant|tw|hk|mo)\b/.test(l)||base==='yue'?'zh-Hant':'zh-Hans');
+ if(base==='en')return /-gb\b/.test(l)?'en-GB':/-au\b/.test(l)?'en-AU':'en-US';
+ if(base==='pt')return /-pt\b/.test(l)?'pt-PT':'pt-BR';
+ if(base==='in')return 'id';
  return Object.hasOwn(copy,base)?base:'en-US'
+}
+function automaticLocale(){
+ return resolve(navigator.languages?.[0]||navigator.language||'en-US')
 }
 function display(n,overview=false){
  scene=n;
@@ -77,44 +83,6 @@ function setLocale(l){
 }
 for(const [key,item] of Object.entries(copy))picker.add(new Option(item.name,key));
 let stored;try{stored=localStorage.getItem('jrdesk.locale')}catch{}
-// Local device time zone is a regional hint. No IP lookup or location permission.
-const zoneGroups={
- "ar":"Africa/Cairo Africa/Khartoum Africa/Nouakchott Africa/Tripoli Asia/Aden Asia/Amman Asia/Baghdad Asia/Bahrain Asia/Beirut Asia/Damascus Asia/Dubai Asia/Gaza Asia/Hebron Asia/Kuwait Asia/Muscat Asia/Qatar Asia/Riyadh Egypt",
- "de":"Europe/Berlin Europe/Busingen Europe/Vaduz Europe/Vienna",
- "de,fr,it":"Europe/Zurich",
- "en-AU":"Antarctica/Macquarie Australia/Adelaide Australia/Brisbane Australia/Broken_Hill Australia/Darwin Australia/Eucla Australia/Hobart Australia/Lindeman Australia/Lord_Howe Australia/Melbourne Australia/Perth Australia/Sydney",
- "en-GB":"Eire Europe/Dublin Europe/Guernsey Europe/Isle_of_Man Europe/Jersey Europe/London GB",
- "en-US,fr":"America/Atikokan America/Blanc-Sablon America/Cambridge_Bay America/Creston America/Dawson America/Dawson_Creek America/Edmonton America/Fort_Nelson America/Glace_Bay America/Goose_Bay America/Halifax America/Inuvik America/Iqaluit America/Moncton America/Rankin_Inlet America/Regina America/Resolute America/St_Johns America/Swift_Current America/Toronto America/Vancouver America/Whitehorse America/Winnipeg",
- "en-US,hi":"Asia/Calcutta Asia/Kolkata",
- "en-US,zh-Hans":"Asia/Singapore",
- "es":"Africa/Ceuta Africa/Malabo America/Argentina/Buenos_Aires America/Argentina/Catamarca America/Argentina/Cordoba America/Argentina/Jujuy America/Argentina/La_Rioja America/Argentina/Mendoza America/Argentina/Rio_Gallegos America/Argentina/Salta America/Argentina/San_Juan America/Argentina/San_Luis America/Argentina/Tucuman America/Argentina/Ushuaia America/Asuncion America/Bahia_Banderas America/Bogota America/Cancun America/Caracas America/Chihuahua America/Ciudad_Juarez America/Costa_Rica America/Coyhaique America/El_Salvador America/Guatemala America/Guayaquil America/Havana America/Hermosillo America/La_Paz America/Lima America/Managua America/Matamoros America/Mazatlan America/Merida America/Mexico_City America/Monterrey America/Montevideo America/Ojinaga America/Panama America/Puerto_Rico America/Punta_Arenas America/Santiago America/Santo_Domingo America/Tegucigalpa America/Tijuana Atlantic/Canary Europe/Madrid Pacific/Easter Pacific/Galapagos",
- "fr":"America/Cayenne America/Guadeloupe America/Marigot America/Martinique America/Miquelon America/St_Barthelemy Europe/Monaco Europe/Paris Indian/Mayotte Indian/Reunion Pacific/Gambier Pacific/Marquesas Pacific/Noumea Pacific/Tahiti Pacific/Wallis",
- "fr,ar":"Africa/Algiers Africa/Casablanca Africa/Tunis",
- "fr,de":"Europe/Brussels Europe/Luxembourg",
- "id":"Asia/Jakarta Asia/Jayapura Asia/Makassar Asia/Pontianak",
- "it":"Europe/Rome Europe/San_Marino Europe/Vatican",
- "ja":"Asia/Tokyo Japan",
- "ko":"Asia/Pyongyang Asia/Seoul ROK",
- "pt-BR":"America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Velho America/Recife America/Rio_Branco America/Santarem America/Sao_Paulo",
- "pt-PT":"Africa/Bissau Africa/Luanda Africa/Maputo Africa/Sao_Tome Asia/Dili Atlantic/Azores Atlantic/Cape_Verde Atlantic/Madeira Europe/Lisbon",
- "ru":"Asia/Anadyr Asia/Barnaul Asia/Chita Asia/Irkutsk Asia/Kamchatka Asia/Khandyga Asia/Krasnoyarsk Asia/Magadan Asia/Novokuznetsk Asia/Novosibirsk Asia/Omsk Asia/Sakhalin Asia/Srednekolymsk Asia/Tomsk Asia/Ust-Nera Asia/Vladivostok Asia/Yakutsk Asia/Yekaterinburg Europe/Astrakhan Europe/Kaliningrad Europe/Kirov Europe/Moscow Europe/Samara Europe/Saratov Europe/Ulyanovsk Europe/Volgograd",
- "th":"Asia/Bangkok",
- "tr":"Europe/Istanbul",
- "vi":"Asia/Ho_Chi_Minh Asia/Saigon",
- "zh-Hans":"Asia/Chongqing Asia/Harbin Asia/Kashgar Asia/Shanghai Asia/Urumqi PRC",
- "zh-Hant":"Asia/Hong_Kong Asia/Macao Asia/Macau Asia/Taipei Hongkong ROC"
-};
-function automaticLocale(){
- try{
-  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const group=Object.keys(zoneGroups).find(k=>zoneGroups[k].split(' ').includes(zone));
-  if(!group)return 'en-US';
-  const options=group.split(',');
-  if(options.length===1)return options[0];
-  const preferred=resolve(navigator.languages?.[0]||navigator.language||'en-US');
-  return options.includes(preferred)?preferred:'en-US';
- }catch{return 'en-US'}
-}
 const autoNames={'en-US':'Automatic','en-GB':'Automatic','en-AU':'Automatic',ko:'자동 선택',ja:'自動選択','zh-Hans':'自动选择','zh-Hant':'自動選擇',fr:'Automatique',de:'Automatisch',es:'Automático',it:'Automatico','pt-BR':'Automático','pt-PT':'Automático',ru:'Автоматически',ar:'تلقائي',tr:'Otomatik',id:'Otomatis',hi:'स्वचालित',vi:'Tự động',th:'อัตโนมัติ'};
 const autoOption=new Option('Automatic','auto');
 picker.add(autoOption,0);
