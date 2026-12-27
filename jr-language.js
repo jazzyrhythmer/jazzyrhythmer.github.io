@@ -43,6 +43,11 @@ document.head.append(style);
 picker.add(new Option('Automatic','auto'));
 for(const [id,meta] of Object.entries(copy))picker.add(new Option(meta.name,id));
 const changes=[];
+const exploreLabels={'en-US':'Explore %','en-GB':'Explore %','en-AU':'Explore %',ko:'% 살펴보기',ja:'% を見る','zh-Hans':'了解 %','zh-Hant':'認識 %',fr:'Découvrir %',de:'% entdecken',es:'Explorar %',it:'Scopri %','pt-BR':'Conheça %','pt-PT':'Conhecer %',ru:'Обзор %',ar:'استكشف %',tr:'% uygulamasını keşfet',id:'Jelajahi %',hi:'% देखें',vi:'Khám phá %',th:'สำรวจ %'};
+for(const el of document.querySelectorAll('[data-explore]')){
+ const name=el.textContent.replace(/^Explore /,'');
+ changes.push((d,lang)=>{el.textContent=exploreLabels[lang].replace('%',name);el.dir=lang==='ar'?'rtl':'ltr'})
+}
 function bind(el,fn){
  if(!el)return;
  const nodes=[...el.childNodes];
