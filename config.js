@@ -25,6 +25,7 @@ window.JR_SITE = Object.freeze({
       name: 'JR Beat & Groove Bundle',
       price: '29.99',
       was: '44.95',
+      gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-beat-groove',
       kofi: 'https://ko-fi.com/s/015de3c844',
       patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-beat-groove-5-179491316'
     })
