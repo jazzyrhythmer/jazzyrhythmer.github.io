@@ -28,6 +28,24 @@ bar.append(picker);
 document.querySelector('header').after(bar);
 const style=document.createElement('style');
 style.textContent=`
+html[data-jr-translated] :is(p,li,dd,td,summary,h1,h2,h3,h4,figcaption,button,nav a){overflow-wrap:anywhere}
+html[data-jr-translated] :is(.doc-toc,.doc-head,.manual-layout,article,section){min-width:0}
+html[data-jr-translated] :is(.doc-toc a,.manual-layout a,.screen-legend li){white-space:normal}
+html[lang=ar] :is(main,footer) :is(p,h1,h2,h3,h4,li,dd,dt,figcaption,summary){direction:rtl;unicode-bidi:isolate;letter-spacing:normal;text-transform:none}
+html[lang=ar] .book article :is(ol,ul){direction:rtl;padding-right:2em;padding-left:0}
+html[lang=ar] .faq summary{margin:0 24px 0 0;padding:0 0 0 20px}
+html[lang=ar] :is(kbd,code){direction:ltr;unicode-bidi:isolate}
+html[lang=ko] :is(main,footer) :is(p,h1,h2,h3,h4,li,summary){word-break:keep-all}
+#tour .spread>*{min-width:0}
+#tour .spread img{max-width:100%;height:auto}
+html[data-jr-translated] :is(.switches,.emul-legend,.controls,.doc-tools){flex-wrap:wrap;max-width:100%}
+html[data-jr-translated] :is(.switches,.emul-legend,.controls,.doc-tools) button{white-space:normal;max-width:100%;height:auto;overflow-wrap:anywhere}
+html[data-jr-translated] .jr-family-product{min-width:0}
+html[data-jr-translated] .jr-family-product>span{min-width:0;flex:1}
+html[data-jr-translated] .jr-family-product small{white-space:normal;word-break:normal;overflow-wrap:anywhere;hyphens:auto}
+html[data-jr-translated] main h1{text-wrap:balance}
+@media print{.jr-language-bar{display:none!important}}
+
 .jr-language-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:min(92%,1160px);margin:4px auto;color:inherit;position:relative;z-index:2}
 .jr-language-bar select{font:500 14px/1.4 system-ui;color:inherit;background:transparent;max-width:60vw;width:auto;min-height:40px;border:0;padding:4px;cursor:pointer}
 .jr-language-bar option{color:CanvasText;background:Canvas}
@@ -56,6 +74,7 @@ function bind(el,fn){
   el.textContent=fn(d,lang);el.setAttribute('data-jr-text','');el.dir=lang==='ar'?'rtl':'ltr'
  })
 }
+if(app!=='docs'){
 const h1=document.querySelector('h1');
 const title=h1.querySelector('img')?document.querySelector('h2'):h1;
 const intro=app==='software'?document.querySelector('.catalog-intro p'):title.nextElementSibling;
@@ -72,6 +91,7 @@ if(app==='software'){
   if(id==='desk')bind(el,(d,l)=>copy[l].desk);
  }
 }
+}
 const menu='Overview|Listen|Manual|Support|Controls|Tour|All JR apps|All effects|Compare sounds|Privacy|FAQ|Quick start|Explore the app|Packs|Sound|See how it works|No subscription|Software|Games|Music|Channels|Studio notes|Sound Packs|Instruments|Effects|Mixing & Routing|Sampling|Coming soon|In development|Get launch news|Get project news'.toLowerCase().split('|');
 const alias={'hear the effect':1,'hear the difference':1,'hear the demo':1,'explore the controls':4,'take a closer look':12,'explore the apps':12,'privacy policy':9,'sound lab':14,'first beat':11};
 for(const el of document.querySelectorAll('a,span.development-badge,h2[id],.tag')){
@@ -79,22 +99,128 @@ for(const el of document.querySelectorAll('a,span.development-badge,h2[id],.tag'
  const node=el.firstChild,source=node.data,idx=menu.indexOf(source.trim().toLowerCase());
  if(idx>=0)changes.push(d=>node.data=d?d.nav[idx]+' ':source);
 }
-if(el.children.length||el===title||el===intro||el.hasAttribute('data-role'))continue;
+if(el.children.length||el.hasAttribute('data-role'))continue;
  const [,before,label,after]=el.textContent.trim().match(/^([▶← ]*)(.*?)([ ↗→↓]*)$/s);
  const k=label.toLowerCase(),i=alias[k]??menu.indexOf(k);
  if(Number.isInteger(i)&&i>=0)bind(el,d=>before+d.nav[i]+after);
 }
+// Render translated text only. Interactive nodes and links retain their original handlers.
+const localize=(()=>{
+ const cache=new Map(),base=new URL('/jr-locales/',location.href);
+ const source=new WeakMap(),written=new WeakMap(),groups=new Map();
+ const skip='.jr-language-bar,[data-jr-text],[data-explore],script,style,noscript,kbd,code,svg,audio,video,#roots,#quality,#qualities,#filters,#symbol,#notes,#covers,#sleeves,#genre,[data-jr-fixed]';
+ const norm=t=>t.replace(/\s+/gu,' ').trim();
+ let dict=null,request=0;
+ const own=(d,k)=>Object.hasOwn(d,k)?d[k]:null;
+ function lookup(k){
+  if(!dict)return null;
+  const hit=own(dict,k);
+  const status=k.match(/^(Ready|Playing|Paused|Finished|Loading) · (.+?)(?: · (.*))?$/);
+  if(status&&dict[status[1]])return status.slice(1).filter(Boolean).map(v=>own(dict,v)||v).join(' · ');
+  const model=k.match(/^Showing (.+?) software model[.]$/);
+  if(model&&dict['Showing the software model'])return dict['Showing the software model']+' · '+model[1];
+  const circuit=k.match(/^Showing (.+?) signal-path anatomy[.]$/);
+  if(circuit&&dict['Signal path'])return dict['Signal path']+' · '+circuit[1];
+  const clip=k.match(/^Showing production (SOFT CLIP .+)[.]$/);
+  if(clip)return clip[1];
+  if(/^Exploring .+[.]$/.test(k))return k.slice(10,-1);
+  if(k.startsWith('Unable to load ')&&dict['Check your connection and select the example again to retry.'])return dict['Check your connection and select the example again to retry.'];
+  if(k.startsWith('Playback could not start · ')&&dict['Playback could not start.'])return dict['Playback could not start.']+' '+dict['Press Play to retry.'];
+  if(hit)return hit;
+  const stats=k.match(/^(?:All )?(\d+)(?: of (\d+))? (?:chapters?(?: match your search\.)?|matching (?:chapters?|sections?|questions?)|packs)\.?$/i);
+  if(stats){
+   const label=/packs/.test(k)?'Packs':/question/.test(k)?'Matching questions':/section/.test(k)?'Matching sections':'Chapters';
+   return (dict[label]||label)+' · '+stats[1]+(stats[2]?'/'+stats[2]:'')
+  }
+  const device=k.match(/^(.+?) on (iPad|iPhone)(?: .*)?$/);
+  if(device&&own(dict,device[1]))return dict[device[1]]+' · '+device[2]
+  const np=k.match(/^(\d+) packs$/);
+  if(np)return dict.Packs+' · '+np[1];
+  const p=k.match(/^(▶|Ⅱ|■) (Play|Pause|Stop)( .*)?$/);
+  if(p)return p[1]+' '+(dict[p[2]]||p[2])+(p[3]||'');
+  if(k.startsWith('Included / ')||k.startsWith('Optional / '))return k.split(' / ').map(x=>own(dict,x)||x.replace(/ patterns$/,' '+dict.Patterns)).join(' / ');
+  return null
+ }
+ function update(node,attr=''){
+  const current=attr?node.getAttribute(attr):node.data;
+  if(!current||!current.trim())return;
+  if(!source.has(node)){source.set(node,new Map());written.set(node,new Map())}
+  const src=source.get(node),last=written.get(node);
+  if(last.get(attr)!==current)src.set(attr,current);
+  const en=src.get(attr),value=lookup(norm(en));
+  const next=value?en.replace(/\S[\s\S]*\S|\S/,()=>value):en;
+  last.set(attr,next);
+  if(next===current)return;
+  if(attr)node.setAttribute(attr,next);else node.data=next
+ }
+ function scan(root){
+  if(!root.isConnected)return;
+  if(root.nodeType===3){if(root.parentElement&&!root.parentElement.closest(skip))update(root);return}
+  if(root.nodeType!==1||root.closest(skip))return;
+  for(const a of ['alt','placeholder','aria-label','title'])if(root.hasAttribute(a))update(root,a);
+  if(root.matches('p,li,h1,h2,h3,td,dd,figcaption')&&root.children.length&&[...root.querySelectorAll('*')].every(x=>x.matches('strong,kbd,b,em,br,i,code')||x.closest('kbd'))){
+   const key=norm([...root.childNodes].map(n=>n.nodeName==='BR'?' ':n.textContent).join(''));
+   const val=dict&&own(dict,key);
+   if(val&&val!==key){
+    const slots=[...root.querySelectorAll('kbd,code,strong,em,b')].map(el=>[norm(el.textContent),el]).filter(([t])=>t&&val.includes(t)).sort((a,b)=>b[0].length-a[0].length);
+    groups.set(root,[...root.childNodes]);
+    let parts=[val];
+    for(const [text,el]of slots){
+     const i=parts.findIndex(x=>typeof x==='string'&&x.includes(text));
+     if(i<0)continue;
+     const t=parts[i],j=t.indexOf(text);
+     parts.splice(i,1,t.slice(0,j),el.cloneNode(true),t.slice(j+text.length));
+    }
+    root.replaceChildren(...parts);return
+   }
+  }
+  for(const n of [...root.childNodes])scan(n)
+ }
+ const options={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','placeholder','aria-label','title']};
+ const observer=new MutationObserver(records=>{
+  observer.disconnect();
+  try{for(const r of records){
+   if(r.type==='childList'){for(const n of r.addedNodes)scan(n)}
+   else if(r.type==='attributes'){if(!r.target.closest(skip))update(r.target,r.attributeName)}
+   else scan(r.target)
+  }}finally{observer.observe(document.body,options)}
+ });
+ function reset(){
+  request++;observer.disconnect();dict=null;
+  for(const [el,original] of groups)if(el.isConnected)el.replaceChildren(...original);
+  groups.clear();scan(document.body);
+  document.documentElement.removeAttribute('data-jr-ready')
+ }
+ async function render(lang){
+  const id=++request;
+  if(lang.startsWith('en-')){document.documentElement.dataset.jrReady=lang;return}
+  try{
+   if(!cache.has(lang))cache.set(lang,fetch(new URL(lang+'.json?v=1',base)).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}));
+   const table=await cache.get(lang);if(id!==request)return;
+   dict=table;scan(document.body);
+   if(app==='docs')document.title=lookup(originalTitle)||originalTitle;
+   observer.observe(document.body,options);
+   for(const input of document.querySelectorAll('input[type=search],input[data-doc-search],input[data-manual-search]'))input.dispatchEvent(new Event('input'));
+   document.documentElement.dataset.jrReady=lang;
+   if(location.hash&&scrollY<2)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }catch(e){cache.delete(lang);console.warn('JR locale',lang,e)}
+ }
+ return {reset,render}
+})();
+
 const originalTitle=document.title;
 function apply(value){
+ localize.reset();
  const lang=value==='auto'?automaticLocale():resolve(value);
  const d=words[lang];
  document.documentElement.lang=lang;
  document.documentElement.toggleAttribute('data-jr-translated',!!d);
- document.title=d?(app==='software'?'JR Audio Software':'JR '+app.toUpperCase())+' — '+d[app][0]:originalTitle;
+ document.title=d&&app!=='docs'?(app==='software'?'JR Audio Software':'JR '+app.toUpperCase())+' — '+d[app][0]:originalTitle;
  picker.options[0].text=copy[lang].auto;
  picker.setAttribute('aria-label',copy[lang].language);
  picker.value=value==='auto'?'auto':lang;
  for(const fn of changes)fn(d,lang);
+ localize.render(lang);
 }
 apply(initial);
 picker.onchange=()=>{

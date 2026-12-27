@@ -1,11 +1,11 @@
 const search=document.querySelector('#search'), articles=[...document.querySelectorAll('article')], clear=document.querySelector('#clear'), toc=document.querySelector('aside details');
-const terms=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+const terms=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
 const content=articles.map(a=>terms([...a.querySelectorAll("h2,p,li")].map(t=>t.textContent).join(" ")));
 function filter(){
  const q=terms(search.value).split(' ').filter(Boolean);
  let total=0;
  articles.forEach((a,i)=>{
-  a.hidden=!q.every(word=>content[i].includes(word));
+  a.hidden=!q.every(word=>content[i].includes(word)||terms(a.textContent).includes(word));
   document.querySelector('aside a[href="#'+a.id+'"]').hidden=a.hidden;
   if(!a.hidden)total++;
  });
