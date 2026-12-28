@@ -18,8 +18,8 @@
       iconPath: 'assets/img/tapsurd-icon.png',
       coverEn: 'assets/img/tap-burst.jpg',
       coverKo: 'assets/img/tap-burst.jpg',
-      shotsEn: ['assets/img/tap-burst.jpg', 'assets/img/tap-mart.jpg'],
-      shotsKo: ['assets/img/tap-burst.jpg', 'assets/img/tap-mart.jpg'],
+      shotsEn: ['assets/img/tap-burst.jpg', 'assets/img/tap-hub.jpg'],
+      shotsKo: ['assets/img/tap-burst.jpg', 'assets/img/tap-hub.jpg'],
       storeUrlEn: 'https://apps.apple.com/app/id6841756311',
       storeUrlKo: 'https://apps.apple.com/kr/app/id6841756311',
       tags: ['rhythm', 'one-touch', 'offline'],
@@ -79,9 +79,9 @@
       pagePath: 'mellopop/',
       iconPath: 'assets/img/mellopop-icon.png',
       coverEn: 'assets/img/mp-arena-en.jpg',
-      coverKo: 'assets/img/mp-arena-ko.jpg',
+      coverKo: 'assets/img/mp-arena-en.jpg',
       shotsEn: ['assets/img/mp-arena-en.jpg', 'assets/img/mp-box.jpg'],
-      shotsKo: ['assets/img/mp-arena-ko.jpg', 'assets/img/mp-box.jpg'],
+      shotsKo: ['assets/img/mp-arena-en.jpg', 'assets/img/mp-box.jpg'],
       storeUrlEn: 'https://apps.apple.com/app/id6846132248',
       storeUrlKo: 'https://apps.apple.com/kr/app/id6846132248',
       tags: ['cozy-action', 'one-touch'],
@@ -393,11 +393,6 @@
       }
     });
 
-    document.querySelectorAll('[data-img-en]').forEach(img => {
-      const src = currentLang === 'ko' ? img.getAttribute('data-img-ko') : img.getAttribute('data-img-en');
-      if (src) img.src = src;
-    });
-
     const basePrefix = (document.body && document.body.dataset.base) || './';
     renderNavDrawer(basePrefix);
     renderRoster(basePrefix, activeFilterState, activeSearchQuery);
@@ -529,7 +524,7 @@
       </div>
       ${shots.length ? `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
-          ${shots.map(src => `<img src="${basePrefix}${src}" alt="" style="width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid var(--line-strong)">`).join('')}
+          ${shots.map(src => `<img src="${basePrefix}${src}" alt="" style="width:100%;height:auto;align-self:center;object-fit:contain;border-radius:14px;border:1px solid var(--line-strong)">`).join('')}
         </div>
       ` : `<p style="margin:0 0 20px;font-size:14px;color:var(--ink)">${copy.freeNote}</p>`}
       <div style="display:flex;gap:12px;flex-wrap:wrap">

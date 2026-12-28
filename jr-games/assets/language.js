@@ -45,9 +45,31 @@ function translate(node, attr) {
   else node.nodeValue = output;
 }
 const attrs = ['aria-label','alt','title','placeholder'];
+// Keep the original URL for English and as a fallback if a localized file
+// is unavailable. Cards and quick previews can be created after a language change.
+const shots = new WeakMap();
+function localizeShot(img) {
+  let shot = shots.get(img);
+  if (!shot) {
+    const original = new URL(img.dataset.imgEn || img.src, document.baseURI);
+    const name = original.pathname.split('/').pop()
+      .replace(/[-_](en|ko)\.jpg$/, '.jpg').replace(/\.jpg$/, '');
+    if (!/^(mp-(arena|box|rush|bubble|story|ward|friends)|tap-(hub|modes|friend-(bo|mora|tum)))$/.test(name)) return;
+    shot = {name, original:original.href};
+    shots.set(img, shot);
+    img.addEventListener('error', () => {
+      if (img.src !== shot.original) img.src = shot.original;
+    });
+  }
+  const tag = document.documentElement.lang;
+  const shared = tag === 'en-US' || (tag.startsWith('en-') && shot.name.startsWith('tap-'));
+  const target = shared ? shot.original : new URL('../screens/' + tag + '/' + shot.name + '.webp', base).href;
+  if (img.src !== target) img.src = target;
+}
 function visit(node) {
   if (node.nodeType === Node.TEXT_NODE) return translate(node);
   if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script,style,svg,[data-game-language]')) return;
+  if (node.tagName === 'IMG') localizeShot(node);
   if (node.tagName === 'A') forwardLocale(node);
   for (const name of attrs) if (node.hasAttribute(name)) translate(node, name);
   for (const child of node.childNodes) visit(child);
