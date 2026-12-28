@@ -1,0 +1,37 @@
+.game-language-row { display:flex; justify-content:flex-end; margin-block:12px; }
+[data-game-language] select {
+  font:600 14px/1.4 system-ui,sans-serif;
+  max-width:min(40vw, 12rem);
+  min-height:40px;
+  padding:6px 10px;
+  border:1px solid var(--line, #787878);
+  border-radius:1.25rem;
+  color:inherit;
+  background:transparent;
+  cursor:pointer;
+}
+[data-game-language] option { color:CanvasText; background:Canvas; }
+[data-game-language] select:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.header-inner,.nav-links,.masthead,.masthead nav { flex-wrap:wrap; height:auto; }
+.header-tools { max-width:100%; }
+body :is(h1,h2,h3,h4,p,summary,.btn,.status-chip,.roster-spec,.index-row,.nav-game-item,.tag) { overflow-wrap:anywhere; }
+body :is(.btn,.status-chip,.tag) { white-space:normal; height:auto; }
+:lang(ko) body { word-break:keep-all; overflow-wrap:anywhere; }
+[dir=rtl] body * { letter-spacing:normal; }
+[dir=rtl] :is(.nav-game-item,.index-row,.tab-btn, .dock-tab) { text-align:start; }
+[dir=rtl] .nav-drawer { inset-inline-start:0; inset-inline-end:auto; }
+@media(max-width:1080px){
+  .nav-links { flex-wrap:nowrap; }
+  [dir=rtl] .nav-drawer { inset-inline:14px; }
+}
+@media(max-width:620px){
+  .header-tools .btn-ghost { display:none; }
+  .header-tools { margin-inline-start:auto; }
+  [data-game-language] select { font-size:16px; }
+}
+.wrap.masthead nav { min-width:0; max-width:100%; }
+.wrap.masthead nav a { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:540px){
+  .wrap.masthead nav { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:4px 16px; }
+}
+html:not(:lang(en)) :is(.g-head h1,.hero-subtitle,.game-section h2) { line-height:1.14; }

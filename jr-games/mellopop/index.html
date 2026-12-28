@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#0a0b0e">
   <link rel="icon" href="../favicon.svg?v=1228" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/jrgames.css?v=1228">
-  <script src="../assets/jrgames.js?v=1228" defer></script>
+  <link rel="stylesheet" href="../assets/language.css?v=1">
+  <script src="../assets/language.js?v=1" defer></script>
+  <script src="../assets/jrgames.js?v=1228-l10n" defer></script>
 </head>
 <body data-base="../">
   <header class="site-header">
@@ -38,10 +40,7 @@
         <a href="#locker" data-en="200+ Cozy Locker" data-ko="200종+ 애착 코디">200+ Cozy Locker</a>
       </nav>
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
-        </div>
+        <div data-game-language></div>
         <a class="btn btn-lime btn-sm btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
       </div>
     </div>

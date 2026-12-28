@@ -191,23 +191,8 @@
   const GAMES_REGISTRY = {};
   CATALOG_ITEMS.forEach(item => { GAMES_REGISTRY[item.slug] = item; });
 
-  // STRICT ENGLISH DEFAULT:
-  // Always serve English ('en') by default for all visitors regardless of browser locale.
-  // Only switch to Korean if ?lang=ko is in the URL or the user explicitly clicked the toggle.
-  const LANG_STORAGE_KEY = 'jr_games_lang_explicit';
+  // Korean has custom copy and artwork. Other locales use the English artwork.
   let currentLang = 'en';
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang');
-    if (urlLang === 'ko' || urlLang === 'en') {
-      currentLang = urlLang;
-    } else {
-      const explicitSaved = localStorage.getItem(LANG_STORAGE_KEY);
-      if (explicitSaved === 'ko' || explicitSaved === 'en') {
-        currentLang = explicitSaved;
-      }
-    }
-  } catch (_) {}
 
   function storeUrlFor(game) {
     if (game.liveUrl) return game.liveUrl;
@@ -238,7 +223,7 @@
         <a class="nav-game-item" href="${href}"${targetAttr}>
           ${iconHtml}
           <div>
-            <div class="nav-game-code">${item.code} · ${copy.genre}</div>
+            <div class="nav-game-code">${item.code} · <span>${copy.genre}</span></div>
             <div class="nav-game-title">${copy.shortTitle}</div>
             <div class="nav-game-sub">${copy.subtitle}</div>
           </div>
@@ -261,7 +246,9 @@
     const matched = CATALOG_ITEMS.filter(item => {
       const matchTag = !activeFilter || activeFilter === 'all' || item.tags.includes(activeFilter);
       const copy = item[currentLang];
-      const hay = `${item.keywords} ${copy.title} ${copy.subtitle} ${copy.summary} ${copy.genre}`.toLowerCase();
+      const fields = [copy.title, copy.subtitle, copy.summary, copy.genre, copy.cardDesc, ...copy.specs];
+      const localized = fields.map(value => window.jrGameText?.(value) || value);
+      const hay = [item.keywords, ...fields, ...localized].join(' ').toLowerCase();
       const matchQuery = !q || hay.includes(q);
       return matchTag && matchQuery;
     });
@@ -379,7 +366,7 @@
         <a class="nav-game-item" href="${href}"${targetAttr} style="padding:16px 18px">
           ${iconInner}
           <div style="flex:1">
-            <div class="nav-game-code">${item.code} · ${copy.genre}</div>
+            <div class="nav-game-code">${item.code} · <span>${copy.genre}</span></div>
             <div class="nav-game-title" style="font-size:16px;margin-top:2px">${copy.title}</div>
             <div class="nav-game-sub" style="margin-top:3px">${copy.subtitle}</div>
           </div>
@@ -392,17 +379,8 @@
   let activeFilterState = 'all';
   let activeSearchQuery = '';
 
-  function applyLanguage(lang, persistExplicit) {
+  function applyLanguage(lang) {
     currentLang = lang === 'ko' ? 'ko' : 'en';
-    document.documentElement.lang = currentLang;
-    if (persistExplicit) {
-      try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
-    }
-
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.setAttribute('aria-pressed', btn.dataset.langBtn === currentLang ? 'true' : 'false');
-    });
-
     document.querySelectorAll('[data-en]').forEach(el => {
       const val = currentLang === 'ko' ? el.getAttribute('data-ko') : el.getAttribute('data-en');
       if (val !== null) {
@@ -534,7 +512,7 @@
 
     openModal(`
       <div class="modal-top">
-        <span class="section-kicker">${g.code} · ${currentLang === 'ko' ? 'QUICK PEEK 미리보기' : 'GAME INSPECTOR · QUICK PEEK'}</span>
+        <span class="section-kicker">${g.code} · <span>${currentLang === 'ko' ? 'QUICK PEEK 미리보기' : 'GAME INSPECTOR · QUICK PEEK'}</span></span>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
@@ -578,10 +556,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const basePrefix = document.body.dataset.base || './';
 
-    // Explicit language buttons
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn, true));
-    });
+    window.addEventListener('jr-games-locale', () => applyLanguage(document.documentElement.lang));
 
     // Event delegation for dynamically rendered store & quick-peek buttons
     document.body.addEventListener('click', e => {
@@ -711,8 +686,7 @@
       });
     });
 
-    // Apply initial language (strictly English unless ?lang=ko or explicit prior click)
-    applyLanguage(currentLang, false);
+    applyLanguage(document.documentElement.lang);
 
     // Live Apple App Store Lookup auto-activation for all registered App Store IDs
     const appGames = CATALOG_ITEMS.filter(i => i.kind === 'game' && i.appId);
