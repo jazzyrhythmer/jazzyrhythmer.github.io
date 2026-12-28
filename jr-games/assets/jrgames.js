@@ -16,8 +16,8 @@
       released: false,
       pagePath: 'tapsurd/',
       iconPath: 'assets/img/tapsurd-icon.png',
-      coverEn: 'assets/img/tap-friend-terrace.jpg',
-      coverKo: 'assets/img/tap-friend-terrace.jpg',
+      coverEn: 'assets/img/tap-burst.jpg',
+      coverKo: 'assets/img/tap-burst.jpg',
       shotsEn: ['assets/img/tap-burst.jpg', 'assets/img/tap-mart.jpg'],
       shotsKo: ['assets/img/tap-burst.jpg', 'assets/img/tap-mart.jpg'],
       storeUrlEn: 'https://apps.apple.com/app/id6841756311',
@@ -47,17 +47,17 @@
         ctaExplore: 'Explore Official Page →'
       },
       ko: {
-        genre: '원터치 리듬 · 음악 여정',
+        genre: '원터치 리듬 게임',
         title: 'TAPSURD: Clock Out Express',
         shortTitle: 'TAPSURD (탭서드)',
         subtitle: '퇴근길 힐링 원터치 리듬 게임',
         summary: '긴 하루의 끝, 이어폰을 꽂고 배달원 리프의 주황색 스쿠터에 올라타 보세요. 40곡의 시티팝·재즈펑크·개러지 오리지널 음악에 맞춰 탭하며 잠 못 드는 도시에 따뜻한 불빛과 퇴근을 선물합니다.',
-        cardDesc: '자동 조향 원터치 리듬 주행으로 10곳의 동화 같은 밤거리를 달리고, 정겨운 이웃들과 교감하며 881종의 사랑스러운 코디를 수집하세요.',
+        cardDesc: '박자에 맞춰 화면을 탭하거나 길게 누르세요. 10개 구역을 달리며 마지막 배달을 마치면 이웃들도 퇴근할 수 있어요.',
         specPairs: [
-          ['조작 · 화면', '원터치 탭 & 홀드 · 가로'],
-          ['수록 규모', '10개 밤거리 · 40곡 음악'],
-          ['꾸미기 옷장', '881종 순수 외형 코디'],
-          ['이용 모델', '첫 4코스 무료 · 평생 소장']
+          ['조작 · 화면', '탭과 길게 누르기 · 가로'],
+          ['수록 규모', '10개 구역 · 40곡'],
+          ['꾸미기', '꾸미기 아이템 881종'],
+          ['이용 방식', '첫 4코스 무료 · 평생 소장']
         ],
         specs: [
           'iPhone & iPad · 가로 화면',
@@ -109,17 +109,17 @@
         ctaExplore: 'Explore Official Page →'
       },
       ko: {
-        genre: '힐링 디저트 먹방 · 거인 성장',
-        title: '멜로팝(MelloPop):맘껏먹고 무한대로 커지는 모찌',
+        genre: '캐주얼 액션',
+        title: 'MelloPop: Eat & Grow Mochi',
         shortTitle: '멜로팝 (MelloPop)',
-        subtitle: '빵·과자 마음껏 먹는 퇴근 후 힐링 대전',
+        subtitle: '간식을 먹을수록 커지는 모찌',
         summary: '빵과 과자를 사랑하는 당신의 퇴근 후 최애 힐링 타임! 설탕 한 톨만 하던 작고 여린 보랏빛 멜로에게 갓 구운 빵과 캔디를 마음껏 먹여 화면 가득 포근한 거인 모찌로 키워 보세요.',
-        cardDesc: '한 손 세로 조작으로 파스텔 디저트 들판과 1,000개의 사탕 비를 누비고, 7개 베이커리 마을 49편의 따뜻한 성장 동화를 만나 보세요.',
+        cardDesc: '손가락 하나로 멜로를 움직여 디저트를 모아 보세요. 7개 월드의 49개 스테이지와 사탕 1,000개가 쏟아지는 캔디 레인이 기다리고 있어요.',
         specPairs: [
           ['조작 · 화면', '한 손 드래그 · 세로 화면'],
           ['수록 규모', '무한 들판 + 49편 동화'],
           ['애착 옷장', '200종+ 니트 & 동물 모자'],
-          ['이용 모델', '무료 플레이 · 클라우드 저장']
+          ['이용 방식', '무료 플레이 · 클라우드 저장']
         ],
         specs: [
           'iPhone & iPad · 한 손 세로 플레이',
@@ -164,12 +164,12 @@
         ctaExplore: 'Follow Studio Notes ↗'
       },
       ko: {
-        genre: '개발 파이프라인 · 차기 라인업',
-        title: '차기 오리지널 월드 & 탭서드 시리즈',
-        shortTitle: '차기 라인업 (R&D)',
-        subtitle: '계속 확장되는 JR Games 카탈로그',
+        genre: '개발 중',
+        title: '탭서드 후속작과 새 게임',
+        shortTitle: '개발 중인 게임',
+        subtitle: '다음에 만날 게임',
         summary: 'JR Games는 새로운 부제와 음악 장르로 이어지는 ‘TAPSURD’ 리듬 시리즈 후속 에피소드를 비롯해, 손끝의 직관적인 쾌감과 매력적인 캐릭터를 담은 다채로운 신작 월드를 지속적으로 선보입니다.',
-        cardDesc: '새로운 부제로 확장될 탭서드 리듬 시리즈 차기 에피소드와 스튜디오에서 프로토타이핑 중인 신규 오리지널 게임 라인업입니다.',
+        cardDesc: '새로운 음악과 이야기가 담긴 탭서드 후속작과 손가락 하나로 즐기는 아케이드 게임을 만들고 있어요.',
         specPairs: [
           ['시리즈 확장', 'TAPSURD 신규 부제 에피소드'],
           ['신규 오리지널', '감각적 아케이드 · 힐링 월드'],
@@ -201,12 +201,12 @@
 
   function statusLabelFor(item) {
     if (item.kind === 'pipeline') {
-      return currentLang === 'ko' ? 'IN R&D · 차기 라인업' : 'IN R&D · STUDIO PIPELINE';
+      return currentLang === 'ko' ? '개발 중' : 'IN R&D · STUDIO PIPELINE';
     }
     if (item.released) {
-      return currentLang === 'ko' ? 'APP STORE 출시 완료' : 'AVAILABLE ON APP STORE';
+      return currentLang === 'ko' ? '출시 완료' : 'AVAILABLE ON APP STORE';
     }
-    return currentLang === 'ko' ? 'COMING SOON · APP STORE' : 'COMING SOON · APP STORE';
+    return currentLang === 'ko' ? '출시 예정' : 'COMING SOON · APP STORE';
   }
 
   function renderNavDrawer(basePrefix) {
@@ -260,8 +260,9 @@
         const targetAttr = item.external ? ' target="_blank" rel="noopener"' : '';
         const coverSrc = currentLang === 'ko' ? item.coverKo : item.coverEn;
         const isLive = Boolean(item.released);
+        const coverAlt = item.slug === 'tapsurd' ? 'TAPSURD golden SUPER BURST scooter gameplay' : copy.title;
         const mediaInner = coverSrc
-          ? `<img src="${basePrefix}${coverSrc}" alt="${copy.title}" loading="lazy">`
+          ? `<img src="${basePrefix}${coverSrc}" alt="${coverAlt}" loading="lazy">`
           : `<div class="roster-lab-art"><strong>JR GAMES R&amp;D LAB</strong><span>${copy.subtitle}</span></div>`;
         const iconInner = item.iconPath
           ? `<img src="${basePrefix}${item.iconPath}" alt="">`

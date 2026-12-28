@@ -7,10 +7,10 @@
   <meta name="description" content="JR Games is an independent game studio crafting tactile, music-rich, character-driven games for iPhone, iPad, and beyond—home to TAPSURD, MelloPop, and an expanding lineup of original worlds.">
   <meta name="theme-color" content="#0a0b0e">
   <link rel="icon" href="./favicon.svg?v=1228" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/jrgames.css?v=1228">
+  <link rel="stylesheet" href="./assets/jrgames.css?v=1228b">
   <link rel="stylesheet" href="./assets/language.css?v=1">
-  <script src="./assets/language.js?v=1" defer></script>
-  <script src="./assets/jrgames.js?v=1228-l10n" defer></script>
+  <script src="./assets/language.js?v=2" defer></script>
+  <script src="./assets/jrgames.js?v=1228b" defer></script>
 </head>
 <body data-base="./">
   <!-- ==================================================================== -->
@@ -227,36 +227,36 @@
         <div class="studio-identity-bar">
           <div class="studio-logo-lockup">
             <img class="jr-division-logo" src="./assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="238" height="62" alt="JR Games Studio">
-            <h2 data-en="Explore the JR Games Catalog." data-ko="JR Games 게임 카탈로그.">Explore the JR Games Catalog.</h2>
+            <h2 data-en="Explore the JR Games Catalog." data-ko="게임 둘러보기">Explore the JR Games Catalog.</h2>
+            <p class="studio-identity-copy" data-en="Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index." data-ko="장르와 플레이 방식에 따라 원하는 게임을 찾아보세요.">Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index.</p>
           </div>
-          <p class="studio-identity-copy" data-en="Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index." data-ko="장르와 조작 스타일, 출시 상태별로 게임을 탐색하고 카드 뷰와 전체 스펙 인덱스 뷰를 자유롭게 전환해 보세요.">Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index.</p>
+          <div class="toolbar-right">
+            <div class="search-box">
+              <input id="game-search" type="search" placeholder="Search title, genre, mochi, rhythm..." data-en="Search title, genre, mochi, rhythm..." data-ko="게임 이름이나 장르 검색" aria-label="Search games">
+            </div>
+            <div class="view-switch" role="group" aria-label="Catalog layout switcher">
+              <button type="button" data-view-mode="grid" aria-pressed="true" data-en="GRID" data-ko="카드">GRID</button>
+              <button type="button" data-view-mode="index" aria-pressed="false" data-en="INDEX" data-ko="목록">INDEX</button>
+            </div>
+          </div>
         </div>
 
         <div class="explorer-toolbar">
           <div class="filter-pills" role="toolbar" aria-label="Filter games by genre and style">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-en="All Releases &amp; Labs" data-ko="전체 라인업">All Releases &amp; Labs</button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-en="All Releases &amp; Labs" data-ko="전체">All Releases &amp; Labs</button>
             <button type="button" class="filter-btn" data-filter="rhythm" aria-pressed="false" data-en="Rhythm &amp; Music" data-ko="리듬 · 음악">Rhythm &amp; Music</button>
-            <button type="button" class="filter-btn" data-filter="cozy-action" aria-pressed="false" data-en="Cozy &amp; Action" data-ko="힐링 · 성장 액션">Cozy &amp; Action</button>
+            <button type="button" class="filter-btn" data-filter="cozy-action" aria-pressed="false" data-en="Cozy &amp; Action" data-ko="힐링 액션">Cozy &amp; Action</button>
             <button type="button" class="filter-btn" data-filter="one-touch" aria-pressed="false" data-en="One-Tap / One-Hand" data-ko="원터치 · 한 손 조작">One-Tap / One-Hand</button>
             <button type="button" class="filter-btn" data-filter="offline" aria-pressed="false" data-en="Offline Ready" data-ko="오프라인 지원">Offline Ready</button>
-            <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false" data-en="In Development" data-ko="차기 개발작">In Development</button>
+            <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false" data-en="In Development" data-ko="개발 중">In Development</button>
           </div>
 
-          <div class="toolbar-right">
-            <div class="search-box">
-              <input id="game-search" type="search" placeholder="Search title, genre, mochi, rhythm..." data-en="Search title, genre, mochi, rhythm..." data-ko="게임명, 리듬, 시티팝, 모찌, 빵 검색..." aria-label="Search games">
-            </div>
-            <div class="view-switch" role="group" aria-label="Catalog layout switcher">
-              <button type="button" data-view-mode="grid" aria-pressed="true" data-en="GRID" data-ko="카드">GRID</button>
-              <button type="button" data-view-mode="index" aria-pressed="false" data-en="INDEX" data-ko="인덱스">INDEX</button>
-            </div>
-          </div>
         </div>
 
         <!-- Dynamically populated from CATALOG_ITEMS (scales seamlessly to 10+ / 20+ titles) -->
         <div id="games-roster-grid" class="games-roster-grid"></div>
         <div id="games-index-list" class="games-index-list" hidden></div>
-        <div id="catalog-empty" class="empty-state" hidden data-en="No titles matched your filter. Clear the search box or select All Releases &amp; Labs." data-ko="검색 조건에 맞는 타이틀이 없습니다. 검색어를 지우거나 ‘전체 라인업’을 선택해 보세요.">No titles matched your filter. Clear the search box or select All Releases &amp; Labs.</div>
+        <div id="catalog-empty" class="empty-state" hidden data-en="No titles matched your filter. Clear the search box or select All Releases &amp; Labs." data-ko="검색 조건에 맞는 타이틀이 없습니다. 검색어를 지우거나 ‘전체’를 선택해 보세요.">No titles matched your filter. Clear the search box or select All Releases &amp; Labs.</div>
       </div>
     </section>
 

@@ -668,49 +668,35 @@ button { font-family: inherit; cursor: pointer; }
   border-top: 1px solid var(--line);
 }
 .studio-identity-bar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:20px 40px;
 }
 .studio-logo-lockup {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display:grid;
+  justify-items:start;
+  gap:10px;
 }
-.jr-division-logo {
-  height: 62px;
-  width: auto;
-}
+.jr-division-logo { width:156px; height:auto; margin-block-end:9px; }
 .studio-identity-bar h2 {
-  margin: 4px 0 0;
-  font-size: clamp(28px, 3.4vw, 44px);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  color: var(--chalk);
+  margin:0;
+  font-size:clamp(30px,3.4vw,44px);
+  letter-spacing:-.03em;
+  line-height:1.14;
+  color:var(--chalk);
 }
 .studio-identity-copy {
-  max-width: 50ch;
-  color: var(--muted);
-  font-size: 15.5px;
-  margin: 0;
-  word-break: keep-all;
+  margin:0;
+  max-width:62ch;
+  font-size:15px;
+  color:var(--muted);
+  text-wrap:pretty;
 }
-
 .explorer-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 14px 18px;
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  margin-bottom: 26px;
+  padding-block:20px 24px;
+  margin-block-start:20px;
+  border-block-start:1px solid var(--line);
 }
 .filter-pills {
   display: flex;
@@ -718,6 +704,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-wrap: wrap;
 }
 .filter-btn {
+  min-height:40px;
   padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -734,15 +721,19 @@ button { font-family: inherit; cursor: pointer; }
   border-color: var(--chalk);
 }
 .toolbar-right {
+  width:fit-content;
+  max-width:100%;
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 .search-box {
-  min-width: 230px;
+  flex:1 1 200px;
+  min-width:0;
 }
 .search-box input {
+  min-height:44px;
   width: 100%;
   padding: 9px 15px;
   border-radius: 999px;
@@ -763,6 +754,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1px solid var(--line);
 }
 .view-switch button {
+  min-height:36px;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -797,12 +789,14 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--bg-card-hover);
 }
 .roster-media {
+  flex:none;
   position: relative;
   height: 220px;
   overflow: hidden;
   background: #0d0f15;
   border-bottom: 1px solid var(--line);
 }
+.roster-card[data-game-card="tapsurd"] .roster-media img { object-position:40% 50%; }
 .roster-media img {
   width: 100%;
   height: 100%;
@@ -1608,4 +1602,40 @@ button { font-family: inherit; cursor: pointer; }
     gap: 10px;
   }
   .hero-ctas .btn, .hero-actions .btn { width: 100%; }
+}
+
+@media(min-width:981px) {
+  .studio-identity-bar .toolbar-right { width:clamp(390px,37vw,490px); }
+}
+@media(max-width:980px) {
+  .studio-identity-bar { grid-template-columns:minmax(0,1fr); }
+  .studio-identity-bar .toolbar-right { width:100%; }
+  .explorer-toolbar { border:0; padding-block:0 20px; margin-block-start:14px; }
+}
+@media(max-width:540px) {
+  .jr-division-logo { width:132px; }
+  .search-box { flex-basis:100%; }
+  .search-box input { font-size:16px; }
+  .studio-identity-bar .toolbar-right { display:contents; }
+  .studio-identity-bar { grid-template-columns:1fr auto; gap:14px 8px; }
+  .studio-logo-lockup { grid-column:1/-1; }
+  .view-switch button { padding-inline:9px; }
+  .filter-btn { padding:7px 11px; }
+  .roster-media { height:clamp(165px,51vw,220px); }
+}
+@media(max-width:420px) {
+  .studio-identity-bar { grid-template-columns:minmax(0,1fr); }
+  .view-switch { justify-self:start; }
+}
+.roster-code { white-space:nowrap; direction:ltr; }
+.roster-media-overlay .status-chip { font-size:10px; letter-spacing:.035em; }
+.roster-actions .btn { min-width:0; }
+.roster-actions .btn:first-child { flex-basis:100%; }
+.index-row > *, .roster-head > *, .index-title-cell > * { min-width:0; }
+@media (min-width:1081px) and (max-width:1450px) {
+  .header-inner .nav-links { order:3; width:100%; justify-content:center; }
+  .site-header .header-inner { row-gap:6px; }
+}
+@media (max-width:1450px) {
+  html { scroll-padding-top:145px; }
 }

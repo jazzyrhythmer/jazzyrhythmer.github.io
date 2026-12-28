@@ -64,9 +64,9 @@ async function apply(choice) {
   const serial = ++request;
   let tag = choice === 'auto' ? automaticLocale() : resolve(choice);
   let table = {};
-  if (tag !== 'en-US') {
+  if (Object.hasOwn(copy, tag)) {
     try {
-      const response = await fetch(new URL(tag + '.json?v=1', base));
+      const response = await fetch(new URL(tag + '.json?v=2', base));
       if (!response.ok) throw Error(response.status);
       table = await response.json();
     } catch (error) {
