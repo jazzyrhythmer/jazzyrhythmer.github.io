@@ -3,312 +3,440 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>JR Games — Handcrafted Cozy &amp; Rhythm Worlds | JR Mediaworks</title>
-  <meta name="description" content="JR Games creates warm, tactile iPhone and iPad games crafted for after-hours comfort: TAPSURD: Clock Out Express (feel-good one-tap rhythm) and MelloPop: Eat &amp; Grow Mochi (cozy pastry feast).">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./assets/jrgames.css?v=1227">
-  <script src="./assets/jrgames.js?v=1228b" defer></script>
+  <title>JR Games — Tactile Original Worlds &amp; Rhythm Games | JR Mediaworks</title>
+  <meta name="description" content="JR Games is an independent game studio crafting tactile, music-rich, character-driven games for iPhone, iPad, and beyond—home to TAPSURD, MelloPop, and an expanding lineup of original worlds.">
+  <meta name="theme-color" content="#0a0b0e">
+  <link rel="icon" href="./favicon.svg?v=1228" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/jrgames.css?v=1228">
+  <script src="./assets/jrgames.js?v=1228" defer></script>
 </head>
 <body data-base="./">
+  <!-- ==================================================================== -->
+  <!-- UNIFIED JR ARCHITECTURAL MASTHEAD                                    -->
+  <!-- ==================================================================== -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-mark" href="./" aria-label="JR Games Home">
-        <span class="brand-badge">JR</span>
-        <span>JR GAMES<small class="brand-sub">JR MEDIAWORKS STUDIO</small></span>
+        <img class="brand-wordmark" src="./assets/brand/wordmark-jr-games-chalk.svg?v=1228" width="184" height="25" alt="JR Games">
+        <span class="brand-tag">STUDIO</span>
       </a>
+
       <nav class="nav-links" aria-label="JR Games Navigation">
-        <a href="#explore" aria-current="page" data-en="Explore Games" data-ko="게임 탐색">Explore Games</a>
-        <a href="./tapsurd/">TAPSURD</a>
-        <a href="./mellopop/">MelloPop</a>
-        <a href="#compare" data-en="Compare" data-ko="게임 구조 비교">Compare</a>
-        <a href="#promise" data-en="Our Promise" data-ko="스튜디오 철학">Our Promise</a>
+        <a href="#featured" aria-current="page" data-en="Featured" data-ko="주요 작품">Featured</a>
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-dropdown-btn" id="nav-games-btn" aria-expanded="false" aria-controls="nav-games-drawer">
+            <span data-en="Games" data-ko="게임 라인업">Games</span>
+            <span class="nav-count" data-playable-count>2</span>
+            <span aria-hidden="true" style="font-size:10px">▾</span>
+          </button>
+          <div class="nav-drawer" id="nav-games-drawer" hidden>
+            <div class="nav-drawer-head">
+              <span data-en="JR GAMES CATALOG" data-ko="JR GAMES 라인업">JR GAMES CATALOG</span>
+              <a href="#games" data-en="View Full Roster ↓" data-ko="전체 카탈로그 ↓">View Full Roster ↓</a>
+            </div>
+            <div id="nav-games-drawer-list"></div>
+          </div>
+        </div>
+        <a href="#games" data-en="All Titles" data-ko="전체 게임">All Titles</a>
+        <a href="#worlds" data-en="Worlds &amp; Cast" data-ko="세계관 · 캐릭터">Worlds &amp; Cast</a>
+        <a href="#ethos" data-en="Studio Ethos" data-ko="스튜디오 철학">Studio Ethos</a>
+        <a href="#ecosystem" data-en="JR Ecosystem" data-ko="JR 패밀리">JR Ecosystem</a>
         <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support" data-ko="고객지원">Support</a>
       </nav>
+
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="auto">Auto</button><button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
         </div>
-        <a class="btn btn-ghost" style="padding:8px 15px;font-size:13px" href="https://jazzyrhythmer.github.io/" data-en="Jazzy Rhythmer ↗" data-ko="Jazzy Rhythmer ↗">Jazzy Rhythmer ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://jazzyrhythmer.github.io/">Jazzy Rhythmer ↗</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ================================================================ -->
-    <!-- HERO & DUAL FLAGSHIP SPOTLIGHT                                   -->
-    <!-- ================================================================ -->
-    <section class="portal-hero">
+    <!-- ==================================================================== -->
+    <!-- DYNAMIC MULTI-TITLE FEATURED HERO STAGE (#featured)                  -->
+    <!-- ==================================================================== -->
+    <section class="hero-section" id="featured" aria-label="Featured JR Games Worlds">
       <div class="container">
-        <div class="eyebrow-pill" data-en="JR GAMES · ORIGINAL iPHONE &amp; iPAD WORLDS" data-ko="JR GAMES · 아이폰 &amp; 아이패드 오리지널 힐링 게임 스튜디오">JR GAMES · ORIGINAL iPHONE &amp; iPAD WORLDS</div>
-        <h1 data-en="Warm little worlds for<br><em>your favorite quiet hours.</em>" data-ko="지친 하루의 끝을 채우는<br><em>다정하고 감각적인 게임 세계.</em>">Warm little worlds for<br><em>your favorite quiet hours.</em></h1>
-        <p class="hero-lead" data-en="We craft tactile, music-rich mobile games designed to melt away after-work fatigue—with zero pop-up ads, zero energy timers, and 100% cosmetic wardrobes." data-ko="퇴근 후 이어폰을 꽂고 달리는 밤의 리듬 여정부터, 칼로리 걱정 없이 빵과 과자를 마음껏 먹으며 거인 모찌로 자라나는 달콤한 들판까지 — 광고와 재촉 없이 온전한 휴식을 선물하는 게임을 만듭니다.">We craft tactile, music-rich mobile games designed to melt away after-work fatigue—with zero pop-up ads, zero energy timers, and 100% cosmetic wardrobes.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#explore" data-en="Explore Our Games ↓" data-ko="나에게 맞는 게임 탐색하기 ↓">Explore Our Games ↓</a>
-          <a class="btn btn-ghost" href="#compare" data-en="Compare Game Structure" data-ko="두 게임 구조 한눈에 비교">Compare Game Structure</a>
+        <div class="studio-topline">
+          <div class="studio-topline-left">
+            <span class="crimson-pip" aria-hidden="true"></span>
+            <span data-en="JR MEDIAWORKS / ORIGINAL GAME STUDIO" data-ko="JR MEDIAWORKS / 오리지널 게임 스튜디오">JR MEDIAWORKS / ORIGINAL GAME STUDIO</span>
+            <span style="opacity:0.4">/</span>
+            <span data-en="TACTILE PLAY · ORIGINAL SOUND · EXPRESSIVE WORLDS" data-ko="손끝의 감각 · 오리지널 사운드 · 생동하는 캐릭터 월드">TACTILE PLAY · ORIGINAL SOUND · EXPRESSIVE WORLDS</span>
+          </div>
+          <div class="studio-topline-right">
+            <a href="#games" data-en="Browse Full Catalog ↓" data-ko="전체 게임 카탈로그 ↓">Browse Full Catalog ↓</a>
+            <a href="https://jazzyrhythmer.github.io/software.html">JR Audio Software ↗</a>
+          </div>
         </div>
 
-        <div class="spotlight-grid">
-          <!-- Spotlight 1: TAPSURD -->
-          <article class="spot-card spot-tapsurd">
-            <div>
-              <div class="spot-top">
-                <div class="spot-id">
-                  <img class="spot-icon" src="./assets/img/tapsurd-icon.png" alt="TAPSURD icon">
-                  <span class="status-chip" data-status-game="tapsurd">COMING SOON · APP STORE</span>
-                </div>
-                <span style="font:800 12px/1 var(--font-mono);color:#ffe494">01 / RHYTHM</span>
+        <div class="featured-stage-shell" data-hero-stage>
+          <!-- Slide 1: JR-G01 TAPSURD -->
+          <article class="hero-slide theme-tapsurd" data-hero-slide="0">
+            <div class="hero-copy">
+              <div class="hero-meta-row">
+                <span class="catalog-index-pill">JR-G01 · RHYTHM ANTHOLOGY</span>
+                <span class="status-chip" data-status-game="tapsurd">COMING SOON · APP STORE</span>
               </div>
-              <h2 data-en="TAPSURD: Clock Out Express<span>Feel-Good One-Tap Rhythm Game</span>" data-ko="TAPSURD: Clock Out Express<span>탭서드 · 퇴근길 힐링 원터치 리듬 게임</span>">TAPSURD: Clock Out Express<span>Feel-Good One-Tap Rhythm Game</span></h2>
-              <p data-en="Put on your headphones and ride Riff’s scooter across 10 glowing night neighborhoods to 40 original City Pop, Funk &amp; Garage songs—bringing rest to a sleepless city." data-ko="이어폰을 꽂고 배달원 리프의 스쿠터에 올라 40곡의 시티팝·펑크·개러지 음악 위를 달리며, 잠 못 드는 도시에 따뜻한 불빛과 퇴근을 선물하세요.">Put on your headphones and ride Riff’s scooter across 10 glowing night neighborhoods to 40 original City Pop, Funk &amp; Garage songs—bringing rest to a sleepless city.</p>
+              <div class="hero-title-lockup">
+                <img class="hero-app-icon" src="./assets/img/tapsurd-icon.png" alt="TAPSURD app icon">
+                <div>
+                  <h1 data-en="TAPSURD: Clock Out Express<span class='hero-subtitle'>Ride the Beat &amp; Set a Sleepless City Free.</span>" data-ko="TAPSURD: Clock Out Express<span class='hero-subtitle'>리듬에 맞춰 달리며, 잠 못 드는 도시에 퇴근을 선물하세요.</span>">TAPSURD: Clock Out Express<span class="hero-subtitle">Ride the Beat &amp; Set a Sleepless City Free.</span></h1>
+                </div>
+              </div>
+              <p class="hero-desc" data-en="Put on your headphones and hop onto courier Riff’s orange scooter. Glide across 10 hand-illustrated night districts to 40 original City Pop, Jazz-Funk, and UK Garage tracks—lighting up dark streets with every clean tap." data-ko="이어폰을 꽂고 배달원 리프의 주황색 스쿠터에 올라타 보세요. 40곡의 시티팝·재즈펑크·개러지 오리지널 음악에 맞춰 탭할 때마다, 10곳의 밤거리에 따뜻한 불빛과 평화로운 퇴근이 찾아옵니다.">Put on your headphones and hop onto courier Riff’s orange scooter. Glide across 10 hand-illustrated night districts to 40 original City Pop, Jazz-Funk, and UK Garage tracks—lighting up dark streets with every clean tap.</p>
+              <div class="hero-highlights">
+                <span data-en="🎧 40 Original Songs" data-ko="🎧 40곡 오리지널 사운드">🎧 40 Original Songs</span>
+                <span data-en="🛵 One-Tap Auto-Steer" data-ko="🛵 원터치 리듬 주행">🛵 One-Tap Auto-Steer</span>
+                <span data-en="🧣 881 Cozy Outfits" data-ko="🧣 881종 감성 코디">🧣 881 Cozy Outfits</span>
+                <span data-en="✈️ First 4 Free · Zero Ads" data-ko="✈️ 첫 4코스 무료 · 광고 ZERO">✈️ First 4 Free · Zero Ads</span>
+              </div>
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="./tapsurd/" data-en="Explore Official Page →" data-ko="공식 상세 페이지 →">Explore Official Page →</a>
+                <a class="btn btn-ghost btn-store" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
+                <button type="button" class="btn btn-ghost" data-quick-peek="tapsurd" data-en="Quick Peek" data-ko="한눈에 보기">Quick Peek</button>
+              </div>
             </div>
-
-            <a class="spot-visual landscape-single" href="./tapsurd/" aria-label="Explore TAPSURD">
-              <img src="./assets/img/tap-burst.jpg" alt="TAPSURD SUPER BURST gameplay">
-            </a>
-
-            <div class="spot-tags">
-              <span data-en="🎧 40 Original Songs" data-ko="🎧 40곡 오리지널 음악">🎧 40 Original Songs</span>
-              <span data-en="🛵 One-Tap Flow" data-ko="🛵 원터치 힐링 주행">🛵 One-Tap Flow</span>
-              <span data-en="🧣 881 Cozy Outfits" data-ko="🧣 881종 감성 코디">🧣 881 Cozy Outfits</span>
-              <span data-en="✈️ Offline · No Ads" data-ko="✈️ 오프라인 · 광고 ZERO">✈️ Offline · No Ads</span>
-            </div>
-
-            <div class="spot-ctas">
-              <a class="btn btn-primary" href="./tapsurd/" data-en="Explore TAPSURD →" data-ko="탭서드 자세히 보기 →">Explore TAPSURD →</a>
-              <a class="btn btn-ghost btn-store" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
+            <div class="hero-art-stage">
+              <a class="hero-shot-frame landscape" href="./tapsurd/" aria-label="Open TAPSURD official page">
+                <img src="./assets/img/tap-burst.jpg" alt="TAPSURD golden SUPER BURST scooter gameplay">
+              </a>
+              <img class="hero-float-char" src="./assets/img/riff-hero.png" alt="Courier Riff on an orange scooter">
             </div>
           </article>
 
-          <!-- Spotlight 2: MelloPop -->
-          <article class="spot-card spot-mellopop">
-            <div>
-              <div class="spot-top">
-                <div class="spot-id">
-                  <img class="spot-icon" src="./assets/img/mellopop-icon.png" alt="MelloPop icon">
-                  <span class="status-chip" data-status-game="mellopop">COMING SOON · APP STORE</span>
-                </div>
-                <span style="font:800 12px/1 var(--font-mono);color:#9ef2c2">02 / COZY GROWTH</span>
+          <!-- Slide 2: JR-G02 MelloPop -->
+          <article class="hero-slide theme-mellopop" data-hero-slide="1" hidden>
+            <div class="hero-copy">
+              <div class="hero-meta-row">
+                <span class="catalog-index-pill">JR-G02 · COZY PASTRY ACTION</span>
+                <span class="status-chip" data-status-game="mellopop">COMING SOON · APP STORE</span>
               </div>
-              <h2 data-en="MelloPop: Eat &amp; Grow Mochi<span>Cozy Pastry Feast · Grow Giant</span>" data-ko="멜로팝(MelloPop)<span>맘껏먹고 무한대로 커지는 모찌 · 퇴근 후 힐링 대전</span>">MelloPop: Eat &amp; Grow Mochi<span>Cozy Pastry Feast · Grow Giant</span></h2>
-              <p data-en="Feast without counting calories! Feed freshly baked croissants, macarons, cookies &amp; candies to tiny sugar-crumb Mello until it stretches into a huggable screen-filling Giant Mochi." data-ko="빵순이·과자순이의 퇴근 후 최애 힐링 타임! 설탕 한 톨만 하던 작고 여린 멜로에게 빵과 사탕을 마음껏 먹여 화면 가득 포근한 거인 모찌로 키워 보세요.">Feast without counting calories! Feed freshly baked croissants, macarons, cookies &amp; candies to tiny sugar-crumb Mello until it stretches into a huggable screen-filling Giant Mochi.</p>
+              <div class="hero-title-lockup">
+                <img class="hero-app-icon" src="./assets/img/mellopop-icon.png" alt="MelloPop app icon">
+                <div>
+                  <h2 data-en="MelloPop: Eat &amp; Grow Mochi<span class='hero-subtitle'>Feast on Bread &amp; Sweets. Grow Into a Giant Mochi!</span>" data-ko="멜로팝(MelloPop)<span class='hero-subtitle'>빵과 과자를 마음껏 먹으며, 거인 모찌로 자라나세요!</span>">MelloPop: Eat &amp; Grow Mochi<span class="hero-subtitle">Feast on Bread &amp; Sweets. Grow Into a Giant Mochi!</span></h2>
+                </div>
+              </div>
+              <p class="hero-desc" data-en="A sweet end-of-day escape for every bread, cookie, and candy lover. Guide tiny sugar-crumb Mello with effortless one-thumb control, sweep up warm croissants and Candy Showers, and plump up into a screen-filling Giant Mochi." data-ko="빵과 달콤한 과자를 사랑하는 당신을 위한 퇴근 후 힐링 디저트 들판! 설탕 한 톨만 하던 작고 여린 멜로를 한 손으로 부드럽게 이끌며 크루아상과 사탕 비를 마음껏 먹고 화면 가득 포근한 거인 모찌로 키워 보세요.">A sweet end-of-day escape for every bread, cookie, and candy lover. Guide tiny sugar-crumb Mello with effortless one-thumb control, sweep up warm croissants and Candy Showers, and plump up into a screen-filling Giant Mochi.</p>
+              <div class="hero-highlights">
+                <span data-en="🥐 Endless Pastry Meadow" data-ko="🥐 무한 빵·과자 먹방">🥐 Endless Pastry Meadow</span>
+                <span data-en="📖 7 Worlds · 49 Story Stages" data-ko="📖 7개 마을 · 49편 동화">📖 7 Worlds · 49 Story Stages</span>
+                <span data-en="🧶 200+ Knits &amp; Animal Hats" data-ko="🧶 200종+ 니트 &amp; 동물 모자">🧶 200+ Knits &amp; Animal Hats</span>
+                <span data-en="📱 Free to Play · 1-Hand Portrait" data-ko="📱 무료 플레이 · 한 손 세로">📱 Free to Play · 1-Hand Portrait</span>
+              </div>
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="./mellopop/" data-en="Explore Official Page →" data-ko="공식 상세 페이지 →">Explore Official Page →</a>
+                <a class="btn btn-ghost btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
+                <button type="button" class="btn btn-ghost" data-quick-peek="mellopop" data-en="Quick Peek" data-ko="한눈에 보기">Quick Peek</button>
+              </div>
             </div>
-
-            <a class="spot-visual portrait-duo" href="./mellopop/" aria-label="Explore MelloPop">
-              <img src="./assets/img/mp-arena-en.jpg" data-img-en="./assets/img/mp-arena-en.jpg" data-img-ko="./assets/img/mp-arena-ko.jpg" alt="Little Mello beside Giant Strawbie on a soothing Matcha meadow">
-              <img src="./assets/img/mp-box.jpg" alt="Butter Chef Popcorn Mochi snacking on pastries and Mystery Box">
-            </a>
-
-            <div class="spot-tags">
-              <span data-en="🥐 Endless Bread &amp; Sweets" data-ko="🥐 무한 빵·과자 먹방">🥐 Endless Bread &amp; Sweets</span>
-              <span data-en="📖 7 Worlds · 49 Story Tales" data-ko="📖 7개 마을 · 49편 동화">📖 7 Worlds · 49 Story Tales</span>
-              <span data-en="🧶 200+ Knits &amp; Animal Hats" data-ko="🧶 200종+ 니트 &amp; 동물 모자">🧶 200+ Knits &amp; Animal Hats</span>
-              <span data-en="☁️ Cloud Save · Free" data-ko="☁️ 클라우드 저장 · 무료">☁️ Cloud Save · Free</span>
-            </div>
-
-            <div class="spot-ctas">
-              <a class="btn btn-primary" href="./mellopop/" data-en="Explore MelloPop →" data-ko="멜로팝 자세히 보기 →">Explore MelloPop →</a>
-              <a class="btn btn-ghost btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
+            <div class="hero-art-stage">
+              <a class="hero-shot-frame portrait-pair" href="./mellopop/" aria-label="Open MelloPop official page">
+                <img src="./assets/img/mp-arena-en.jpg" data-img-en="./assets/img/mp-arena-en.jpg" data-img-ko="./assets/img/mp-arena-ko.jpg" alt="Tiny Mello next to Giant Strawbie on a soothing sage-matcha meadow">
+                <img src="./assets/img/mp-box.jpg" alt="Butter Chef Popcorn Mochi opening a glowing Mystery Box">
+              </a>
+              <img class="hero-float-char mochi-left" src="./assets/img/mochi-catknit.png" alt="">
+              <img class="hero-float-char mochi-right" src="./assets/img/mochi-bunny.png" alt="">
             </div>
           </article>
+
+          <!-- Slide 3: JR-G03+ Expanding Studio Catalog & Anthology Pipeline -->
+          <article class="hero-slide theme-pipeline" data-hero-slide="2" hidden>
+            <div class="hero-copy">
+              <div class="hero-meta-row">
+                <span class="catalog-index-pill">JR-G03+ · EXPANDING STUDIO LINEUP</span>
+                <span class="status-chip chip-lab" data-en="IN R&amp;D · STUDIO PIPELINE" data-ko="IN R&amp;D · 차기 라인업">IN R&amp;D · STUDIO PIPELINE</span>
+              </div>
+              <div>
+                <h2 data-en="An Expanding Universe of Tactile Originals.<span class='hero-subtitle'>New TAPSURD Anthology Episodes &amp; Fresh Genres Ahead.</span>" data-ko="계속 확장되는 JR Games 오리지널 월드.<span class='hero-subtitle'>탭서드 시리즈 차기 에피소드와 새로운 장르의 신작들.</span>">An Expanding Universe of Tactile Originals.<span class="hero-subtitle">New TAPSURD Anthology Episodes &amp; Fresh Genres Ahead.</span></h2>
+              </div>
+              <p class="hero-desc" data-en="Born inside an independent music and audio-instrument studio, JR Games builds original worlds where sound, character charm, and instant finger-feel come together—from ongoing TAPSURD subtitle episodes to brand-new arcade and cozy adventures." data-ko="뮤지션이자 오디오 악기 개발자의 스튜디오에서 출발한 JR Games는 음악과 캐릭터, 손끝의 감각이 하나로 맞물리는 오리지널 게임들을 지속적으로 선보입니다. 새로운 부제로 이어질 탭서드 시리즈부터 신규 아케이드·힐링 월드까지 카탈로그가 계속 확장됩니다.">Born inside an independent music and audio-instrument studio, JR Games builds original worlds where sound, character charm, and instant finger-feel come together—from ongoing TAPSURD subtitle episodes to brand-new arcade and cozy adventures.</p>
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="#games" data-en="Explore Full Catalog ↓" data-ko="전체 카탈로그 탐색 ↓">Explore Full Catalog ↓</a>
+                <a class="btn btn-ghost" href="https://jazzyrhythmer.github.io/#notes" target="_blank" rel="noopener" data-en="Join Studio Notes Alerts ↗" data-ko="신작 · 출시 알림 구독 ↗">Join Studio Notes Alerts ↗</a>
+              </div>
+            </div>
+            <div class="hero-art-stage">
+              <div class="lab-mosaic">
+                <div class="lab-tile">
+                  <small>SERIES ROADMAP</small>
+                  <strong data-en="TAPSURD Anthology" data-ko="TAPSURD 리듬 시리즈">TAPSURD Anthology</strong>
+                  <span data-en="Standalone subtitle releases exploring new cities, stories &amp; musical genres." data-ko="매 작품 새로운 부제와 도시, 음악 장르로 확장되는 원터치 리듬 시리즈.">Standalone subtitle releases exploring new cities, stories &amp; musical genres.</span>
+                </div>
+                <div class="lab-tile">
+                  <small>PROTOTYPE LAB</small>
+                  <strong data-en="New Tactile Arcade IP" data-ko="신규 감각 아케이드 IP">New Tactile Arcade IP</strong>
+                  <span data-en="Pick-up-and-play mechanics sculpted with bouncy physics and plush characters." data-ko="켜자마자 손끝이 즐거워지는 직관적 물리 감각과 매력적인 캐릭터 신작.">Pick-up-and-play mechanics sculpted with bouncy physics and plush characters.</span>
+                </div>
+                <div class="lab-tile">
+                  <small>AUDIO ENGINE DNA</small>
+                  <strong data-en="Original Studio Sound" data-ko="오리지널 스튜디오 사운드">Original Studio Sound</strong>
+                  <span data-en="Every soundtrack, percussive cue, and haptic accent crafted in-house." data-ko="Jazzy Rhythmer 스튜디오에서 직접 작곡·조율하는 사운드트랙과 타격감.">Every soundtrack, percussive cue, and haptic accent crafted in-house.</span>
+                </div>
+                <div class="lab-tile">
+                  <small>GLOBAL LAUNCHES</small>
+                  <strong data-en="25+ Store Storefronts" data-ko="글로벌 25개 스토어 현지화">25+ Store Storefronts</strong>
+                  <span data-en="Built universal for iPhone &amp; iPad and localized across major global regions." data-ko="아이폰·아이패드 유니버설 지원 및 전 세계 주요 언어 현지화 출시.">Built universal for iPhone &amp; iPad and localized across major global regions.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scalable Bottom Featured Selector Dock -->
+          <div class="featured-dock">
+            <div class="dock-tabs" role="tablist" aria-label="Select featured title">
+              <button type="button" class="dock-tab" role="tab" aria-selected="true" data-hero-tab="0">
+                <img src="./assets/img/tapsurd-icon.png" alt="">
+                <span>
+                  <span class="dock-tab-code">JR-G01 · RHYTHM</span>
+                  <span class="dock-tab-title">TAPSURD: Clock Out Express</span>
+                </span>
+              </button>
+              <button type="button" class="dock-tab" role="tab" aria-selected="false" data-hero-tab="1">
+                <img src="./assets/img/mellopop-icon.png" alt="">
+                <span>
+                  <span class="dock-tab-code">JR-G02 · COZY ACTION</span>
+                  <span class="dock-tab-title" data-en="MelloPop: Eat &amp; Grow Mochi" data-ko="멜로팝 (MelloPop)">MelloPop: Eat &amp; Grow Mochi</span>
+                </span>
+              </button>
+              <button type="button" class="dock-tab" role="tab" aria-selected="false" data-hero-tab="2">
+                <span class="dock-tab-badge">JR+</span>
+                <span>
+                  <span class="dock-tab-code">JR-G03+ · PIPELINE</span>
+                  <span class="dock-tab-title" data-en="Upcoming Worlds &amp; Series" data-ko="차기 오리지널 &amp; 시리즈">Upcoming Worlds &amp; Series</span>
+                </span>
+              </button>
+            </div>
+            <div class="dock-controls">
+              <button type="button" class="dock-arrow" data-hero-prev aria-label="Previous featured world">←</button>
+              <button type="button" class="dock-arrow" data-hero-next aria-label="Next featured world">→</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- INTERACTIVE GAME EXPLORER & DISCOVERY                            -->
-    <!-- ================================================================ -->
-    <section class="explorer-section" id="explore">
+    <!-- ==================================================================== -->
+    <!-- UNIFIED STUDIO IDENTITY & SCALABLE MULTI-GAME CATALOG (#games)       -->
+    <!-- ==================================================================== -->
+    <section class="catalog-section" id="games">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker" data-en="INTERACTIVE GAME EXPLORER" data-ko="인터랙티브 게임 탐색기">INTERACTIVE GAME EXPLORER</span>
-            <h2 data-en="Find tonight’s comfort game." data-ko="오늘 밤 내 기분에 꼭 맞는 게임을 찾아보세요.">Find tonight’s comfort game.</h2>
+        <div class="studio-identity-bar">
+          <div class="studio-logo-lockup">
+            <img class="jr-division-logo" src="./assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="238" height="62" alt="JR Games Studio">
+            <h2 data-en="Explore the JR Games Catalog." data-ko="JR Games 게임 카탈로그.">Explore the JR Games Catalog.</h2>
           </div>
+          <p class="studio-identity-copy" data-en="Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index." data-ko="장르와 조작 스타일, 출시 상태별로 게임을 탐색하고 카드 뷰와 전체 스펙 인덱스 뷰를 자유롭게 전환해 보세요.">Filter our growing library by genre, play style, or release status—and switch between visual cards and a structured studio index.</p>
         </div>
 
         <div class="explorer-toolbar">
-          <div class="filter-pills" role="toolbar" aria-label="Filter games by mood and style">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-en="All Worlds (2)" data-ko="전체 게임 (2)">All Worlds (2)</button>
-            <button type="button" class="filter-btn" data-filter="rhythm" aria-pressed="false" data-en="🎧 Rhythm &amp; Music" data-ko="🎧 리듬 · 음악 여정">🎧 Rhythm &amp; Music</button>
-            <button type="button" class="filter-btn" data-filter="cozy-growth" aria-pressed="false" data-en="🥐 Cozy Growth &amp; Pastry" data-ko="🥐 디저트 먹방 · 무한 성장">🥐 Cozy Growth &amp; Pastry</button>
-            <button type="button" class="filter-btn" data-filter="one-hand" aria-pressed="false" data-en="📱 One-Hand Portrait" data-ko="📱 한 손 세로 플레이">📱 One-Hand Portrait</button>
-            <button type="button" class="filter-btn" data-filter="offline" aria-pressed="false" data-en="✈️ Offline Commute" data-ko="✈️ 오프라인 · 퇴근길">✈️ Offline Commute</button>
+          <div class="filter-pills" role="toolbar" aria-label="Filter games by genre and style">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-en="All Releases &amp; Labs" data-ko="전체 라인업">All Releases &amp; Labs</button>
+            <button type="button" class="filter-btn" data-filter="rhythm" aria-pressed="false" data-en="Rhythm &amp; Music" data-ko="리듬 · 음악">Rhythm &amp; Music</button>
+            <button type="button" class="filter-btn" data-filter="cozy-action" aria-pressed="false" data-en="Cozy &amp; Action" data-ko="힐링 · 성장 액션">Cozy &amp; Action</button>
+            <button type="button" class="filter-btn" data-filter="one-touch" aria-pressed="false" data-en="One-Tap / One-Hand" data-ko="원터치 · 한 손 조작">One-Tap / One-Hand</button>
+            <button type="button" class="filter-btn" data-filter="offline" aria-pressed="false" data-en="Offline Ready" data-ko="오프라인 지원">Offline Ready</button>
+            <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false" data-en="In Development" data-ko="차기 개발작">In Development</button>
           </div>
-          <div class="search-box">
-            <input id="game-search" type="search" placeholder="Search mood, music, mochi, pastry..." data-en="Search mood, music, mochi, pastry..." data-ko="리듬, 시티팝, 모찌, 빵, 힐링 등 검색..." aria-label="Search games">
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <input id="game-search" type="search" placeholder="Search title, genre, mochi, rhythm..." data-en="Search title, genre, mochi, rhythm..." data-ko="게임명, 리듬, 시티팝, 모찌, 빵 검색..." aria-label="Search games">
+            </div>
+            <div class="view-switch" role="group" aria-label="Catalog layout switcher">
+              <button type="button" data-view-mode="grid" aria-pressed="true" data-en="GRID" data-ko="카드">GRID</button>
+              <button type="button" data-view-mode="index" aria-pressed="false" data-en="INDEX" data-ko="인덱스">INDEX</button>
+            </div>
           </div>
         </div>
 
-        <div class="catalog-cards">
-          <!-- Catalog Card 1: TAPSURD -->
-          <article class="cat-card" data-game-card="tapsurd">
-            <a class="cat-thumb" href="./tapsurd/">
-              <img src="./assets/img/tap-friend-terrace.jpg" alt="Onebeat City friends relaxing under warm terrace fairy lights in TAPSURD">
-            </a>
-            <div class="cat-body">
-              <div class="cat-header">
-                <img src="./assets/img/tapsurd-icon.png" alt="">
+        <!-- Dynamically populated from CATALOG_ITEMS (scales seamlessly to 10+ / 20+ titles) -->
+        <div id="games-roster-grid" class="games-roster-grid"></div>
+        <div id="games-index-list" class="games-index-list" hidden></div>
+        <div id="catalog-empty" class="empty-state" hidden data-en="No titles matched your filter. Clear the search box or select All Releases &amp; Labs." data-ko="검색 조건에 맞는 타이틀이 없습니다. 검색어를 지우거나 ‘전체 라인업’을 선택해 보세요.">No titles matched your filter. Clear the search box or select All Releases &amp; Labs.</div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- CHARACTERS, WORLDS & SOUND SHOWCASE (#worlds)                        -->
+    <!-- ==================================================================== -->
+    <section class="worlds-section" id="worlds">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-en="WORLDS, CAST &amp; SOUND" data-ko="생동하는 세계관 · 캐릭터 · 사운드">WORLDS, CAST &amp; SOUND</span>
+            <h2 data-en="Characters &amp; worlds built to stay with you." data-ko="플레이가 끝난 뒤에도 기분 좋게 남는 캐릭터와 음악.">Characters &amp; worlds built to stay with you.</h2>
+          </div>
+          <p data-en="Every JR Games universe pairs expressive, storybook characters with tactile physical feedback and original studio-crafted audio." data-ko="JR Games의 모든 작품은 사랑스러운 캐릭터 아트워크와 손끝에 착 감기는 물리 피드백, 스튜디오 오리지널 음악을 하나로 엮어냅니다.">Every JR Games universe pairs expressive, storybook characters with tactile physical feedback and original studio-crafted audio.</p>
+        </div>
+
+        <div class="worlds-bento">
+          <!-- Panel 1: Onebeat City & Riff -->
+          <article class="world-panel world-panel-cast span-7">
+            <div>
+              <span class="section-kicker" data-en="UNIVERSE 01 · ONEBEAT CITY" data-ko="유니버스 01 · 원비트 시티">UNIVERSE 01 · ONEBEAT CITY</span>
+              <h3 data-en="Courier Riff &amp; Ten Sleepless Neighborhoods" data-ko="배달원 ‘리프’와 열 곳의 잠 못 드는 밤거리">Courier Riff &amp; Ten Sleepless Neighborhoods</h3>
+              <p data-en="From rabbit clerk Bo at Night Mart to feline Judge Mora at Recess Court and sleepy otter Tum at Cloud Nine Laundry—every clean rhythm streak restores warmth and rest across an overworked city." data-ko="나이트 마트의 토끼 점원 ‘보’, 휴정 법원의 고양이 판사 ‘모라’, 구름 빨래방의 수달 ‘텀’까지—박자에 맞춘 경쾌한 배달이 이어질수록 회색빛 도시에 다정한 온기와 휴식이 번져 나갑니다.">From rabbit clerk Bo at Night Mart to feline Judge Mora at Recess Court and sleepy otter Tum at Cloud Nine Laundry—every clean rhythm streak restores warmth and rest across an overworked city.</p>
+            </div>
+            <div class="cast-lineup">
+              <div class="cast-avatar">
+                <img src="./assets/img/riff-hero.png" alt="Courier Riff">
                 <div>
-                  <h3>TAPSURD: Clock Out Express</h3>
-                  <div class="cat-sub" data-en="Feel-Good One-Tap Rhythm Game · iPhone &amp; iPad" data-ko="탭서드 · 퇴근길 힐링 원터치 리듬 게임 · iPhone &amp; iPad">Feel-Good One-Tap Rhythm Game · iPhone &amp; iPad</div>
+                  <strong>Riff</strong>
+                  <span data-en="Midnight Scooter Courier" data-ko="심야 스쿠터 배달원">Midnight Scooter Courier</span>
                 </div>
-                <span class="status-chip" style="margin-left:auto" data-status-game="tapsurd">COMING SOON · APP STORE</span>
               </div>
-              <p class="cat-desc" data-en="Best when you want to put on earbuds, sink into 40 multi-genre grooves, and watch dark streets bloom with warm light. Start your first 4 rides completely free, meet lovable neighbors like rabbit Bo and otter Tum, and keep the whole game forever with one fair unlock." data-ko="이어폰을 끼고 신나는 음악에 푹 빠져 하루의 피로를 씻어내고 싶을 때 가장 좋은 선택입니다. 첫 4개 코스를 무료로 달리며 토끼 ‘보’, 수달 ‘텀’ 등 다정한 이웃들과 교감하고, 광고나 타이머 없이 온전한 밤의 산책을 즐겨 보세요.">Best when you want to put on earbuds, sink into 40 multi-genre grooves, and watch dark streets bloom with warm light. Start your first 4 rides completely free, meet lovable neighbors like rabbit Bo and otter Tum, and keep the whole game forever with one fair unlock.</p>
-              <div class="spec-pills">
-                <div class="spec-pill"><small data-en="CONTROLS" data-ko="조작 방식">CONTROLS</small><strong data-en="1-Tap &amp; Hold Flow" data-ko="탭 &amp; 홀드 원터치">1-Tap &amp; Hold Flow</strong></div>
-                <div class="spec-pill"><small data-en="SOUNDTRACK" data-ko="수록곡">SOUNDTRACK</small><strong data-en="40 Original Songs" data-ko="40곡 오리지널 음악">40 Original Songs</strong></div>
-                <div class="spec-pill"><small data-en="WARDROBE" data-ko="꾸미기 옷장">WARDROBE</small><strong data-en="881 Cozy Pieces" data-ko="881종 감성 코디">881 Cozy Pieces</strong></div>
-                <div class="spec-pill"><small data-en="MODEL" data-ko="이용 모델">MODEL</small><strong data-en="4 Free · Buy Once" data-ko="4코스 무료 · 평생 소장">4 Free · Buy Once</strong></div>
-              </div>
-              <div class="cat-actions">
-                <a class="btn btn-primary" href="./tapsurd/" data-en="Full World &amp; Music Guide →" data-ko="세계관 · 10개 밤거리 상세 보기 →">Full World &amp; Music Guide →</a>
-                <button type="button" class="btn btn-ghost" data-quick-peek="tapsurd" data-en="Quick Peek" data-ko="한눈에 미리보기">Quick Peek</button>
-                <a class="btn btn-ghost btn-store" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
-              </div>
+              <a class="btn btn-ghost btn-sm" href="./tapsurd/#districts" data-en="Tour All 10 Districts →" data-ko="10개 구역 투어 →">Tour All 10 Districts →</a>
             </div>
           </article>
 
-          <!-- Catalog Card 2: MelloPop -->
-          <article class="cat-card" data-game-card="mellopop">
-            <a class="cat-thumb" href="./mellopop/">
-              <img src="./assets/img/mp-arena-en.jpg" data-img-en="./assets/img/mp-arena-en.jpg" data-img-ko="./assets/img/mp-arena-ko.jpg" alt="Little purple Mello and Giant Strawbie surrounded by croissants and candies on a soothing sage meadow">
-            </a>
-            <div class="cat-body">
-              <div class="cat-header">
-                <img src="./assets/img/mellopop-icon.png" alt="">
-                <div>
-                  <h3 data-en="MelloPop: Eat &amp; Grow Mochi" data-ko="멜로팝(MelloPop):맘껏먹고 무한대로 커지는 모찌">MelloPop: Eat &amp; Grow Mochi</h3>
-                  <div class="cat-sub" data-en="Cozy Pastry Feast · Grow Giant · iPhone &amp; iPad" data-ko="빵·과자 마음껏 먹는 퇴근 후 힐링 대전 · iPhone &amp; iPad">Cozy Pastry Feast · Grow Giant · iPhone &amp; iPad</div>
-                </div>
-                <span class="status-chip" style="margin-left:auto" data-status-game="mellopop">COMING SOON · APP STORE</span>
-              </div>
-              <p class="cat-desc" data-en="Best when you want effortless one-handed comfort surrounded by warm croissants, macarons, cookies, and Candy Showers. Watch tiny lavender Mello plump up into a screen-filling Giant Mochi across endless pastel meadows and a 49-stage bakery fairy tale." data-ko="소파나 침대에 기대 한 손으로 마음 편히 달콤한 빵과 과자를 쓸어 담고 싶을 때 딱 맞는 힐링 게임입니다. 작은 한 입 멜로가 화면 가득 거인 모찌로 부풀어 오르는 쾌감과 49편의 따뜻한 베이커리 성장 동화를 만나 보세요.">Best when you want effortless one-handed comfort surrounded by warm croissants, macarons, cookies, and Candy Showers. Watch tiny lavender Mello plump up into a screen-filling Giant Mochi across endless pastel meadows and a 49-stage bakery fairy tale.</p>
-              <div class="spec-pills">
-                <div class="spec-pill"><small data-en="CONTROLS" data-ko="조작 방식">CONTROLS</small><strong data-en="1-Hand Smooth Glide" data-ko="한 손 세로 드래그">1-Hand Smooth Glide</strong></div>
-                <div class="spec-pill"><small data-en="ADVENTURE" data-ko="콘텐츠 구성">ADVENTURE</small><strong data-en="Endless + 49 Stories" data-ko="무한 들판 + 49편 동화">Endless + 49 Stories</strong></div>
-                <div class="spec-pill"><small data-en="LOCKER" data-ko="애착 옷장">LOCKER</small><strong data-en="200+ Knits &amp; Hats" data-ko="200종+ 니트·동물모자">200+ Knits &amp; Hats</strong></div>
-                <div class="spec-pill"><small data-en="MODEL" data-ko="이용 모델">MODEL</small><strong data-en="Free · 0% Pay-to-Win" data-ko="무료 시작 · 스펙과금 0%">Free · 0% Pay-to-Win</strong></div>
-              </div>
-              <div class="cat-actions">
-                <a class="btn btn-primary" href="./mellopop/" data-en="Full Bakery Worlds &amp; Mochi Guide →" data-ko="7개 베이커리 마을 · 상세 보기 →">Full Bakery Worlds &amp; Mochi Guide →</a>
-                <button type="button" class="btn btn-ghost" data-quick-peek="mellopop" data-en="Quick Peek" data-ko="한눈에 미리보기">Quick Peek</button>
-                <a class="btn btn-ghost btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
-              </div>
+          <!-- Panel 2: Mochi Meadow & Mello -->
+          <article class="world-panel world-panel-mochi span-5">
+            <div>
+              <span class="section-kicker" data-en="UNIVERSE 02 · MOCHI MEADOW" data-ko="유니버스 02 · 모찌 디저트 들판">UNIVERSE 02 · MOCHI MEADOW</span>
+              <h3 data-en="Mello &amp; Seven Bakery Fairy-Tale Worlds" data-ko="작은 ‘멜로’와 7개의 베이커리 동화 마을">Mello &amp; Seven Bakery Fairy-Tale Worlds</h3>
+              <p data-en="Hover over Mello’s plush looks below—rib-knit doughs, animal beanies, and 10 beaming snacking smiles across Kinako Plains, Soda Springs, and Lantern Bakery." data-ko="손뜨개 니트 반죽과 동물 모자, 간식을 먹을 때마다 방긋 웃는 10가지 행복 표정으로 나만의 애착 거인 모찌를 꾸며 보세요.">Hover over Mello’s plush looks below—rib-knit doughs, animal beanies, and 10 beaming snacking smiles across Kinako Plains, Soda Springs, and Lantern Bakery.</p>
+            </div>
+            <div class="mochi-parade" aria-label="MelloPop plush character showcase">
+              <img src="./assets/img/mochi-bunny.png" alt="Bunny Hat Mochi">
+              <img src="./assets/img/mochi-catknit.png" alt="Cat Knit Mochi">
+              <img src="./assets/img/mochi-fox.png" alt="Fox Mochi">
+              <img src="./assets/img/mochi-frog.png" alt="Frog Mochi">
+              <img src="./assets/img/mochi-otter.png" alt="Otter Mochi">
+              <img src="./assets/img/mochi-starcap.png" alt="Starry Sleep Cap Mochi">
             </div>
           </article>
 
-          <div id="catalog-empty" class="empty-state" hidden data-en="No games matched that filter. Try clearing the search box!" data-ko="검색 조건에 맞는 게임이 없습니다. 다른 키워드나 전체 필터를 선택해 보세요!">No games matched that filter. Try clearing the search box!</div>
+          <!-- Panel 3: Soundcraft -->
+          <article class="world-panel span-6">
+            <div>
+              <span class="section-kicker" data-en="ORIGINAL SOUND &amp; TIMING" data-ko="오리지널 사운드 &amp; 정밀 싱크">ORIGINAL SOUND &amp; TIMING</span>
+              <h3 data-en="40+ Multi-Genre Tracks &amp; Tactile Audio Design" data-ko="40곡 이상의 오리지널 트랙과 감각적인 사운드 디자인">40+ Multi-Genre Tracks &amp; Tactile Audio Design</h3>
+              <p data-en="City Pop, Jazz-Funk, UK Garage, Synth-Punk, and cozy bakery acoustics produced alongside Jazzy Rhythmer’s music catalog—complete with wireless Bluetooth audio timing calibration." data-ko="시티팝, 재즈펑크, UK 개러지, 신스펑크부터 포근한 베이커리 어쿠스틱 사운드까지—무선 이어폰 환경을 위한 블루투스 오디오 타이밍 보정까지 세심하게 설계했습니다.">City Pop, Jazz-Funk, UK Garage, Synth-Punk, and cozy bakery acoustics produced alongside Jazzy Rhythmer’s music catalog—complete with wireless Bluetooth audio timing calibration.</p>
+            </div>
+          </article>
+
+          <!-- Panel 4: Expressive Wardrobes -->
+          <article class="world-panel span-6">
+            <div>
+              <span class="section-kicker" data-en="1,000+ HANDCRAFTED COSMETICS" data-ko="1,000종 이상의 순수 외형 아이템">1,000+ HANDCRAFTED COSMETICS</span>
+              <h3 data-en="Collectible Style With Zero Pay-to-Win Stats" data-ko="능력치 격차 없이 오직 사랑스러움만 더하는 옷장">Collectible Style With Zero Pay-to-Win Stats</h3>
+              <p data-en="881 whimsical courier outfits across 8 slots in TAPSURD, plus 200+ knit doughs, hats, and pastel auras in MelloPop—crafted purely for personality and joy." data-ko="탭서드의 8부위 881종 코디와 멜로팝의 200종+ 니트·동물 모자·오라까지, 모든 꾸미기 요소는 오직 개성과 즐거움을 위해서만 존재합니다.">881 whimsical courier outfits across 8 slots in TAPSURD, plus 200+ knit doughs, hats, and pastel auras in MelloPop—crafted purely for personality and joy.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- STRUCTURED ARCHITECTURE COMPARISON MATRIX                        -->
-    <!-- ================================================================ -->
-    <section class="matrix-section" id="compare">
+    <!-- ==================================================================== -->
+    <!-- STUDIO ETHOS — 4 UNIVERSAL PILLARS (#ethos)                          -->
+    <!-- ==================================================================== -->
+    <section class="promise-section" id="ethos">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker" data-en="STRUCTURED OVERVIEW" data-ko="게임 구조 한눈에 비교">STRUCTURED OVERVIEW</span>
-            <h2 data-en="Two distinct moods, one studio craft." data-ko="서로 다른 두 가지 매력, 하나의 따뜻한 철학.">Two distinct moods, one studio craft.</h2>
+            <span class="section-kicker" data-en="JR GAMES STUDIO ETHOS" data-ko="JR GAMES 스튜디오 4대 핵심 철학">JR GAMES STUDIO ETHOS</span>
+            <h2 data-en="Four principles behind every JR game." data-ko="모든 JR Games 작품을 관통하는 네 가지 기준.">Four principles behind every JR game.</h2>
           </div>
         </div>
 
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th data-en="Dimension" data-ko="구분">Dimension</th>
-                <th>TAPSURD: Clock Out Express</th>
-                <th data-en="MelloPop: Eat &amp; Grow Mochi" data-ko="멜로팝 (MelloPop): 커지는 모찌">MelloPop: Eat &amp; Grow Mochi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong data-en="Evening Mood" data-ko="핵심 힐링 포인트">Evening Mood</strong></td>
-                <td data-en="Headphones-on musical night ride lighting up a sleepless city" data-ko="이어폰을 꽂고 40곡의 음악과 달리며 잠 못 드는 도시에 퇴근을 선물">Headphones-on musical night ride lighting up a sleepless city</td>
-                <td data-en="Guilt-free pastry feast raising tiny Mello into a Giant Mochi" data-ko="칼로리 걱정 없이 빵·과자를 마음껏 먹여 작은 멜로를 거인 모찌로 성장">Guilt-free pastry feast raising tiny Mello into a Giant Mochi</td>
-              </tr>
-              <tr>
-                <td><strong data-en="Orientation &amp; Input" data-ko="화면 방향 &amp; 조작">Orientation &amp; Input</strong></td>
-                <td data-en="Landscape · One-finger tap &amp; hold on the beat" data-ko="가로 화면 · 박자에 맞춘 원터치 탭 &amp; 홀드">Landscape · One-finger tap &amp; hold on the beat</td>
-                <td data-en="Portrait · Relaxed one-thumb 360° glide &amp; gentle boost" data-ko="세로 화면 · 한 손으로 부드럽게 이끄는 360° 산책 &amp; 부스트">Portrait · Relaxed one-thumb 360° glide &amp; gentle boost</td>
-              </tr>
-              <tr>
-                <td><strong data-en="Worlds &amp; Stages" data-ko="월드 &amp; 스테이지 규모">Worlds &amp; Stages</strong></td>
-                <td data-en="10 Night Neighborhoods · 40 Original Songs · 3 Encore Modes" data-ko="10개 밤거리 구역 · 40곡 오리지널 트랙 · 애프터아워 3모드">10 Night Neighborhoods · 40 Original Songs · 3 Encore Modes</td>
-                <td data-en="Endless Pastel Meadow (9 Frontier Zones) + 7 Worlds / 49 Story Stages" data-ko="무한 디저트 들판 (9개 확장 구역) + 7개 베이커리 마을 49편 동화">Endless Pastel Meadow (9 Frontier Zones) + 7 Worlds / 49 Story Stages</td>
-              </tr>
-              <tr>
-                <td><strong data-en="Wardrobe &amp; Fairness" data-ko="옷장 규모 &amp; 공정성">Wardrobe &amp; Fairness</strong></td>
-                <td data-en="881 whimsical pieces across 8 slots · 100% cosmetic" data-ko="8개 부위 881종 동화풍 코디 · 100% 순수 외형">881 whimsical pieces across 8 slots · 100% cosmetic</td>
-                <td data-en="200+ knit doughs, animal hats &amp; 10 happy expressions · 100% cosmetic" data-ko="200종+ 손뜨개 니트, 동물 모자 &amp; 10가지 표정 · 과금 스펙 0%">200+ knit doughs, animal hats &amp; 10 happy expressions · 100% cosmetic</td>
-              </tr>
-              <tr>
-                <td><strong data-en="Access &amp; Pricing" data-ko="시작 방식 &amp; 과금">Access &amp; Pricing</strong></td>
-                <td data-en="First 4 rides free · One-time Full Game Unlock · Zero Ads" data-ko="첫 4개 스테이지 무료 · 단 한 번 풀버전 소장 · 광고 없음">First 4 rides free · One-time Full Game Unlock · Zero Ads</td>
-                <td data-en="Free to play · Optional cosmetic outfits · Game Center Cloud Save" data-ko="무료 다운로드 및 플레이 · 선택형 외형 코디 · 클라우드 저장">Free to play · Optional cosmetic outfits · Game Center Cloud Save</td>
-              </tr>
-              <tr>
-                <td><strong data-en="Explore &amp; Install" data-ko="바로가기">Explore &amp; Install</strong></td>
-                <td><a href="./tapsurd/" style="color:var(--accent-gold);font-weight:800;text-decoration:underline" data-en="TAPSURD Page →" data-ko="탭서드 페이지 →">TAPSURD Page →</a></td>
-                <td><a href="./mellopop/" style="color:var(--accent-matcha);font-weight:800;text-decoration:underline" data-en="MelloPop Page →" data-ko="멜로팝 페이지 →">MelloPop Page →</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!-- STUDIO PROMISE                                                   -->
-    <!-- ================================================================ -->
-    <section class="promise-section" id="promise">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker" data-en="THE JR GAMES CHARTER" data-ko="JR GAMES 스튜디오 4가지 약속">THE JR GAMES CHARTER</span>
-            <h2 data-en="Designed with respect for your rest." data-ko="당신의 휴식을 방해하지 않는 설계.">Designed with respect for your rest.</h2>
-          </div>
-        </div>
         <div class="promise-grid">
           <div class="promise-card">
-            <span class="promise-num">01 / QUIET FLOW</span>
-            <h3 data-en="No Interrupting Ads" data-ko="몰입을 깨는 광고 ZERO">No Interrupting Ads</h3>
-            <p data-en="We never break a musical streak or a relaxing dessert stroll with forced pop-up video ads." data-ko="음악의 여운이나 달콤한 힐링 흐름을 강제 팝업 광고로 끊지 않습니다.">We never break a musical streak or a relaxing dessert stroll with forced pop-up video ads.</p>
+            <span class="promise-num" data-en="01 / INSTANT TACTILE JOY" data-ko="01 / 직관적인 손끝의 쾌감">01 / INSTANT TACTILE JOY</span>
+            <h3 data-en="One Touch to Start, Pure Feel-Good Flow" data-ko="1초 만에 빠져드는 감각적인 손맛">One Touch to Start, Pure Feel-Good Flow</h3>
+            <p data-en="Zero textbook tutorials or cluttered menus. Within seconds of launching, a single tap or thumb-glide locks you into a deeply satisfying rhythm and growth loop." data-ko="복잡한 학습이나 어지러운 메뉴 없이, 앱을 켜고 터치하는 단 몇 초 만에 기분 좋은 리듬과 성장의 몰입감 속으로 빠져들도록 설계합니다.">Zero textbook tutorials or cluttered menus. Within seconds of launching, a single tap or thumb-glide locks you into a deeply satisfying rhythm and growth loop.</p>
           </div>
+
           <div class="promise-card">
-            <span class="promise-num">02 / PURE CHARM</span>
-            <h3 data-en="100% Cosmetic Wardrobes" data-ko="과금 스펙 0% · 순수 코디">100% Cosmetic Wardrobes</h3>
-            <p data-en="Every beanie, animal hat, knit body, and pastel scooter exists purely for joy and self-expression—never pay-to-win stats." data-ko="모든 모자와 니트 의상, 스쿠터 소품은 오직 사랑스러운 외형을 위한 꾸미기 요소일 뿐 능력치에 영향을 주지 않습니다.">Every beanie, animal hat, knit body, and pastel scooter exists purely for joy and self-expression—never pay-to-win stats.</p>
+            <span class="promise-num" data-en="02 / MUSIC-STUDIO DNA" data-ko="02 / 뮤지션의 스튜디오 DNA">02 / MUSIC-STUDIO DNA</span>
+            <h3 data-en="Original Sound &amp; Motion Tuned by Ear" data-ko="귀로 조율한 오리지널 사운드와 호흡">Original Sound &amp; Motion Tuned by Ear</h3>
+            <p data-en="Created alongside Jazzy Rhythmer’s original music and JR Audio Software instruments—every beat, bounce, and visual spark responds with musical precision." data-ko="Jazzy Rhythmer의 음악 작업 및 JR Audio Software 악기 개발 감각을 그대로 담아 모든 탭과 움직임, 사운드 피드백을 악기처럼 정교하게 조율합니다.">Created alongside Jazzy Rhythmer’s original music and JR Audio Software instruments—every beat, bounce, and visual spark responds with musical precision.</p>
           </div>
+
           <div class="promise-card">
-            <span class="promise-num">03 / GLOBAL CRAFT</span>
-            <h3 data-en="20+ Languages &amp; Universal iOS" data-ko="20개국 이상 다국어 · iPhone &amp; iPad">20+ Languages &amp; Universal iOS</h3>
-            <p data-en="Native Retina support across iPhone and iPad, localized lovingly for players around the world." data-ko="아이폰과 아이패드 네이티브 해상도 최적화는 물론, 한국어·영어·일본어를 비롯한 20개 이상의 언어를 정성껏 지원합니다.">Native Retina support across iPhone and iPad, localized lovingly for players around the world.</p>
+            <span class="promise-num" data-en="03 / FAIR PLAY &amp; CHARM" data-ko="03 / 언제나 공정한 플레이">03 / FAIR PLAY &amp; CHARM</span>
+            <h3 data-en="Zero Pay-to-Win, 100% Cosmetic Style" data-ko="과금 스펙 0% · 순수 취향 코디">Zero Pay-to-Win, 100% Cosmetic Style</h3>
+            <p data-en="Whether a title is a one-time unlock or free-to-play, every hat, knit outfit, and scooter skin is strictly cosmetic—keeping skill and relaxation fair for all." data-ko="단품 소장형 게임이든 무료 플레이 게임이든 모든 의상과 꾸미기 아이템은 100% 외형 전용으로 설계하여 누구에게나 공정하고 편안한 플레이를 보장합니다.">Whether a title is a one-time unlock or free-to-play, every hat, knit outfit, and scooter skin is strictly cosmetic—keeping skill and relaxation fair for all.</p>
           </div>
+
           <div class="promise-card">
-            <span class="promise-num">04 / SOUND &amp; TOUCH</span>
-            <h3 data-en="Born From a Music Studio" data-ko="뮤지션의 스튜디오에서 탄생한 감각">Born From a Music Studio</h3>
-            <p data-en="Created alongside Jazzy Rhythmer’s original music and audio instruments—every tap, bounce, and melody is tuned by ear." data-ko="Jazzy Rhythmer의 오리지널 사운드와 오디오 악기 제작 감각을 그대로 담아 손끝의 리듬과 사운드를 세심하게 조율했습니다.">Created alongside Jazzy Rhythmer’s original music and audio instruments—every tap, bounce, and melody is tuned by ear.</p>
+            <span class="promise-num" data-en="04 / GLOBAL NATIVE CRAFT" data-ko="04 / 글로벌 플래그십 완성도">04 / GLOBAL NATIVE CRAFT</span>
+            <h3 data-en="25 Store Regions &amp; iPhone + iPad Polish" data-ko="25개 스토어 현지화와 네이티브 최적화">25 Store Regions &amp; iPhone + iPad Polish</h3>
+            <p data-en="Engineered for crisp Retina performance across iPhone and iPad, with thoughtful localization across 20+ in-game languages and 25 global storefronts." data-ko="아이폰과 아이패드 네이티브 해상도·프레임 최적화는 물론, 20개 이상의 인게임 언어와 25개 글로벌 스토어 현지화를 정성껏 지원합니다.">Engineered for crisp Retina performance across iPhone and iPad, with thoughtful localization across 20+ in-game languages and 25 global storefronts.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- UNIFIED JR ECOSYSTEM BRIDGE (#ecosystem)                             -->
+    <!-- ==================================================================== -->
+    <section class="ecosystem-section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-en="THE JR CREATIVE FAMILY" data-ko="JR 크리에이티브 에코시스템">THE JR CREATIVE FAMILY</span>
+            <h2 data-en="One independent studio. Sound, tools, and games." data-ko="음악, 오디오 악기, 그리고 게임까지 하나의 스튜디오에서.">One independent studio. Sound, tools, and games.</h2>
+          </div>
+        </div>
+
+        <div class="ecosystem-grid">
+          <a class="eco-card" href="#games">
+            <div>
+              <img class="eco-logo" src="./assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="168" height="44" alt="JR Games Studio">
+              <p style="margin-top:14px" data-en="Original tactile rhythm, arcade, and cozy games crafted for iPhone, iPad, and global players." data-ko="아이폰과 아이패드, 그리고 글로벌 플레이어를 위해 만드는 감각적인 오리지널 리듬·아케이드·힐링 게임 스튜디오.">Original tactile rhythm, arcade, and cozy games crafted for iPhone, iPad, and global players.</p>
+            </div>
+            <span class="eco-link" data-en="BROWSE JR GAMES CATALOG ↑" data-ko="JR GAMES 라인업 보기 ↑">BROWSE JR GAMES CATALOG ↑</span>
+          </a>
+
+          <a class="eco-card" href="https://jazzyrhythmer.github.io/software.html" target="_blank" rel="noopener">
+            <div>
+              <img class="eco-logo" src="./assets/brand/jr-audio-software-logo-chalk.svg?v=1228" width="168" height="44" alt="JR Audio Software">
+              <p style="margin-top:14px" data-en="Creative instruments, samplers, vintage effects, and mastering tools for iOS, Mac, and Windows producers." data-ko="JR ACID, JR STEM, JR MASTER 등 iOS·Mac·Windows 음악 프로듀서를 위한 독창적인 오디오 악기와 이펙트 라인업.">Creative instruments, samplers, vintage effects, and mastering tools for iOS, Mac, and Windows producers.</p>
+            </div>
+            <span class="eco-link">EXPLORE JR AUDIO SOFTWARE ↗</span>
+          </a>
+
+          <a class="eco-card" href="https://jazzyrhythmer.github.io/#notes" target="_blank" rel="noopener">
+            <div>
+              <span class="section-kicker" style="margin-bottom:8px">JAZZY RHYTHMER · STUDIO NOTES</span>
+              <h3 data-en="Music, Hardware Sessions &amp; Launch Dispatches" data-ko="오리지널 음악 · 세션 · 신작 출시 알림">Music, Hardware Sessions &amp; Launch Dispatches</h3>
+              <p data-en="Listen to Jazzy Rhythmer’s original releases and join Studio Notes for early game previews and launch-day notifications." data-ko="Jazzy Rhythmer의 오리지널 음악과 세션을 만나고, Studio Notes를 통해 JR Games 신작 출시 소식을 가장 먼저 받아보세요.">Listen to Jazzy Rhythmer’s original releases and join Studio Notes for early game previews and launch-day notifications.</p>
+            </div>
+            <span class="eco-link" data-en="JOIN STUDIO NOTES ↗" data-ko="STUDIO NOTES 구독하기 ↗">JOIN STUDIO NOTES ↗</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 JR Mediaworks · JR Games</span>
-      <div class="footer-links">
-        <a href="./tapsurd/">TAPSURD</a>
-        <a href="./mellopop/">MelloPop</a>
-        <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support &amp; FAQ" data-ko="고객지원 &amp; FAQ">Support &amp; FAQ</a>
-        <a href="https://jazzyrhythmer.github.io/tapsurd/privacy/" data-en="TAPSURD Privacy" data-ko="탭서드 개인정보처리방침">TAPSURD Privacy</a>
-        <a href="https://mellopop-social.jrmediaworks.workers.dev/privacy" data-en="MelloPop Privacy" data-ko="멜로팝 개인정보처리방침">MelloPop Privacy</a>
-        <a href="https://jazzyrhythmer.github.io/">Jazzy Rhythmer ↗</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="170" height="44" alt="JR Games Studio">
+          <p data-en="Tactile, music-rich original games from JR Mediaworks &amp; Jazzy Rhythmer." data-ko="JR Mediaworks &amp; Jazzy Rhythmer가 선보이는 감각적인 오리지널 게임 스튜디오.">Tactile, music-rich original games from JR Mediaworks &amp; Jazzy Rhythmer.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#games" data-en="All Games" data-ko="전체 게임">All Games</a>
+          <a href="./tapsurd/">TAPSURD</a>
+          <a href="./mellopop/">MelloPop</a>
+          <a href="https://jazzyrhythmer.github.io/software.html">JR Audio Software ↗</a>
+          <a href="https://jazzyrhythmer.github.io/">Jazzy Rhythmer ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-inner">
+        <span>© 2026 JR Mediaworks · JR Games Studio</span>
+        <div class="footer-links">
+          <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Player Support &amp; FAQ" data-ko="고객지원 &amp; FAQ">Player Support &amp; FAQ</a>
+          <a href="https://jazzyrhythmer.github.io/tapsurd/privacy/" data-en="TAPSURD Privacy" data-ko="탭서드 개인정보처리방침">TAPSURD Privacy</a>
+          <a href="https://mellopop-social.jrmediaworks.workers.dev/privacy" data-en="MelloPop Privacy" data-ko="멜로팝 개인정보처리방침">MelloPop Privacy</a>
+        </div>
       </div>
     </div>
   </footer>

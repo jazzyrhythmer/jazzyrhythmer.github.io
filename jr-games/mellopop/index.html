@@ -5,30 +5,44 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MelloPop: Eat &amp; Grow Mochi — Cozy Pastry Feast | JR Games</title>
   <meta name="description" content="A sweet end-of-day escape for every bread, cookie, and candy lover! Feast without counting calories and grow tiny Mello into a screen-filling Giant Mochi on iPhone &amp; iPad.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/jrgames.css?v=1227">
-  <script src="../assets/jrgames.js?v=1228b" defer></script>
+  <meta name="theme-color" content="#0a0b0e">
+  <link rel="icon" href="../favicon.svg?v=1228" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/jrgames.css?v=1228">
+  <script src="../assets/jrgames.js?v=1228" defer></script>
 </head>
 <body data-base="../">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-mark" href="../" aria-label="JR Games Home">
-        <span class="brand-badge">JR</span>
-        <span>JR GAMES<small class="brand-sub">MELLOPOP · OFFICIAL PAGE</small></span>
+        <img class="brand-wordmark" src="../assets/brand/wordmark-jr-games-chalk.svg?v=1228" width="184" height="25" alt="JR Games">
+        <span class="brand-tag">JR-G02</span>
       </a>
       <nav class="nav-links" aria-label="Page Navigation">
-        <a href="../" data-en="← All Games" data-ko="← 전체 게임">← All Games</a>
+        <a href="../#games" data-en="← All Games" data-ko="← 전체 카탈로그">← All Games</a>
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-dropdown-btn" id="nav-games-btn" aria-expanded="false" aria-controls="nav-games-drawer">
+            <span data-en="Games" data-ko="게임 라인업">Games</span>
+            <span class="nav-count" data-playable-count>2</span>
+            <span aria-hidden="true" style="font-size:10px">▾</span>
+          </button>
+          <div class="nav-drawer" id="nav-games-drawer" hidden>
+            <div class="nav-drawer-head">
+              <span data-en="JR GAMES CATALOG" data-ko="JR GAMES 라인업">JR GAMES CATALOG</span>
+              <a href="../#games" data-en="Full Roster →" data-ko="전체 보기 →">Full Roster →</a>
+            </div>
+            <div id="nav-games-drawer-list"></div>
+          </div>
+        </div>
         <a href="#feast" data-en="Tiny → Giant Feast" data-ko="무한 먹방 &amp; 거인 성장">Tiny → Giant Feast</a>
         <a href="#worlds" data-en="7 Bakery Worlds" data-ko="7개 베이커리 동화">7 Bakery Worlds</a>
         <a href="#locker" data-en="200+ Cozy Locker" data-ko="200종+ 애착 코디">200+ Cozy Locker</a>
-        <a href="../tapsurd/" data-en="Explore TAPSURD →" data-ko="탭서드 보러가기 →">Explore TAPSURD →</a>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="auto">Auto</button><button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
         </div>
-        <a class="btn btn-lime btn-store" style="padding:9px 18px;font-size:13px" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
+        <a class="btn btn-lime btn-sm btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
       </div>
     </div>
   </header>
@@ -40,7 +54,7 @@
     <section class="game-hero">
       <div class="container">
         <div class="breadcrumb">
-          <a href="../">JR Games</a> <span>/</span> <span data-en="MelloPop: Eat &amp; Grow Mochi" data-ko="멜로팝(MelloPop):맘껏먹고 무한대로 커지는 모찌">MelloPop: Eat &amp; Grow Mochi</span>
+          <a href="../">JR Games</a> <span>/</span> <a href="../#games" data-en="Catalog" data-ko="카탈로그">Catalog</a> <span>/</span> <span data-en="JR-G02 · MelloPop: Eat &amp; Grow Mochi" data-ko="JR-G02 · 멜로팝(MelloPop):맘껏먹고 무한대로 커지는 모찌">JR-G02 · MelloPop: Eat &amp; Grow Mochi</span>
         </div>
 
         <div class="game-hero-card spot-mellopop">
@@ -49,7 +63,7 @@
               <img src="../assets/img/mellopop-icon.png" alt="MelloPop app icon">
               <div>
                 <span class="status-chip" data-status-game="mellopop">COMING SOON · APP STORE</span>
-                <div style="font:700 12px/1.4 var(--font-mono);color:#9ef2c2;margin-top:6px" data-en="FREE TO PLAY · iPHONE &amp; iPAD · CLOUD SAVE" data-ko="무료 플레이 · iPHONE &amp; iPAD · 클라우드 저장">FREE TO PLAY · iPHONE &amp; iPAD · CLOUD SAVE</div>
+                <div style="font:700 11.5px/1.4 var(--font-mono);color:#9ef2c2;margin-top:6px" data-en="JR-G02 · FREE TO PLAY · iPHONE &amp; iPAD · CLOUD SAVE" data-ko="JR-G02 · 무료 플레이 · iPHONE &amp; iPAD · 클라우드 저장">JR-G02 · FREE TO PLAY · iPHONE &amp; iPAD · CLOUD SAVE</div>
               </div>
             </div>
             <h1 data-en="MelloPop: Eat &amp; Grow Mochi<span>Feast on Bread &amp; Sweets. Grow Into a Giant Mochi!</span>" data-ko="멜로팝(MelloPop)<span>빵과 과자를 마음껏 먹으며, 거인 모찌로 자라나세요!</span>">MelloPop: Eat &amp; Grow Mochi<span>Feast on Bread &amp; Sweets. Grow Into a Giant Mochi!</span></h1>
@@ -59,11 +73,13 @@
               <a class="btn btn-ghost" href="#feast" data-en="See Mello Grow ↓" data-ko="작은 멜로의 거인 성장 보기 ↓">See Mello Grow ↓</a>
             </div>
           </div>
-          <div>
+          <div style="position:relative">
             <div class="spot-visual portrait-duo">
-              <img src="../assets/img/mp-arena-en.jpg" data-img-en="../assets/img/mp-arena-en.jpg" data-img-ko="../assets/img/mp-arena-ko.jpg" alt="Little purple Mello next to Giant Strawbie on a soothing sage-matcha meadow" style="height:360px">
-              <img src="../assets/img/mp-ward-en.jpg" data-img-en="../assets/img/mp-ward-en.jpg" data-img-ko="../assets/img/mp-ward-ko.jpg" alt="MelloPop cozy Locker outfits" style="height:360px">
+              <img src="../assets/img/mp-arena-en.jpg" data-img-en="../assets/img/mp-arena-en.jpg" data-img-ko="../assets/img/mp-arena-ko.jpg" alt="Little purple Mello next to Giant Strawbie on a soothing sage-matcha meadow" style="height:350px">
+              <img src="../assets/img/mp-ward-en.jpg" data-img-en="../assets/img/mp-ward-en.jpg" data-img-ko="../assets/img/mp-ward-ko.jpg" alt="MelloPop cozy Locker outfits" style="height:350px">
             </div>
+            <img class="hero-float-char mochi-left" src="../assets/img/mochi-catknit.png" alt="">
+            <img class="hero-float-char mochi-right" src="../assets/img/mochi-bunny.png" alt="">
           </div>
         </div>
 
@@ -181,7 +197,7 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- CLOSE-UP MOCHI GALLERY & INSTALL BANNER                          -->
+    <!-- CLOSE-UP MOCHI GALLERY, INSTALL BANNER & MORE-GAMES SHELF        -->
     <!-- ================================================================ -->
     <section class="detail-section" id="locker">
       <div class="container">
@@ -212,21 +228,35 @@
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <a class="btn btn-primary btn-store" href="#install-mellopop" data-store-game="mellopop">App Store · Coming Soon</a>
-            <a class="btn btn-ghost" href="../tapsurd/" data-en="Discover TAPSURD Next →" data-ko="다른 게임: 탭서드 둘러보기 →">Discover TAPSURD Next →</a>
+            <a class="btn btn-ghost" href="../#games" data-en="Explore Full JR Games Catalog →" data-ko="JR Games 전체 카탈로그 →">Explore Full JR Games Catalog →</a>
           </div>
+        </div>
+
+        <div class="more-games-shelf">
+          <span class="section-kicker" data-en="MORE WORLDS FROM JR GAMES" data-ko="JR GAMES의 다른 작품과 차기 라인업">MORE WORLDS FROM JR GAMES</span>
+          <div id="more-from-jrgames" class="more-games-grid" data-current-game="mellopop"></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 JR Mediaworks · MelloPop: Eat &amp; Grow Mochi</span>
-      <div class="footer-links">
-        <a href="../" data-en="JR Games Home" data-ko="JR Games 홈">JR Games Home</a>
-        <a href="../tapsurd/">TAPSURD</a>
-        <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support &amp; FAQ" data-ko="고객지원">Support &amp; FAQ</a>
-        <a href="https://mellopop-social.jrmediaworks.workers.dev/privacy" data-en="Privacy Policy" data-ko="개인정보처리방침">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="170" height="44" alt="JR Games Studio">
+          <p>JR-G02 · MelloPop: Eat &amp; Grow Mochi</p>
+        </div>
+        <div class="footer-links">
+          <a href="../" data-en="JR Games Home" data-ko="JR Games 홈">JR Games Home</a>
+          <a href="../#games" data-en="All Games" data-ko="전체 게임">All Games</a>
+          <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support &amp; FAQ" data-ko="고객지원">Support &amp; FAQ</a>
+          <a href="https://mellopop-social.jrmediaworks.workers.dev/privacy" data-en="Privacy Policy" data-ko="개인정보처리방침">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>© 2026 JR Mediaworks · JR Games Studio</span>
+        <a href="https://jazzyrhythmer.github.io/">Jazzy Rhythmer ↗</a>
       </div>
     </div>
   </footer>

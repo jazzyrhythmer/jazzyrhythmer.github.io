@@ -5,30 +5,44 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>TAPSURD: Clock Out Express — Feel-Good One-Tap Rhythm Game | JR Games</title>
   <meta name="description" content="Put on your headphones and ride courier Riff’s orange scooter across 10 hand-illustrated night districts to 40 original tracks. First 4 rides free on iPhone &amp; iPad.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/jrgames.css?v=1227">
-  <script src="../assets/jrgames.js?v=1228b" defer></script>
+  <meta name="theme-color" content="#0a0b0e">
+  <link rel="icon" href="../favicon.svg?v=1228" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/jrgames.css?v=1228">
+  <script src="../assets/jrgames.js?v=1228" defer></script>
 </head>
 <body data-base="../">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-mark" href="../" aria-label="JR Games Home">
-        <span class="brand-badge">JR</span>
-        <span>JR GAMES<small class="brand-sub">TAPSURD · OFFICIAL PAGE</small></span>
+        <img class="brand-wordmark" src="../assets/brand/wordmark-jr-games-chalk.svg?v=1228" width="184" height="25" alt="JR Games">
+        <span class="brand-tag">JR-G01</span>
       </a>
       <nav class="nav-links" aria-label="Page Navigation">
-        <a href="../" data-en="← All Games" data-ko="← 전체 게임">← All Games</a>
+        <a href="../#games" data-en="← All Games" data-ko="← 전체 카탈로그">← All Games</a>
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-dropdown-btn" id="nav-games-btn" aria-expanded="false" aria-controls="nav-games-drawer">
+            <span data-en="Games" data-ko="게임 라인업">Games</span>
+            <span class="nav-count" data-playable-count>2</span>
+            <span aria-hidden="true" style="font-size:10px">▾</span>
+          </button>
+          <div class="nav-drawer" id="nav-games-drawer" hidden>
+            <div class="nav-drawer-head">
+              <span data-en="JR GAMES CATALOG" data-ko="JR GAMES 라인업">JR GAMES CATALOG</span>
+              <a href="../#games" data-en="Full Roster →" data-ko="전체 보기 →">Full Roster →</a>
+            </div>
+            <div id="nav-games-drawer-list"></div>
+          </div>
+        </div>
         <a href="#districts" data-en="10 Districts &amp; Friends" data-ko="10개 밤거리 &amp; 이웃들">10 Districts &amp; Friends</a>
         <a href="#moods" data-en="4 Rhythm Moods" data-ko="4가지 템포">4 Rhythm Moods</a>
         <a href="#wardrobe" data-en="881 Wardrobe" data-ko="881종 옷장">881 Wardrobe</a>
-        <a href="../mellopop/" data-en="Explore MelloPop →" data-ko="멜로팝 보러가기 →">Explore MelloPop →</a>
       </nav>
       <div class="header-tools">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="auto">Auto</button><button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
         </div>
-        <a class="btn btn-lime btn-store" style="padding:9px 18px;font-size:13px" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
+        <a class="btn btn-lime btn-sm btn-store" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
       </div>
     </div>
   </header>
@@ -40,7 +54,7 @@
     <section class="game-hero">
       <div class="container">
         <div class="breadcrumb">
-          <a href="../">JR Games</a> <span>/</span> <span>TAPSURD: Clock Out Express</span>
+          <a href="../">JR Games</a> <span>/</span> <a href="../#games" data-en="Catalog" data-ko="카탈로그">Catalog</a> <span>/</span> <span>JR-G01 · TAPSURD: Clock Out Express</span>
         </div>
 
         <div class="game-hero-card spot-tapsurd">
@@ -49,7 +63,7 @@
               <img src="../assets/img/tapsurd-icon.png" alt="TAPSURD app icon">
               <div>
                 <span class="status-chip" data-status-game="tapsurd">COMING SOON · APP STORE</span>
-                <div style="font:700 12px/1.4 var(--font-mono);color:#ffe494;margin-top:6px" data-en="iPHONE &amp; iPAD · OFFLINE READY · ZERO ADS" data-ko="iPHONE &amp; iPAD · 오프라인 지원 · 광고 ZERO">iPHONE &amp; iPAD · OFFLINE READY · ZERO ADS</div>
+                <div style="font:700 11.5px/1.4 var(--font-mono);color:#ffe494;margin-top:6px" data-en="JR-G01 · iPHONE &amp; iPAD · OFFLINE READY · ZERO ADS" data-ko="JR-G01 · iPHONE &amp; iPAD · 오프라인 지원 · 광고 ZERO">JR-G01 · iPHONE &amp; iPAD · OFFLINE READY · ZERO ADS</div>
               </div>
             </div>
             <h1 data-en="TAPSURD: Clock Out Express<span>Ride the Beat &amp; Set a Sleepless City Free.</span>" data-ko="TAPSURD: Clock Out Express<span>리듬에 맞춰 달리며, 잠 못 드는 도시를 구하세요.</span>">TAPSURD: Clock Out Express<span>Ride the Beat &amp; Set a Sleepless City Free.</span></h1>
@@ -59,10 +73,11 @@
               <a class="btn btn-ghost" href="#districts" data-en="Tour Onebeat City ↓" data-ko="원비트 시티 둘러보기 ↓">Tour Onebeat City ↓</a>
             </div>
           </div>
-          <div>
+          <div style="position:relative">
             <div class="spot-visual landscape-single">
-              <img src="../assets/img/tap-hub.jpg" alt="TAPSURD Clock Out Express twilight menu scene" style="height:auto">
+              <img src="../assets/img/tap-hub.jpg" alt="TAPSURD Clock Out Express twilight menu scene">
             </div>
+            <img class="hero-float-char" src="../assets/img/riff-hero.png" alt="Courier Riff riding an orange scooter">
           </div>
         </div>
 
@@ -171,7 +186,7 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- 881 COZY WARDROBE                                                -->
+    <!-- 881 COZY WARDROBE & DYNAMIC MORE-GAMES SHELF                     -->
     <!-- ================================================================ -->
     <section class="detail-section" id="wardrobe">
       <div class="container">
@@ -208,21 +223,35 @@
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <a class="btn btn-primary btn-store" href="#install-tapsurd" data-store-game="tapsurd">App Store · Coming Soon</a>
-            <a class="btn btn-ghost" href="../mellopop/" data-en="Discover MelloPop Next →" data-ko="다음 게임: 멜로팝 둘러보기 →">Discover MelloPop Next →</a>
+            <a class="btn btn-ghost" href="../#games" data-en="Explore Full JR Games Catalog →" data-ko="JR Games 전체 카탈로그 →">Explore Full JR Games Catalog →</a>
           </div>
+        </div>
+
+        <div class="more-games-shelf">
+          <span class="section-kicker" data-en="MORE WORLDS FROM JR GAMES" data-ko="JR GAMES의 다른 작품과 차기 라인업">MORE WORLDS FROM JR GAMES</span>
+          <div id="more-from-jrgames" class="more-games-grid" data-current-game="tapsurd"></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 JR Mediaworks · TAPSURD: Clock Out Express</span>
-      <div class="footer-links">
-        <a href="../" data-en="JR Games Home" data-ko="JR Games 홈">JR Games Home</a>
-        <a href="../mellopop/">MelloPop</a>
-        <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support &amp; FAQ" data-ko="고객지원">Support &amp; FAQ</a>
-        <a href="https://jazzyrhythmer.github.io/tapsurd/privacy/" data-en="Privacy Policy" data-ko="개인정보처리방침">Privacy Policy</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/brand/jr-games-studio-logo-chalk.svg?v=1228" width="170" height="44" alt="JR Games Studio">
+          <p>JR-G01 · TAPSURD: Clock Out Express</p>
+        </div>
+        <div class="footer-links">
+          <a href="../" data-en="JR Games Home" data-ko="JR Games 홈">JR Games Home</a>
+          <a href="../#games" data-en="All Games" data-ko="전체 게임">All Games</a>
+          <a href="https://jazzyrhythmer.github.io/games/#support" data-en="Support &amp; FAQ" data-ko="고객지원">Support &amp; FAQ</a>
+          <a href="https://jazzyrhythmer.github.io/tapsurd/privacy/" data-en="Privacy Policy" data-ko="개인정보처리방침">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>© 2026 JR Mediaworks · JR Games Studio</span>
+        <a href="https://jazzyrhythmer.github.io/">Jazzy Rhythmer ↗</a>
       </div>
     </div>
   </footer>
