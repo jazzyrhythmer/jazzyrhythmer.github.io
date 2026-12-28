@@ -21,7 +21,7 @@
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === mode));
       for (const c of cards) c.hidden = (mode !== 'all' && c.dataset.edition !== mode) ||
         (category && category !== (['acid','smpl','chord'].includes(c.dataset.jr)?'instruments':'effects'));
-      if (countEl) countEl.textContent = cards.filter(c => !c.hidden).length + ' titles · v1.0.4';
+      if (countEl) countEl.textContent = cards.filter(c => !c.hidden).length + ' titles';
     }
     for (const b of buttons) b.addEventListener('click', () => show(b.dataset.filter));
     function categoryChange(){

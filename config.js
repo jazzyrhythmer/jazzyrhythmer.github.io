@@ -16,7 +16,7 @@ window.JR_SITE = Object.freeze({
     'mix-master': Object.freeze({
       name: 'JR Mix & Master Bundle',
       price: '14.99',
-      was: '21.95',
+      was: '26.94',
       gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-mix-master',
       kofi: 'https://ko-fi.com/s/4747cd1c45',
       patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-mix-master-5-179438171'
@@ -37,6 +37,7 @@ window.JR_SITE = Object.freeze({
     fx: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-fx', kofi: 'https://ko-fi.com/s/9da26972cb', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-fx-multi-fx-179127781' }),
     stem: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-stem', kofi: 'https://ko-fi.com/s/5976c30648', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-stem-stem-for-179133186' }),
     master: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-master', kofi: 'https://ko-fi.com/s/c569a99c5e', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-master-stereo-179134142' }),
+    peak: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-peak' }),
     emul: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-emul', kofi: 'https://ko-fi.com/s/cdb2efb1e9', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-emul-sampler-179133912' }),
     delay: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-delay', kofi: 'https://ko-fi.com/s/9041d4d9a2', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-delay-stereo-179133919' }),
     echo: Object.freeze({ gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-echo', kofi: 'https://ko-fi.com/s/4623a444fa', patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-echo-shifting-179134089' }),
