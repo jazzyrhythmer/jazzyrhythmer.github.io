@@ -36,7 +36,7 @@
     'jr-rytm': 'JR RYTM', 'jr-gruv': 'JR GRUV',
     'jr-smpl': 'JR SMPL', 'jr-draw': 'JR DRAW',
     'jr-flow': 'JR FLOW', 'jr-chord': 'JR CHORD',
-    'jr-emul': 'JR EMUL', 'jr-shape': 'JR SHAPE', 'jr-stem': 'JR STEM', 'jr-master': 'JR MASTER',
+    'jr-emul': 'JR EMUL', 'jr-shape': 'JR SHAPE', 'jr-stem': 'JR STEM', 'jr-master': 'JR MASTER', 'jr-peak': 'JR PEAK',
     'jr-link': 'JR LINK', 'jr-echo': 'JR ECHO', 'jr-delay': 'JR DELAY', 'jr-reverb': 'JR REVERB'
   };
   const requestedProduct = new URLSearchParams(location.search).get('product');
@@ -47,6 +47,7 @@
     const status = desktop ? 'MAC + WINDOWS / RELEASE NEWS'
       : config.productUrls?.[product] ? 'ON THE APP STORE'
       : product === 'jr-stem' ? 'LAUNCH IN PREPARATION'
+      : product === 'jr-peak' ? 'COMING SOON'
       : ['jr-link', 'jr-master'].includes(product) ? 'IN DEVELOPMENT' : 'EXPECTED 2027';
     signupContext.textContent = `${productNames[product]} / ${status}`;
     signupContext.hidden = false;
