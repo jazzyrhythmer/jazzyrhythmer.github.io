@@ -49,6 +49,7 @@ window.JR_SITE = Object.freeze({
     'jr-chord': null,
     'jr-flow': null,
     'jr-peak': null,
+    'jr-desk': null,
     'jr-acid': 'https://apps.apple.com/app/id6840646006',
     'jr-fx': 'https://apps.apple.com/app/id6840645839',
     'jr-trek': null,
