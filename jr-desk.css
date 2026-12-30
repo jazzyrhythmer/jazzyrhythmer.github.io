@@ -145,7 +145,7 @@ footer{font-size:13px;gap:12px 18px}
 
 .skin-text h3{font-size:15px;font-weight:640;margin:20px 0 9px;color:var(--ink)}
 #skins .skin-options{margin:0 0 12px}
-#skins .free-themes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#skins .free-themes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #skins .free-themes button{padding-inline:10px}
 #skins .skin-art{position:sticky;top:24px;align-self:center;max-height:88vh;width:auto;max-width:100%}
 #skins .skin-art img{width:auto;max-height:88vh;max-width:100%;object-fit:contain}
@@ -158,9 +158,13 @@ footer{font-size:13px;gap:12px 18px}
 .media-deck{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#030405;border:1px solid var(--line);padding:13px;border-radius:32px}
 .media-tile{overflow:hidden;position:relative;isolation:isolate;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:white;font-weight:650;border-radius:20px;font-size:clamp(14px,1.3vw,20px);background:radial-gradient(circle at 70% 36%,#fff9c5 0 10%,transparent 10.5%),linear-gradient(#5956a6,#fa8896 40%,#f6b071 58%,#3e2659)}
 .media-tile:not(.filled):first-child:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,#934774 32%,#351944 75%);clip-path:polygon(0 57%,20% 40%,41% 64%,67% 49%,100% 68%,100% 100%,0 100%);z-index:-1}
-.media-tile:nth-child(2){background:radial-gradient(ellipse at 85% 38%,#55c3db,transparent 54%),linear-gradient(135deg,#356599,#26334a 70%)}
-.media-tile:nth-child(3){background:repeating-radial-gradient(ellipse at 0% 120%,#142f2c,#81aa7f 16%,#203c3c 28%)}
-.media-tile:nth-child(4){background:linear-gradient(40deg,#712337,#e56640 75%,#ffc98d)}
+
+
+
+.media-tile:nth-child(2){--base:#345884;--shine:#75dbe97a;--bounce:#84bbf25e}
+.media-tile:nth-child(3){--base:#396650;--shine:#add9af7a;--bounce:#78b4a05e}
+.media-tile:nth-child(4){--base:#ab4339;--shine:#ffba927a;--bounce:#ee82795e}
+.media-tile:nth-child(n+2){background:linear-gradient(135deg,#ffffff1c,transparent 24%),radial-gradient(87% 87% at 14% -8%,var(--shine),transparent),radial-gradient(82% 82% at 92% 108%,var(--bounce),transparent),linear-gradient(#ffffff0d,#00000008),var(--base)}
 .media-tile[aria-pressed=true]{outline:2px solid var(--a);outline-offset:3px}
 .media-tile .picked{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .media-tile svg{width:26%;height:auto;max-width:56px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;fill:none}
