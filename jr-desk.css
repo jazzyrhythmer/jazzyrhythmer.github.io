@@ -189,3 +189,18 @@ footer{font-size:13px;gap:12px 18px}
 @media(max-width:540px){#skins .skin-art{max-width:265px}#skins .free-themes button{font-size:13px;padding:5px;gap:5px;justify-content:center}#skins .free-themes i{width:14px;height:14px}.media-deck{border-radius:24px;padding:10px}.media-tile{border-radius:15px}.art-settings{gap:7px}.art-settings label,.art-settings button{font-size:14px;padding:9px}}
 .skip:not(:focus){clip-path:inset(100%);pointer-events:none}
 @media(max-width:540px){#compare td,#compare th{word-break:normal;overflow-wrap:anywhere}}
+
+.plan-prices{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0;font-size:16px;font-weight:650;color:var(--a);text-decoration:none}
+.plan-prices span:first-child{color:var(--text, #f4f0e4)}
+.plan-prices small,#compare small{font-size:13px;font-weight:450;color:var(--soft)}
+.plan-prices:hover bdi{text-decoration:underline}
+#compare thead th{vertical-align:top}
+#compare thead strong{display:block;font-size:clamp(18px,3vw,32px);line-height:1.2;margin-block:6px;font-variant-numeric:tabular-nums;text-align:inherit;white-space:nowrap}
+#compare thead bdi{display:block}
+@media(max-width:540px){
+ #compare th,#compare td{padding-inline:5px}
+ #compare thead strong{font-size:clamp(15px,4.4vw,21px)}
+ #compare thead bdi{font-size:13px;line-height:1.3}
+ #compare thead th:first-child{width:28%}
+ #compare small{font-size:12px}
+}
