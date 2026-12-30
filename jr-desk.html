@@ -49,8 +49,8 @@
 </section>
 <div class="preview">
 <div class="devices" id="stage-panel" dir="ltr">
-<button type="button" class="device pad"><img width="1200" height="1600" src="jr-desk-media/pad-en-US-streaming.webp" alt="iPad · Streaming" fetchpriority="high"></button>
-<button type="button" class="device phone"><img width="810" height="1760" src="jr-desk-media/phone-en-US-add.webp" alt="iPhone · Your layout"></button>
+<button type="button" class="device pad"><img width="1200" height="1600" src="jr-desk-media/pad-en-US-desk.webp" alt="iPad · Overview" fetchpriority="high"></button>
+<button type="button" class="device phone"><img width="810" height="1760" src="jr-desk-media/phone-en-US-desk.webp" alt="iPhone · Overview"></button>
 </div>
 <div class="tabs" role="tablist" aria-label="JR DESK"><button type="button" role="tab" aria-controls="stage-panel" aria-selected="true" tabindex="0" data-k="overview">Overview</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="layout">Your layout</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="music">Music</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="live">Streaming</button></div>
 </div>
@@ -134,11 +134,11 @@ function display(n){
  scene=n;
  const words=copy[choice];
  tabs.forEach((b,i)=>{const on=i===scene;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
- const views=scene===0?['streaming','add']:[['add','add'],['music','music'],['streaming','streaming']][scene-1];
+ const views=scene===0?['desk','desk']:[['add','add'],['music','music'],['streaming','streaming']][scene-1];
  all('.device').forEach((button,i)=>{
   const view=views[i],img=button.querySelector('img'),next='jr-desk-media/'+(i?'phone':'pad')+'-'+words.image+'-'+view+'.webp';
   if(!img.getAttribute('src').endsWith(next))img.src=next;
-  img.alt=(i?'iPhone':'iPad')+' · '+words[view==='add'?'layout':view==='music'?'music':'live'];
+  img.alt=(i?'iPhone':'iPad')+' · '+words[view==='desk'?'overview':view==='add'?'layout':view==='music'?'music':'live'];
   button.setAttribute('aria-label',words.zoom+' · '+img.alt);
  });
 }

@@ -54,8 +54,8 @@ small{display:block;margin-top:10px}
 .device{display:block;position:absolute;cursor:zoom-in;box-shadow:0 0 0 1px #868b8c,0 0 0 3px #282b2d,0 26px 50px #000a;background:#050505;overflow:hidden;transition:box-shadow .16s,transform .16s}
 .device:hover{box-shadow:0 0 0 2px var(--a),0 26px 52px #000c;transform:translateY(-2px)}
 .device img{display:block;width:100%;height:auto;border-radius:inherit}
-.pad{width:66%;left:5%;top:0;border-radius:5%/4%;padding:1.7%}
-.phone{width:33%;right:4%;bottom:0;border-radius:15%/7%;padding:.92%;z-index:1}
+.pad{width:65%;left:0.8%;top:0;border-radius:5%/4%;padding:1.7%}
+.phone{width:30.5%;right:0.8%;bottom:0;border-radius:15%/7%;padding:.92%;z-index:1}
 .tabs{position:relative;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin-top:28px}
 .tabs [role=tab]{font-size:14px;color:#abb1b0;padding:9px 4px 7px;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}
 .tabs [role=tab]:hover,.tabs [aria-selected=true]{color:var(--ink);border-color:var(--b)}
