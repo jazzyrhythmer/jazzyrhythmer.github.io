@@ -190,10 +190,7 @@ footer{font-size:13px;gap:12px 18px}
 .skip:not(:focus){clip-path:inset(100%);pointer-events:none}
 @media(max-width:540px){#compare td,#compare th{word-break:normal;overflow-wrap:anywhere}}
 
-.plan-prices{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0;font-size:16px;font-weight:650;color:var(--a);text-decoration:none}
-.plan-prices span:first-child{color:var(--text, #f4f0e4)}
-.plan-prices small,#compare small{font-size:13px;font-weight:450;color:var(--soft)}
-.plan-prices:hover bdi{text-decoration:underline}
+#compare small{font-size:13px;font-weight:450;color:var(--soft)}
 #compare thead th{vertical-align:top}
 #compare thead strong{display:block;font-size:clamp(18px,3vw,32px);line-height:1.2;margin-block:6px;font-variant-numeric:tabular-nums;text-align:inherit;white-space:nowrap}
 #compare thead bdi{display:block}
@@ -204,3 +201,13 @@ footer{font-size:13px;gap:12px 18px}
  #compare thead th:first-child{width:28%}
  #compare small{font-size:12px}
 }
+.cta .store-primary{white-space:nowrap;justify-content:center}
+.cta .setup-guide{color:var(--soft);font-size:14px;padding-block:10px}
+.cta .setup-guide:hover{color:var(--ink)}
+@media(max-width:540px){
+ .cta{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,1fr);gap:8px}
+ .cta .store-primary,.cta .setup-btn{justify-content:center;align-self:stretch;min-width:0;padding:12px 13px;text-align:center;line-height:1.4}
+ .cta .setup-btn span:first-child{overflow-wrap:anywhere}
+ .cta .setup-guide{grid-column:1/-1;justify-self:start}
+}
+.intro .avail{text-wrap:balance;word-break:normal}.intro .platforms{text-wrap:balance}
