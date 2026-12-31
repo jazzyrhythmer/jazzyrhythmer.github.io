@@ -29,7 +29,7 @@
 <link rel="alternate" hreflang="en-GB" href="https://jazzyrhythmer.github.io/jr-desk.html?lang=en-GB">
 <link rel="alternate" hreflang="en-AU" href="https://jazzyrhythmer.github.io/jr-desk.html?lang=en-AU">
 <link rel="alternate" hreflang="x-default" href="https://jazzyrhythmer.github.io/jr-desk.html">
-<link rel="stylesheet" href="jr-desk.css?v=24store">
+<link rel="stylesheet" href="jr-desk.css?v=35land">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JR DESK: Mac Control Deck","operatingSystem":"iOS 16.4+, iPadOS 16.4+, macOS 15+","applicationCategory":"UtilitiesApplication","softwareVersion":"1.7.0","url":"https://jazzyrhythmer.github.io/jr-desk.html","image":"https://jazzyrhythmer.github.io/jr-desk-media/skin-aura.webp","description":"Turn your iPad or iPhone into a control deck for your Mac. Place a volume fader beside playback, or keep your mic and meeting timer together.","author":{"@type":"Organization","name":"Jazzy Rhythmer","url":"https://jazzyrhythmer.github.io/software.html"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>#manual{scroll-margin-top:80px}#manual .faq-list{min-width:0;overflow-wrap:anywhere}#manual p+p{margin-top:12px}#manual p[dir=ltr]{border-inline-start:2px solid #48d6dc;padding-inline-start:14px;line-height:1.8;text-align:left}</style></head><body>
 <a class="skip" href="#main" data-k="skip">Skip to content</a>
@@ -48,8 +48,8 @@
 <small class="platforms" dir="ltr">iOS 16.4+ &nbsp;·&nbsp; iPadOS 16.4+ &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; Wi-Fi &amp; USB</small>
 </section>
 <div class="preview">
-<div class="devices" id="stage-panel" dir="ltr">
-<button type="button" class="device pad"><img width="1200" height="1600" src="jr-desk-media/pad-en-US-desk.webp" alt="iPad · Overview" fetchpriority="high"></button>
+<div class="devices landscape" id="stage-panel" dir="ltr">
+<button type="button" class="device pad"><img width="1600" height="1200" src="jr-desk-media/pad-en-US-desk.webp?v=35" alt="iPad · Overview" fetchpriority="high"></button>
 <button type="button" class="device phone"><img width="810" height="1760" src="jr-desk-media/phone-en-US-desk.webp" alt="iPhone · Overview"></button>
 </div>
 <div class="tabs" role="tablist" aria-label="JR DESK"><button type="button" role="tab" aria-controls="stage-panel" aria-selected="true" tabindex="0" data-k="overview">Overview</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="layout">Your layout</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="music">Music</button><button type="button" role="tab" aria-controls="stage-panel" aria-selected="false" tabindex="-1" data-k="live">Streaming</button></div>
@@ -143,8 +143,10 @@ function display(n){
  const words=copy[choice];
  tabs.forEach((b,i)=>{const on=i===scene;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
  const views=scene===0?['desk','desk']:[['add','add'],['music','music'],['streaming','streaming']][scene-1];
+ $('#stage-panel').classList.toggle('landscape', scene===0);
  all('.device').forEach((button,i)=>{
-  const view=views[i],img=button.querySelector('img'),next='jr-desk-media/'+(i?'phone':'pad')+'-'+words.image+'-'+view+'.webp';
+  const view=views[i],img=button.querySelector('img'),next='jr-desk-media/'+(i?'phone':'pad')+'-'+words.image+'-'+view+'.webp'+(!i&&scene===0?'?v=35':'');
+  if(!i){img.width=scene===0?1600:1200;img.height=scene===0?1200:1600}
   if(!img.getAttribute('src').endsWith(next))img.src=next;
   img.alt=(i?'iPhone':'iPad')+' · '+words[view==='desk'?'overview':view==='add'?'layout':view==='music'?'music':'live'];
   button.setAttribute('aria-label',words.zoom+' · '+img.alt);

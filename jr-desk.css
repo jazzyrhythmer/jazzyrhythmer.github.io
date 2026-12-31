@@ -56,6 +56,9 @@ small{display:block;margin-top:10px}
 .device img{display:block;width:100%;height:auto;border-radius:inherit}
 .pad{width:65%;left:0.8%;top:0;border-radius:5%/4%;padding:1.7%}
 .phone{width:30.5%;right:0.8%;bottom:0;border-radius:15%/7%;padding:.92%;z-index:1}
+.devices.landscape{aspect-ratio:1.5}
+.landscape .pad{width:76%;top:3%;border-radius:4%/5.33%;padding:1.35%}
+.landscape .phone{width:20.1%;bottom:3%;padding:.72%}
 .tabs{position:relative;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin-top:28px}
 .tabs [role=tab]{font-size:14px;color:#abb1b0;padding:9px 4px 7px;border-bottom:2px solid transparent;transition:color .14s,border-color .14s}
 .tabs [role=tab]:hover,.tabs [aria-selected=true]{color:var(--ink);border-color:var(--b)}
