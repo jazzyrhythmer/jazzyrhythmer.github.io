@@ -19,7 +19,7 @@ window.JR_SITE = Object.freeze({
       was: '26.94',
       gumroad: 'https://jazzyrhythmer.gumroad.com/l/jr-mix-master',
       kofi: 'https://ko-fi.com/s/4747cd1c45',
-      patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-mix-master-5-179438171'
+      patreon: 'https://www.patreon.com/JazzyRhythmer/posts/jr-mix-master-6-179438171'
     }),
     'beat-groove': Object.freeze({
       name: 'JR Beat & Groove Bundle',
@@ -45,10 +45,11 @@ window.JR_SITE = Object.freeze({
   }),
   productUrls: Object.freeze({
     'jr-draw': null,
-    'jr-smpl': null,
-    'jr-chord': null,
+    'jr-smpl': 'https://apps.apple.com/app/id6840646586',
+    'jr-chord': 'https://apps.apple.com/app/id6840646366',
     'jr-flow': null,
-    'jr-peak': null,
+    'jr-peak': 'https://apps.apple.com/app/id6853045177',
+    'jr-shape': 'https://apps.apple.com/app/id6840646265',
     'jr-desk': null,
     'jr-acid': 'https://apps.apple.com/app/id6840646006',
     'jr-fx': 'https://apps.apple.com/app/id6840645839',
