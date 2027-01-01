@@ -215,3 +215,43 @@ footer{font-size:13px;gap:12px 18px}
 }
 .intro .avail{text-wrap:balance;word-break:normal}.intro .platforms{text-wrap:balance}
 :lang(ko) .intro .avail{word-break:keep-all}
+
+/* Upgraded JR DESK 1.7 Workflow Manual & Q&A */
+#manual,#faq{scroll-margin-top:76px;align-items:start}
+.guide-side{position:sticky;top:24px;display:grid;gap:16px}
+.guide-sub{margin:0;font-size:15px;line-height:1.62;color:var(--soft)}
+.wf-pills{display:flex;flex-wrap:wrap;gap:7px}
+.wf-pill{font:600 13px/1.3 system-ui,-apple-system,sans-serif;color:var(--soft);background:var(--surface);border:1px solid #2d3234;border-radius:999px;padding:8px 13px;min-height:36px;transition:border-color .14s,background .14s,color .14s}
+.wf-pill:hover{border-color:var(--soft);color:var(--ink)}
+.wf-pill[aria-pressed=true]{background:#1c3133;border-color:var(--a);color:var(--a)}
+.doc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.doc-search-wrap{position:relative;flex:1 1 210px;display:flex;align-items:center}
+.doc-search{width:100%;font:14px/1.4 system-ui,-apple-system,sans-serif;color:var(--ink);background:#111415;border:1px solid #2f3436;border-radius:9px;padding-block:9px;padding-inline:12px 32px;min-height:40px;text-overflow:ellipsis}
+.doc-search::placeholder{color:var(--muted)}
+.doc-search:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
+.doc-clear{position:absolute;inset-inline-end:8px;font:600 12px/1 ui-monospace,monospace;color:var(--muted);padding:6px;border-radius:5px}
+.doc-clear:hover{color:var(--ink)}
+.doc-toggle-btn{font:600 13px/1.2 system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--surface-hi),var(--surface));border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:40px;white-space:nowrap}
+.doc-toggle-btn:hover{border-color:var(--a);color:var(--a)}
+.faq-item summary .sum-row{display:flex;align-items:baseline;gap:11px;min-width:0;text-align:start}
+.m-num{font:700 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--a);background:#63d9df14;border:1px solid #63d9df38;border-radius:6px;padding:2px 7px;flex-shrink:0;letter-spacing:.03em}
+.m-num.q-num{color:var(--b);background:#ff825b14;border-color:#ff825b3b}
+.faq-body{padding-bottom:20px;display:grid;gap:12px}
+.faq-body p{margin:0;font-size:15px;line-height:1.68;max-width:68ch}
+.guide-path{font:500 13px/1.62 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d9f5f6;background:#63d9df0d;border:1px solid #63d9df26;border-inline-start:3px solid var(--a);border-radius:8px;padding:10px 13px;overflow-wrap:anywhere}
+.guide-tip{font-size:14.5px;line-height:1.65;color:#eee8da;background:#ff825b0f;border:1px solid #ff825b29;border-inline-start:3px solid var(--b);border-radius:8px;padding:11px 14px;max-width:68ch}
+.guide-code{font:500 13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#dfe6e6;background:#0d1011;border:1px solid #2b3032;border-inline-start:3px solid var(--a);border-radius:8px;padding:11px 14px;text-align:left}
+.doc-empty{padding:18px 20px;border:1px dashed #3d4346;border-radius:12px;color:var(--soft);font-size:14.5px;background:#121516}
+#manual [hidden],#faq [hidden]{display:none!important}
+@media(max-width:760px){
+ .guide-side{position:static;gap:13px}
+ .wf-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:3px}
+ .wf-pills::-webkit-scrollbar{display:none}
+ .wf-pill{white-space:nowrap;flex-shrink:0}
+ .faq-item{padding:0 15px}
+ .faq-item summary{font-size:15px;padding:15px 0}
+}
+@media print{
+ .wf-pills,.doc-tools,.doc-empty{display:none!important}
+ #manual .faq-item[hidden],#faq .faq-item[hidden]{display:block!important}
+}
