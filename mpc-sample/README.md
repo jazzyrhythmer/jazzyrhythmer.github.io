@@ -12,7 +12,7 @@ Explore 26 engine entries, 70 Rhythmer Kits and 3,896 factory sound selections a
 
 ## Current status
 
-RHYTHMER OS 0.5.0 supports stock firmware 1.3.0.12, 1.4.0.7 and 1.4.0.8. Use the [installation page](https://jazzyrhythmer.github.io/mpc-sample/installer/) for the complete SD package and checksums. The illustrated English manual includes First Groove, essential controls, the system map and all chapters in one reading flow.
+RHYTHMER OS 0.6.0 supports stock firmware 1.3.0.12, 1.4.0.7 and 1.4.0.8. Use the [installation page](https://jazzyrhythmer.github.io/mpc-sample/installer/) for the complete SD package and checksums. The illustrated English manual includes First Groove, essential controls, the system map and all chapters in one reading flow.
 
 ## Keep in touch
 
